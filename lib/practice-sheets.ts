@@ -17,6 +17,7 @@ export type PracticeSheet = {
 };
 
 export const PRACTICE_SHEETS: PracticeSheet[] = [
+  { series: "學測陷阱題 週末挑戰", title: "兩個根號相加等於 4，只找到一個解？0 和 8 兩個都要留", topic: "根式方程：兩個根號的定義域同時成立、平方時中間項不能漏、隔離根號再平方、逐一代回原式、平方後無實數解、和的範圍", level: "高中", driveId: "gsat-radical-sum-practice", url: "https://kuan-weekly.vercel.app/pdf/gsat-radical-sum-practice.pdf", unit: "other", publishAt: "2026-11-07T14:00:00+08:00" },
   { series: "學測一眼懂", title: "恰有三個相異實根，m 是多少？翻折後頂點高 1，是 m＝1", topic: "絕對值二次方程式根數：配方、圖形翻折、恰三根／四根／一根的參數條件、端點根要檢查", level: "高中", driveId: "gsat-three-roots-practice", url: "https://kuan-weekly.vercel.app/pdf/gsat-three-roots-practice.pdf", unit: "other", publishAt: "2026-11-09T14:30:00+08:00" },
   { series: "段考必錯 國二南一", title: "長方形沿對角線摺一下，這段多長？摺痕兩邊等長，用畢氏定理列方程", topic: "國二南一畢氏定理：對角線摺疊找等長線段、設未知數列畢氏方程、求 DE／EC／AE、已知線段反求寬", level: "國中", driveId: "g8-diagonal-fold-practice", url: "https://kuan-weekly.vercel.app/pdf/g8-diagonal-fold-practice.pdf", unit: "other", publishAt: "2026-11-09T14:30:00+08:00" },
   { series: "段考必錯 國一", title: "要是完全平方數又只有 6 個正因數，最小值真的只是 2？先質因數分解補成平方", topic: "國一質因數分解：完全平方數的指數都是偶數、正因數個數公式、同時滿足兩條件求最小正整數", level: "國中", driveId: "g7-square-six-divisors-practice", url: "https://kuan-weekly.vercel.app/pdf/g7-square-six-divisors-practice.pdf", unit: "other", publishAt: "2026-11-09T14:30:00+08:00" },
