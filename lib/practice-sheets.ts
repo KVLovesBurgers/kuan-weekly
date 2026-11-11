@@ -17,6 +17,7 @@ export type PracticeSheet = {
 };
 
 export const PRACTICE_SHEETS: PracticeSheet[] = [
+  { series: "學測一眼懂", title: "log₂x＋logₓ2＝5/2，只找到 x＝4？設 t＝log₂x 解二次，還有 √2", topic: "對數方程：定義域 x>0 且 x≠1、logₓ2 ＝ 1／log₂x、設 t 化成 t＋1/t＝k 的二次方程、兩個 t 都換回 x 並代回、logₓ4 換底多係數 2、t＋1/t 的範圍 k≤−2 或 k≥2", level: "高中", driveId: "gsat-log-reciprocal-practice", url: "https://kuan-weekly.vercel.app/pdf/gsat-log-reciprocal-practice.pdf", unit: "gsat-log", publishAt: "2026-11-08T22:30:00+08:00" },
   { series: "段考必錯 #19", title: "1/(1+√2)＋…＋1/(√8+√9)，答案是 4？每項有理化再對消，是 2", topic: "國二根式運算：分母有理化（上下同乘共軛）、1/(√k＋√(k＋1)) ＝ √(k＋1) − √k、連加中間項對消只剩頭尾、項數要對上", level: "國中", driveId: "duankao19-g8-telescope-practice", url: "https://kuan-weekly.vercel.app/pdf/duankao19-g8-telescope-practice.pdf", unit: "jh-mult", publishAt: "2026-11-11T20:30:00+08:00" },
   { series: "學測陷阱題 週末挑戰", title: "兩個根號相加等於 4，只找到一個解？0 和 8 兩個都要留", topic: "根式方程：兩個根號的定義域同時成立、平方時中間項不能漏、隔離根號再平方、逐一代回原式、平方後無實數解、和的範圍", level: "高中", driveId: "gsat-radical-sum-practice", url: "https://kuan-weekly.vercel.app/pdf/gsat-radical-sum-practice.pdf", unit: "other", publishAt: "2026-11-07T14:00:00+08:00" },
   { series: "學測一眼懂", title: "恰有三個相異實根，m 是多少？翻折後頂點高 1，是 m＝1", topic: "絕對值二次方程式根數：配方、圖形翻折、恰三根／四根／一根的參數條件、端點根要檢查", level: "高中", driveId: "gsat-three-roots-practice", url: "https://kuan-weekly.vercel.app/pdf/gsat-three-roots-practice.pdf", unit: "other", publishAt: "2026-11-09T14:30:00+08:00" },
