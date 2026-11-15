@@ -3,7 +3,7 @@
 import { PaidNext } from "@/components/PaidNext";
 import { useEffect, useState, useTransition } from "react";
 import { scoreDiag, unlockDiag, type DiagUnlock } from "@/app/actions/diag";
-import { currentOrFirstTouch } from "@/lib/first-touch";
+import { carrySourceQuery, currentOrFirstTouch } from "@/lib/first-touch";
 import { track } from "@/lib/track-client";
 import type { DiagScore, DiagSet } from "@/lib/diag";
 
@@ -148,10 +148,10 @@ export function DiagClient({ sets }: { sets: DiagSetView[] }) {
         </div>
 
         <p className="cta-row" style={{ marginTop: 16 }}>
-          <a className="btn btn-ink" href={`/sample?src=diag&grade=${set.id}#grade-${set.id}`}>領對應年級試閱</a>
+          <a className="btn btn-ink" href={`/sample?${carrySourceQuery("diag")}&grade=${set.id}#grade-${set.id}`}>領對應年級試閱</a>
         </p>
         {set.id === "g10" || set.id === "g11" ? null : (
-          <PaidNext track={set.id === "g12" ? "gsat" : "jh"} label={set.label} weak={score.weak} src="diag-result" />
+          <PaidNext track={set.id === "g12" ? "gsat" : "jh"} label={set.label} weak={score.weak} src="diag-result" sampleQuery={carrySourceQuery("diag-result")} />
         )}
 
         {!unlocked ? (

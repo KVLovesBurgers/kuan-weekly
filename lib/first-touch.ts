@@ -23,6 +23,24 @@ export function rememberFirstTouch(raw: unknown) {
   document.cookie = `${FT_KEY}=${encodeURIComponent(v)}; path=/; max-age=7776000; SameSite=Lax`;
 }
 
+/**
+ * 帶著原始來源往下一頁（/diag → /sample）：網址上的 src／utm／ft 原樣保留；
+ * 網址沒 src 就用 first-touch；src、utm、first-touch 全都沒有才用 fallback。
+ */
+export function carrySourceQuery(fallback: string): string {
+  if (typeof window === "undefined") return `src=${fallback}`;
+  const q = new URLSearchParams(window.location.search);
+  const out = new URLSearchParams();
+  const utm = (["utm_source", "utm_medium", "utm_campaign"] as const).filter((k) => q.get(k));
+  const src = currentOrFirstTouch();
+  if (src) out.set("src", src);
+  else if (!utm.length) out.set("src", fallback);
+  const ft = clean(q.get("ft"));
+  if (ft) out.set("ft", ft);
+  utm.forEach((k) => out.set(k, String(q.get(k)).replace(/[^\w.\-+%]/g, "").slice(0, 60)));
+  return out.toString();
+}
+
 /** 網址 src 優先，否則 first-touch。 */
 export function currentOrFirstTouch(): string {
   if (typeof window === "undefined") return "";

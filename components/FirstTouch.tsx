@@ -8,7 +8,8 @@ import { rememberFirstTouch } from "@/lib/first-touch";
 export function FirstTouch() {
   const path = usePathname();
   useEffect(() => {
-    rememberFirstTouch(new URLSearchParams(window.location.search).get("src"));
+    const q = new URLSearchParams(window.location.search);
+    rememberFirstTouch(q.get("ft") || q.get("src"));
   }, [path]);
   return null;
 }

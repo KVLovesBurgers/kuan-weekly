@@ -12,6 +12,7 @@ import { buildScopeDelivery, buildTrialDelivery, isTestAddress, TRIAL_APPLY_KIND
 import { isTrialLead, SCOPE_GRADES, SCOPE_OPTIONS, scopeKind, scopeMailAllowed, TRIAL_D0_KIND } from "@/lib/trial";
 import { GRADE_OPTIONS, SITE, monthlyPriceFor, yearlyPriceFor, yearlyAllowed, NO_YEARLY_MSG, needsRequired, NEEDS_MAX, NEEDS_REQUIRED_MSG } from "@/lib/config";
 import { sendCheckoutAlert } from "@/lib/mail";
+import { FT_KEY } from "@/lib/first-touch";
 
 export async function submitSampleLead(formData: FormData) {
   const email = String(formData.get("email") ?? "").trim().toLowerCase();
@@ -20,11 +21,15 @@ export async function submitSampleLead(formData: FormData) {
   const roleRaw = String(formData.get("role") ?? "").trim();
   const grade = (LEAD_GRADES as readonly string[]).includes(gradeRaw) ? gradeRaw : "";
   const role = (LEAD_ROLES as readonly string[]).includes(roleRaw) ? roleRaw : "";
-  const utm = (["utm_source", "utm_medium", "utm_campaign"] as const)
-    .map((k) => [k, cleanUtm(formData.get(k))] as const)
-    .filter(([, v]) => v)
-    .map(([k, v]) => `${k}=${v}`)
-    .join("&");
+  // 原始來源：表單帶的 ft（kuanmath 轉來），否則瀏覽器第一次進站記下的 first-touch（kw_ft_src）。
+  const firstSrc = cleanSrc(formData.get("ft")) || cleanSrc(decodeURIComponent((await cookies()).get(FT_KEY)?.value ?? ""));
+  const utm = [
+    ...(["utm_source", "utm_medium", "utm_campaign"] as const)
+      .map((k) => [k, cleanUtm(formData.get(k))] as const)
+      .filter(([, v]) => v)
+      .map(([k, v]) => `${k}=${v}`),
+    ...(firstSrc ? [`first_src=${firstSrc}`] : []),
+  ].join("&");
 
   if (email.length > 200 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     const q = new URLSearchParams({ error: "請輸入有效的電子信箱。" });

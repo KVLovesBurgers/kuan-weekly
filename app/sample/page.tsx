@@ -61,6 +61,7 @@ export default async function SamplePage({
     utm_medium: cleanUtm(one(sp.utm_medium)),
     utm_campaign: cleanUtm(one(sp.utm_campaign)),
   };
+  const ft = cleanSrc(one(sp.ft));
   const error = one(sp.error).slice(0, 80);
   const parent = await getParent();
   const jar = await cookies();
@@ -203,6 +204,7 @@ export default async function SamplePage({
                   </p>
                 ) : null}
                 <input type="hidden" name="src" value={src} />
+                {ft ? <input type="hidden" name="ft" value={ft} /> : null}
                 <input type="hidden" name="track" value={track} />
                 {Object.entries(utm).map(([k, v]) => (v ? <input key={k} type="hidden" name={k} value={v} /> : null))}
                 <label htmlFor="lead_email">電子信箱（必填）</label>

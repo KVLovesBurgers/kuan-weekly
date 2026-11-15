@@ -5,7 +5,7 @@ import { InstagramIcon } from "@/components/SocialDm";
  * 免費檢測／模擬考結果頁的「下一步」元件（/diag 與 /mock 共用）。
  * 國中 → 寬數週練（站內）；高中學測 → 考前猜題卷，只導私訊／Email，不放外部賣場連結、不寫價格。
  */
-export function PaidNext({ track, label, weak, src }: { track: "jh" | "gsat"; label: string; weak: string[]; src: string }) {
+export function PaidNext({ track, label, weak, src, sampleQuery }: { track: "jh" | "gsat"; label: string; weak: string[]; src: string; sampleQuery?: string }) {
   const weakText = weak.length ? `「${weak.slice(0, 3).join("、")}」` : "";
   if (track === "gsat") {
     const subject = encodeURIComponent("學測考前猜題卷（完整三回）");
@@ -39,7 +39,7 @@ export function PaidNext({ track, label, weak, src }: { track: "jh" | "gsat"; la
       </p>
       <div className="paid-next-btns">
         <a className="btn btn-ink" href={`/?src=${src}#how`} data-track={`paid_weekly_${src}`}>看寬數週練</a>
-        <a className="btn btn-paper" href={`/sample?src=${src}`} data-track={`paid_sample_${src}`}>先看試閱</a>
+        <a className="btn btn-paper" href={`/sample?${sampleQuery || `src=${src}`}`} data-track={`paid_sample_${src}`}>先看試閱</a>
       </div>
       <p className="quiz-note">吳寬老師｜交大應數畢業｜現任國中數學教師</p>
       <p className="quiz-note">需要一對一家教？<a className="u" href={`/tutor?src=${src}`}>加入家教候補名單</a></p>
