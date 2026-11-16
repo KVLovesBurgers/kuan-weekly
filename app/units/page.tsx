@@ -35,6 +35,36 @@ export default function UnitsPage() {
   const now = new Date();
   const units = liveUnitPacks(now).map((u) => ({ u, sheets: unitSheets(u.slug, now), pack: hasLivePack(u, now) }));
   const total = units.reduce((n, x) => n + x.sheets.length + (x.pack ? 1 : 0), 0);
+  const site = "https://kuan-weekly.vercel.app";
+  const ld = [
+    {
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      name: "免費練習題・單元包",
+      description: "Saber數學 免費練習題，依單元整理，每份都有題目和解答。",
+      url: `${site}/units`,
+      inLanguage: "zh-TW",
+      isAccessibleForFree: true,
+      mainEntity: {
+        "@type": "ItemList",
+        numberOfItems: units.length,
+        itemListElement: units.map(({ u }, i) => ({
+          "@type": "ListItem",
+          position: i + 1,
+          name: u.title,
+          url: `${site}/units/${u.slug}`,
+        })),
+      },
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "寬數週練", item: site },
+        { "@type": "ListItem", position: 2, name: "免費練習題・單元包", item: `${site}/units` },
+      ],
+    },
+  ];
 
   return (
     <>
@@ -43,6 +73,7 @@ export default function UnitsPage() {
         <TrackView kind="units_view" />
       </Suspense>
       <main id="main" className="section practice-page">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, "\\u003c") }} />
         <div className="wrap" style={{ maxWidth: 760 }}>
           <p className="kicker">Saber數學</p>
           <h1 className="display practice-title">免費練習題・單元包</h1>
