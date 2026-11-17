@@ -42,6 +42,27 @@ export default function VideosPracticePage() {
     .map((u) => ({ key: u.slug, n: rows.filter((r) => r.unit === u.slug).length, title: u.title }))
     .filter((u) => u.n > 0)
     .map((u) => ({ key: u.key, label: `${u.title}（${u.n}）` }));
+  const site = "https://kuan-weekly.vercel.app";
+  const ld = [
+    {
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      name: "影片練習題",
+      description: "看完 Saber數學 的短影片，用影片編號或標題找到對應的練習題，每份都附解答。",
+      url: `${site}/videos-practice`,
+      inLanguage: "zh-TW",
+      isAccessibleForFree: true,
+      isPartOf: { "@type": "WebSite", name: "寬數週練", url: site },
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "寬數週練", item: site },
+        { "@type": "ListItem", position: 2, name: "影片練習題", item: `${site}/videos-practice` },
+      ],
+    },
+  ];
 
   return (
     <>
@@ -50,6 +71,7 @@ export default function VideosPracticePage() {
         <TrackView kind="units_view" target="videos-practice" />
       </Suspense>
       <main id="main" className="section practice-page">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, "\\u003c") }} />
         <div className="wrap" style={{ maxWidth: 760 }}>
           <p className="kicker">Saber數學</p>
           <h1 className="display practice-title">影片練習題</h1>
