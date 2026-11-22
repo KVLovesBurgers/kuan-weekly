@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from "next";
-import Script from "next/script";
 import "./globals.css";
 import { SITE, SOCIAL } from "@/lib/config";
 import { Analytics } from "@vercel/analytics/next";
@@ -100,13 +99,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <AnalyticsEvents />
         <ZhValidation />
         <LateFonts />
-        <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`} strategy="lazyOnload" />
-        <Script id="ga4-gtag" strategy="lazyOnload">
-          {`window.dataLayer = window.dataLayer || [];
-function gtag(){dataLayer.push(arguments);}
-gtag('js', new Date());
-gtag('config', '${GA_MEASUREMENT_ID}');`}
-        </Script>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){var id=${JSON.stringify(GA_MEASUREMENT_ID)};var evs=["scroll","pointerdown","keydown","touchstart"];var started=false;function load(){if(started)return;started=true;evs.forEach(function(ev){window.removeEventListener(ev,load);});window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}window.gtag=gtag;var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id="+id;s.onload=function(){gtag("js",new Date());gtag("config",id);};document.head.appendChild(s);}evs.forEach(function(ev){window.addEventListener(ev,load,{once:true,passive:true});})})();`,
+          }}
+        />
       </body>
     </html>
   );
