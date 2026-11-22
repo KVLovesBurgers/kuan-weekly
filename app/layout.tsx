@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import Script from "next/script";
 import "./globals.css";
 import { SITE, SOCIAL } from "@/lib/config";
 import { Analytics } from "@vercel/analytics/next";
@@ -7,6 +8,8 @@ import { ZhValidation } from "@/components/ZhValidation";
 import { LateFonts } from "@/components/LateFonts";
 import { Suspense } from "react";
 import { FirstTouch } from "@/components/FirstTouch";
+
+const GA_MEASUREMENT_ID = "G-7NQ3TSFYX8";
 
 // 字型拆三份：內文 400（public/fonts，全站用字，唯一 preload）、粗體 500–700（只含粗體出現過的字）、標題襯線（只含標題用字）。後兩份由 LateFonts 在 load 之後才載。
 // 內文兩份的 @font-face 在 globals.css；子集外的字會逐字落到後面的系統字型。
@@ -97,6 +100,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <AnalyticsEvents />
         <ZhValidation />
         <LateFonts />
+        <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`} strategy="lazyOnload" />
+        <Script id="ga4-gtag" strategy="lazyOnload">
+          {`window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', '${GA_MEASUREMENT_ID}');`}
+        </Script>
       </body>
     </html>
   );
