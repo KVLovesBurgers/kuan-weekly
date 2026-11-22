@@ -10,7 +10,7 @@ import { SampleImg } from "@/components/SampleImg";
 import { DiagCta } from "@/components/DiagCta";
 import { cachedSeatsRemaining } from "@/lib/seats";
 import { TierPrices } from "@/components/TierPrices";
-import { OPEN_TIERS, START_NOTE, MIN_MONTHLY, FIRST_WEEK_CONTENT, CAP_DATE, GSAT_DATE, capCountdownNote, capDaysLeft, gsatDaysLeft, PRICE_RULE, TIER_PRICES, YEARLY_NOTE, SAMPLE, SAT_BOOK, SHORTS, SITE, SOCIAL, seatCap, seatLabel, money, TIERED_YEARLY_TEXT, yearlyFromMonthly } from "@/lib/config";
+import { OPEN_TIERS, START_NOTE, MIN_MONTHLY, FIRST_WEEK_CONTENT, CAP_DATE, GSAT_DATE, capCountdownNote, capDaysLeft, gsatDaysLeft, PRICE_RULE, TIER_PRICES, YEARLY_NOTE, SAMPLE, SAT_BOOK, SHORTS, SITE, SOCIAL, money, TIERED_YEARLY_TEXT, yearlyFromMonthly } from "@/lib/config";
 
 // 行銷首頁改 ISR：邊緣快取、每 5 分鐘背景重算一次；後台開席時 revalidatePath("/") 會立即更新。
 export const revalidate = 300;
@@ -42,7 +42,6 @@ const offersLd = {
 export default async function HomePage() {
   const remaining = await cachedSeatsRemaining();
   const full = remaining <= 0;
-  const seat = seatLabel(remaining);
   const now = new Date();
   const daysLeft = gsatDaysLeft(now);
   const capDays = capDaysLeft(now);
@@ -121,15 +120,6 @@ export default async function HomePage() {
                 /月起・每位孩子，第一週 NT$199
                 <span className="hero-price-tiers">各級月費：{OPEN_TIERS.map((k) => `${TIER_PRICES[k].label} ${money(TIER_PRICES[k].monthly)}`).join("・")}</span>
               </p>
-              <p className="seat-chip">
-                {seat.text}
-                {seat.remaining !== null ? (
-                  <>
-                    {" "}
-                    <strong>{seat.remaining}</strong> 名
-                  </>
-                ) : null}
-              </p>
             </div>
             <Link href="/sample?track=gsat" className="hero-preview" aria-label="免費下載學測試閱：高三學測必錯 5 題">
               <span className="hero-preview-page hero-preview-page--back" aria-hidden="true">
@@ -154,10 +144,6 @@ export default async function HomePage() {
             <div>
               <strong className="display">兩份 PDF</strong>
               <span className="sub">學生題本＋家長解答，按孩子計價</span>
-            </div>
-            <div>
-              <strong className="display">限 {seatCap()} 名</strong>
-              <span className="sub">{seat.short === `限 ${seatCap()} 名` ? "依名額收，不超量" : seat.short}</span>
             </div>
           </div>
         </section>
@@ -366,7 +352,7 @@ export default async function HomePage() {
             <div className="cta-row">
               {full ? (
                 <Link href="/waitlist" className="btn btn-ink">
-                  名額已滿，登記候補
+                  登記候補
                 </Link>
               ) : (
                 <Link href="/login?next=/subscribe" className="btn btn-ink">
@@ -426,7 +412,6 @@ export default async function HomePage() {
                     SOCIAL.satKeyword +
                     "」。",
                 ],
-                ["名額滿了怎麼辦？", `限 ${seatCap()} 名，額滿後改候補。老師從後台看到候補名單後再通知開席。`],
                 ["匯款後多久開通？", "通常 1 個工作天內開通。請把轉帳證明寄到 " + SITE.contactEmail + "。"],
                 [
                   "每週什麼時候出題？",

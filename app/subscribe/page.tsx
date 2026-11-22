@@ -8,7 +8,7 @@ import { seatsRemaining } from "@/lib/db";
 import { startCheckout } from "@/app/actions/parent";
 import { SubscribeGradeOptions } from "@/components/GradeOptions";
 import { NeedsField } from "@/components/NeedsField";
-import { BANK_TRANSFER, NEEDS_LABEL, NEEDS_HINT, NEEDS_MAX, START_NOTE, SITE, seatLabel, PRICE_RULE, PLAN_MONTHLY_LABEL, PLAN_YEARLY_LABEL, YEARLY_NOTE } from "@/lib/config";
+import { BANK_TRANSFER, NEEDS_LABEL, NEEDS_HINT, NEEDS_MAX, START_NOTE, SITE, PRICE_RULE, PLAN_MONTHLY_LABEL, PLAN_YEARLY_LABEL, YEARLY_NOTE } from "@/lib/config";
 
 export const dynamic = "force-dynamic";
 
@@ -21,7 +21,6 @@ export default async function SubscribePage({
   if (!parent) redirect("/login?next=/subscribe");
   const remaining = await seatsRemaining();
   if (remaining <= 0) redirect("/waitlist");
-  const seat = seatLabel(remaining);
   const sp = await searchParams;
 
   return (
@@ -32,8 +31,7 @@ export default async function SubscribePage({
           <p className="kicker">訂閱 · 第 2 步／共 3 步</p>
           <h1 className="display">為一名孩子登記週練</h1>
           <p className="muted">
-            {seat.text}
-            {seat.remaining !== null ? ` ${seat.remaining} 名` : ""}。送出後會看到匯款帳號；轉帳完成請把證明寄到老師信箱，確認後開通。
+            送出後會看到匯款帳號；轉帳完成請把證明寄到老師信箱，確認後開通。
           </p>
           <p className="muted" style={{ marginTop: 4 }}>
             {PRICE_RULE}。{START_NOTE}

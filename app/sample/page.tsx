@@ -23,7 +23,7 @@ import {
   type SampleTrack,
 } from "@/lib/leads";
 import { getDb, seatsRemaining } from "@/lib/db";
-import { BANK_TRANSFER, GRADE_OPTIONS, GRADE_SAMPLES, GRADE_SAMPLES_NOTE, SAMPLE, SAMPLES, SITE, SOCIAL, seatLabel, money } from "@/lib/config";
+import { BANK_TRANSFER, GRADE_OPTIONS, GRADE_SAMPLES, GRADE_SAMPLES_NOTE, SAMPLE, SAMPLES, SITE, SOCIAL, money } from "@/lib/config";
 
 export const metadata: Metadata = {
   title: "免費題本試閱｜寬數週練・國中數學每週練習",
@@ -69,7 +69,6 @@ export default async function SamplePage({
   const justUnlocked = unlocked && one(sp.ok) === "1";
   const remaining = await seatsRemaining();
   const full = remaining <= 0;
-  const seat = seatLabel(remaining);
   const track: SampleTrack = cleanTrack(one(sp.track)) || cleanTrack(jar.get(LEAD_TRACK_COOKIE)?.value) || "jh";
   const pack = SAMPLES[track];
   const leadGrade = jar.get(LEAD_GRADE_COOKIE)?.value ?? "";
@@ -346,8 +345,7 @@ export default async function SamplePage({
                   覺得適合，直接匯款訂閱
                 </h2>
                 <p className="muted" style={{ margin: "0 0 12px", fontSize: 14 }}>
-                  {FREE_WEEK_RULE}；也可年繳（依年級：{TIERED_YEARLY_TEXT}，＝月費×10），每位孩子計價。{seat.text}
-                  {seat.remaining !== null ? ` ${seat.remaining} 名` : ""}。用剛剛留的信箱登記，不用再收登入信。
+                  {FREE_WEEK_RULE}；也可年繳（依年級：{TIERED_YEARLY_TEXT}，＝月費×10），每位孩子計價。用剛剛留的信箱登記，不用再收登入信。
                 </p>
                 {error && one(sp.error).includes("孩子") ? (
                   <p className="banner warn" role="alert">
@@ -394,8 +392,7 @@ export default async function SamplePage({
                     {FREE_WEEK_RULE}
                   </p>
                   <p className="muted" style={{ margin: 0, fontSize: 14 }}>
-                    也可選年繳（{YEARLY_NOTE}）。{seat.text}
-                    {seat.remaining !== null ? ` ${seat.remaining} 名` : ""}。
+                    也可選年繳（{YEARLY_NOTE}）。
                   </p>
                   <ol className="steps-list">
                     <li>{unlocked ? "用信箱登入（不設密碼）" : "先在上面留信箱領試閱"}</li>
@@ -406,7 +403,7 @@ export default async function SamplePage({
                 <div className="cta-row" style={{ marginTop: 0 }}>
                   {full ? (
                     <Link href="/waitlist" className="btn btn-ink">
-                      名額已滿，加入候補
+                      加入候補
                     </Link>
                   ) : unlocked ? (
                     <Link href="/login?next=/subscribe" className="btn btn-ink">

@@ -45,7 +45,7 @@ export default async function PayPage({
         <p className="kicker">訂閱 · 第 3 步／共 3 步</p>
         <h1 className="display">匯款開通</h1>
         <p className="muted">
-          目前以銀行轉帳收款。匯完請把證明寄到老師信箱，確認入帳後會為「{child?.display_name ?? "孩子"}」開通正取。
+          目前以銀行轉帳收款。匯完請把證明寄到老師信箱，確認入帳後會為「{child?.display_name ?? "孩子"}」開通。
         </p>
 
         <div className="card" style={{ marginTop: 20 }}>
