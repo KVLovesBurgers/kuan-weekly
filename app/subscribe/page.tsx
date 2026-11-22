@@ -8,7 +8,7 @@ import { seatsRemaining } from "@/lib/db";
 import { startCheckout } from "@/app/actions/parent";
 import { SubscribeGradeOptions } from "@/components/GradeOptions";
 import { NeedsField } from "@/components/NeedsField";
-import { BANK_TRANSFER, NEEDS_LABEL, NEEDS_HINT, NEEDS_MAX, START_NOTE, SITE, PRICE_RULE, PLAN_MONTHLY_LABEL, PLAN_YEARLY_LABEL, YEARLY_NOTE } from "@/lib/config";
+import { BANK_TRANSFER, NEEDS_LABEL, NEEDS_HINT, NEEDS_MAX, SITE, PRICE_RULE, PLAN_MONTHLY_LABEL, PLAN_YEARLY_LABEL, YEARLY_NOTE } from "@/lib/config";
 
 export const dynamic = "force-dynamic";
 
@@ -34,7 +34,7 @@ export default async function SubscribePage({
             送出後會看到匯款帳號；轉帳完成請把證明寄到老師信箱，確認後開通。
           </p>
           <p className="muted" style={{ marginTop: 4 }}>
-            {PRICE_RULE}。{START_NOTE}
+            {PRICE_RULE}
           </p>
 
           <div className="banner" style={{ marginTop: 16 }}>

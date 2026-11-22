@@ -10,7 +10,7 @@ import { SampleImg } from "@/components/SampleImg";
 import { DiagCta } from "@/components/DiagCta";
 import { cachedSeatsRemaining } from "@/lib/seats";
 import { TierPrices } from "@/components/TierPrices";
-import { OPEN_TIERS, START_NOTE, MIN_MONTHLY, FIRST_WEEK_CONTENT, CAP_DATE, GSAT_DATE, capCountdownNote, capDaysLeft, gsatDaysLeft, PRICE_RULE, TIER_PRICES, YEARLY_NOTE, SAMPLE, SAT_BOOK, SHORTS, SITE, SOCIAL, money, TIERED_YEARLY_TEXT, yearlyFromMonthly } from "@/lib/config";
+import { OPEN_TIERS, MIN_MONTHLY, CAP_DATE, GSAT_DATE, capCountdownNote, capDaysLeft, gsatDaysLeft, PRICE_RULE, TIER_PRICES, YEARLY_NOTE, SAMPLE, SAT_BOOK, SHORTS, SITE, SOCIAL, money, TIERED_YEARLY_TEXT, yearlyFromMonthly } from "@/lib/config";
 
 // 行銷首頁改 ISR：邊緣快取、每 5 分鐘背景重算一次；後台開席時 revalidatePath("/") 會立即更新。
 export const revalidate = 300;
@@ -117,7 +117,7 @@ export default async function HomePage() {
                   {SITE.currency}
                   {money(MIN_MONTHLY)}
                 </strong>{" "}
-                /月起・每位孩子，第一週 NT$199
+                /月起・每位孩子
                 <span className="hero-price-tiers">各級月費：{OPEN_TIERS.map((k) => `${TIER_PRICES[k].label} ${money(TIER_PRICES[k].monthly)}`).join("・")}</span>
               </p>
             </div>
@@ -324,14 +324,13 @@ export default async function HomePage() {
             <p className="kicker">03</p>
             <h2 className="display">方案</h2>
             <p className="muted">
-              一位孩子一份週練。{PRICE_RULE}。{START_NOTE}第二個孩子再加一席。目前以匯款開通；轉帳證明寄到老師信箱，確認後開席。
+              一位孩子一份週練。{PRICE_RULE}。第二個孩子再加一席。目前以匯款開通；轉帳證明寄到老師信箱，確認後開席。
             </p>
-            <p className="muted" style={{ fontSize: 14 }}>{FIRST_WEEK_CONTENT}</p>
             <div className="grid-2" style={{ marginTop: 28 }}>
               <article className="card">
                 <p className="kicker">按月</p>
                 <TierPrices />
-                <p className="muted">第一週 NT$199，之後依年級每月：國小 699／國中 799／高中 999／SAT 1,099／AMC 1,099。要停用請寄信 {SITE.contactEmail}。</p>
+                <p className="muted">依年級每月：國小 699／國中 799／高中 999／SAT 1,099／AMC 1,099，一個月起。要停用請寄信 {SITE.contactEmail}。</p>
               </article>
               <article className="card">
                 <p className="kicker">按年（＝月費×10）</p>
@@ -406,7 +405,7 @@ export default async function HomePage() {
                 ],
                 [
                   "會出 SAT 嗎？",
-                  "會。訂閱時年級選 SAT Math（週練月費 NT$" + money(TIER_PRICES.sat.monthly) + "，第一週 NT$199），依你填的需求，老師製作客製題本：題目英文、解答中文講解，對準 Digital SAT。另有 Digital SAT 完整數學講義，是另外販售的一次性電子 PDF，不是週練訂閱（21 章＋2 套模考，電子 PDF，NT$" +
+                  "會。訂閱時年級選 SAT Math（週練月費 NT$" + money(TIER_PRICES.sat.monthly) + "，一個月起），依你填的需求，老師製作客製題本：題目英文、解答中文講解，對準 Digital SAT。另有 Digital SAT 完整數學講義，是另外販售的一次性電子 PDF，不是週練訂閱（21 章＋2 套模考，電子 PDF，NT$" +
                     money(SAT_BOOK.price) +
                     "），第 1 章可免費試閱，購買請私訊「" +
                     SOCIAL.satKeyword +
@@ -417,7 +416,6 @@ export default async function HomePage() {
                   "每週什麼時候出題？",
                   "通常每週一前後固定出題。開通後下一週起算；若當週已發布，開通後即可下載已發布週次。",
                 ],
-                ["第一週怎麼算？什麼時候開始月繳？", PRICE_RULE + "。" + START_NOTE + YEARLY_NOTE + "。" + FIRST_WEEK_CONTENT],
                 ["怎麼停用？已匯款能退嗎？", "要停用請寄信即可。已匯款的當期不退，請開通前確認方案。"],
                 ["第二個孩子怎麼訂？同帳號可以嗎？", "第二個孩子再訂一席。同一家長帳號可掛多名孩子。"],
                 ["個資怎麼用？", "privacy"],

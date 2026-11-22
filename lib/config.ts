@@ -156,7 +156,7 @@ export function capCountdownNote(now = new Date()) {
 export const money = (n: number) => n.toLocaleString("en-US");
 
 /**
- * 週練訂閱收費（2026-10-26 月費；2026-10-28 年繳＝月費×10）：第一週一律 NT$199，之後依年級每月：國小 699／國中 799／高中 999／SAT 1,099／AMC 1,099。
+ * 週練訂閱收費（2026-10-26 月費；2026-10-28 年繳＝月費×10；2026-11-22 起不再有第一週 NT$199，一個月起）：依年級每月：國小 699／國中 799／高中 999／SAT 1,099／AMC 1,099。
  * 年繳＝該年級月費 × 10（約等於 10 個月價、省 2 個月）：小學 6,990／國中 7,990／高中 9,990／SAT・AMC 10,990。各年級皆可年繳。
  */
 export type PriceTier = "elementary" | "junior" | "senior" | "sat" | "amc";
@@ -230,19 +230,16 @@ export const PLAN_YEARLY_LABEL = `年繳 ${OPEN_TIERS.map((k) => `${TIER_PRICES[
 /** 起算日說明（頁面、FAQ、匯款頁共用） */
 const p = (k: PriceTier) => money(TIER_PRICES[k].monthly);
 const py = (k: PriceTier) => money(yearlyFromMonthly(TIER_PRICES[k].monthly));
-/** 對外一句：第一週 NT$199，之後依年級每月：國小 699／國中 799／高中 999／SAT 1,099／AMC 1,099 */
+/** 對外一句：依年級每月：國小 699／國中 799／高中 999／SAT 1,099／AMC 1,099，一個月起 */
 export const TIERED_MONTHLY_TEXT = `國小 ${p("elementary")}／國中 ${p("junior")}／高中 ${p("senior")}／SAT ${p("sat")}／AMC ${p("amc")}`;
 export const TIERED_YEARLY_TEXT = `國小 ${py("elementary")}／國中 ${py("junior")}／高中 ${py("senior")}／SAT ${py("sat")}／AMC ${py("amc")}`;
-export const START_NOTE = `第一週 NT$199（開通起算 7 天），之後依年級每月：${TIERED_MONTHLY_TEXT}。`;
-export const FREE_WEEK_RULE = `第一週 NT$199，之後依年級每月：${TIERED_MONTHLY_TEXT}`;
-/** 2026-10-26：分級 */
+export const START_NOTE = `依年級每月：${TIERED_MONTHLY_TEXT}，一個月起。`;
+export const FREE_WEEK_RULE = `依年級每月：${TIERED_MONTHLY_TEXT}，一個月起`;
+/** 2026-10-26：分級；2026-11-22 起一個月起、不再有第一週 199。 */
 export const PRICE_RULE = `${FREE_WEEK_RULE}（每位孩子；四週題本＋家長解答）`;
 export const YEARLY_NOTE = `年繳依年級：${TIERED_YEARLY_TEXT}（＝該年級月費×10）`;
 /** 匯款處用句（使用者 2026-10-24 核准原文） */
-export const PAY_NOTE = `第一週 NT$199，之後依年級每月：${TIERED_MONTHLY_TEXT}。請在開始前匯款。`;
-/** 第一週實際可得內容（據實）。 */
-export const FIRST_WEEK_CONTENT =
-  "第一週的內容：國一、國二、國三是完整一週題本（學生題本 15 題＋家長解答）；小學、高中、SAT、AMC 是依你填的需求，老師製作客製題本。";
+export const PAY_NOTE = `依年級每月：${TIERED_MONTHLY_TEXT}，一個月起。請在開始前匯款。`;
 /** 小學、高中、SAT、AMC 必填「孩子的需求」；國中選填。 */
 export function needsRequired(grade: string) {
   const t = priceTier(grade);
