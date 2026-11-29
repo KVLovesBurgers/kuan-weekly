@@ -75,8 +75,8 @@ export function DiagClient({ sets }: { sets: DiagSetView[] }) {
     return (
       <section className="quiz-intro">
         <p className="eyebrow">免費段考弱點檢測</p>
-        <h1 className="quiz-title">{EXAM_CAMPAIGN.diagTitlePending}</h1>
-        <p className="quiz-lead">{EXAM_CAMPAIGN.diagLeadPending}</p>
+        <h1 className="quiz-title">{EXAM_CAMPAIGN.diagTitle}</h1>
+        <p className="quiz-lead">{EXAM_CAMPAIGN.diagLead}</p>
         <h2 className="diag-h">國中</h2>
         <div className="quiz-pick">
           {sets.filter((s) => s.level === "國中").map((s) => (
@@ -148,6 +148,12 @@ export function DiagClient({ sets }: { sets: DiagSetView[] }) {
           ) : null}
         </div>
 
+        <p className="quiz-note" style={{ marginTop: 16 }}>
+          測完弱的部分，可以用第三次段考加強卷補。
+          <a className="u" href="/?src=diag-result#exam-pack">看週練站加強卷</a>
+          {" · "}
+          <a className="u" href="https://kuanmath.vercel.app/?src=diag-result#exam99" target="_blank" rel="noopener">看各級範圍</a>
+        </p>
         <p className="cta-row" style={{ marginTop: 16 }}>
           <a className="btn btn-ink" href={`/sample?${carrySourceQuery("diag")}&grade=${set.id}#grade-${set.id}`}>領對應年級試閱</a>
         </p>
@@ -159,7 +165,7 @@ export function DiagClient({ sets }: { sets: DiagSetView[] }) {
           <form className="quiz-submit card" onSubmit={onUnlock} id="unlock">
             <h2 className="diag-h" style={{ margin: 0 }}>{set.hasPacks ? "看每題詳解＋領免費一週週練" : "看每題詳解"}</h2>
             <p className="quiz-note" style={{ fontSize: 15 }}>
-              {set.hasPacks ? <>留下 Email，馬上在這頁看到每題詳解，並拿到 {set.label} {EXAM_CAMPAIGN.diagUnlockPackPhrasePending} 的一週週練（學生題本＋家長解答）。</> : <>留下 Email，馬上在這頁看到每題詳解。</>}
+              {set.hasPacks ? <>留下 Email，馬上在這頁看到每題詳解，並拿到 {set.label} {EXAM_CAMPAIGN.diagUnlockPackPhrase} 的一週週練（學生題本＋家長解答）。</> : <>留下 Email，馬上在這頁看到每題詳解。</>}
             </p>
             <div className="diag-role" role="radiogroup" aria-label="身分">
               {["家長", "學生"].map((r) => (

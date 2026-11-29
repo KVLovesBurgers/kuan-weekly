@@ -61,9 +61,9 @@ export default async function HomePage() {
           <div className="wrap">
             <div className="exam-card">
               <div>
-                <p className="kicker">{EXAM_CAMPAIGN.kickerPending}</p>
+                <p className="kicker">{EXAM_CAMPAIGN.kicker}</p>
                 <h2 className="exam-card-h display">{EXAM_CAMPAIGN.packTitle}</h2>
-                <p className="sub">國中（國一～國三）偏難加強卷，{EXAM_CAMPAIGN.packAimPending}；也有高一、高二卷。每級兩份 PDF：學生卷可列印作答，詳解家長卷附答案與步驟。電子檔，付款確認後傳送。</p>
+                <p className="sub">國中（國一～國三）偏難加強卷，{EXAM_CAMPAIGN.packAim}也有高一、高二數A卷。國中約 1/15–1/20，高中約 1/18–1/19。每級兩份 PDF：學生卷可列印作答，詳解家長卷附答案與步驟。電子檔，付款確認後傳送。</p>
                 <p className="exam-card-price"><strong>單級 NT$99</strong>・<strong>全套（國一～高二）NT$399</strong></p>
               </div>
               <div className="exam-card-cta">

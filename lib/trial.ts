@@ -14,9 +14,9 @@ export const TRIAL_D6_KIND = "trial_d6";
 
 export type TrialPack = { id: string; label: string; unit: string; studentPages: number; parentPages: number };
 export const TRIAL_PACKS: Record<string, TrialPack> = {
-  g7_frac: { id: "g7_frac", label: "國一", unit: EXAM_CAMPAIGN.trialUnitsPending.g7_frac, studentPages: 4, parentPages: 4 },
-  g8_sqrt: { id: "g8_sqrt", label: "國二", unit: EXAM_CAMPAIGN.trialUnitsPending.g8_sqrt, studentPages: 3, parentPages: 4 },
-  g9_circle: { id: "g9_circle", label: "國三", unit: EXAM_CAMPAIGN.trialUnitsPending.g9_circle, studentPages: 3, parentPages: 4 },
+  g7_frac: { id: "g7_frac", label: "國一", unit: EXAM_CAMPAIGN.trialUnits.g7_frac, studentPages: 4, parentPages: 4 },
+  g8_sqrt: { id: "g8_sqrt", label: "國二", unit: EXAM_CAMPAIGN.trialUnits.g8_sqrt, studentPages: 3, parentPages: 4 },
+  g9_circle: { id: "g9_circle", label: "國三", unit: EXAM_CAMPAIGN.trialUnits.g9_circle, studentPages: 3, parentPages: 4 },
   g9_similar: { id: "g9_similar", label: "國三", unit: "相似形（會考必考）", studentPages: 3, parentPages: 4 },
   g12_log_A: { id: "g12_log_A", label: "學測數A", unit: "指數與對數", studentPages: 3, parentPages: 4 },
   g12_prob_B: { id: "g12_prob_B", label: "學測數B", unit: "排列組合與機率", studentPages: 3, parentPages: 4 },

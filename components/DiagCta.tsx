@@ -10,7 +10,7 @@ export function DiagCta({ src, variant = "inline" }: { src: string; variant?: "b
   return (
     <aside className={`diag-cta diag-cta--${variant}`} aria-label="免費段考弱點檢測">
       <div className="diag-cta-text">
-        <p className="eyebrow">{EXAM_CAMPAIGN.diagCtaEyebrowPending}</p>
+        <p className="eyebrow">{EXAM_CAMPAIGN.diagCtaEyebrow}</p>
         <h2 className="diag-cta-h">先找出弱點單元，再決定怎麼補</h2>
         <p className="diag-cta-p">
           國一、國二、國三、高一、高二、高三各一份，8 到 10 題單選，大約 10 分鐘。交卷馬上看分數和弱點單元；留下 Email 可看每題詳解，國中與高三另可領對應範圍的免費一週週練。

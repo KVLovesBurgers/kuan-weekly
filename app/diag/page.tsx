@@ -9,8 +9,8 @@ import { tex } from "@/components/UnitLesson";
 import { DIAG_SETS, diagQuestions, hasDiagPacks } from "@/lib/diag";
 import { EXAM_CAMPAIGN } from "@/lib/exam-campaign";
 
-const TITLE = EXAM_CAMPAIGN.diagMetaTitlePending;
-const DESC = EXAM_CAMPAIGN.diagMetaDescPending;
+const TITLE = EXAM_CAMPAIGN.diagMetaTitle;
+const DESC = EXAM_CAMPAIGN.diagMetaDesc;
 
 export const metadata: Metadata = {
   title: TITLE,

@@ -260,7 +260,7 @@ export const LEARN_PAGES_3: LearnPage[] = [
     "keyword": "-3的平方",
     "title": "−3² 是 9 還是 −9？國一四則運算順序 5 題詳解｜Saber數學",
     "h1": "−3² 是多少：國一運算順序一次看懂",
-    description: EXAM_CAMPAIGN.learnOrderOfOpsDescPending,
+    description: EXAM_CAMPAIGN.learnOrderOfOpsDesc,
     "level": "國中",
     "teaches": "負數的次方、四則運算順序、乘除由左到右",
     "short": {
