@@ -689,3 +689,43 @@ picture { display: contents; }
 .exam-card-price { margin: 10px 0 0; font-size: 17px; }
 .exam-card-cta { display: flex; flex-direction: column; gap: 10px; min-width: 220px; }
 @media (max-width: 720px) { .exam-card { flex-direction: column; align-items: stretch; padding: 16px; } .exam-card-cta { min-width: 0; } }
+
+/* ---- 2026-11-29 motion（使用者逐項核准：主視覺逐行、區塊上浮、卡片輕抬、錨點避開固定選單、減少動態） ---- */
+/* 7. 錨點區塊：點導覽時標題不被固定選單（64px）蓋住 */
+#main > section[id] { scroll-margin-top: 80px; }
+
+/* 2. 主視覺標題逐行出現：只在進站播一次，半秒內完成；只動標題，價格／按鈕／倒數一開始就在 */
+.hero .hl { display: inline-block; animation: hl-in 0.32s cubic-bezier(.2,.7,.2,1) both; }
+.hero .hl-2 { animation-delay: 0.08s; }
+.hero .hl-3 { animation-delay: 0.16s; }
+html[data-hero-played] .hero .hl { animation: none; }
+@keyframes hl-in {
+  from { opacity: 0.01; transform: translateY(0.35em); }
+  to { opacity: 1; transform: none; }
+}
+
+/* 3. 介紹區塊捲到時輕輕上浮一次（JS 只替還在畫面下方的區塊加 .rv；沒 JS 時內容照常顯示） */
+.rv { opacity: 0; transform: translateY(14px); }
+.rv.rv-in { opacity: 1; transform: none; transition: opacity 0.4s ease-out, transform 0.4s cubic-bezier(.2,.7,.2,1); }
+
+/* 4. 介紹卡片滑過／輕點時輕輕抬起（只用 transform，不擠動旁邊文字） */
+.path-steps .card, #how .card, .rules-panel .card { transition: transform 0.18s ease, box-shadow 0.18s ease; }
+@media (hover: hover) {
+  .path-steps .card:hover, #how .card:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover), 0 10px 24px rgba(15, 20, 25, 0.08); }
+  .rules-panel .card:hover { transform: translateY(-3px); box-shadow: 0 0 0 1px color-mix(in srgb, var(--paper) 22%, transparent), 0 10px 24px rgba(0, 0, 0, 0.25); }
+}
+.path-steps .card:active, #how .card:active, .rules-panel .card:active { transform: translateY(-2px); }
+
+/* 1. 開啟「減少動態」：不播任何動畫、捲動與選單直接跳 */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .rv { opacity: 1 !important; transform: none !important; }
+  .path-steps .card:hover, #how .card:hover, .rules-panel .card:hover,
+  .path-steps .card:active, #how .card:active, .rules-panel .card:active,
+  .hero-preview:hover .hero-preview-page:not(.hero-preview-page--back), .short-play:hover img { transform: none !important; }
+}

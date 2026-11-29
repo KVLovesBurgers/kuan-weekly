@@ -8,6 +8,7 @@ import { LiteYouTube } from "@/components/LiteYouTube";
 import { InstagramIcon, SocialDm } from "@/components/SocialDm";
 import { SampleImg } from "@/components/SampleImg";
 import { DiagCta } from "@/components/DiagCta";
+import { Motion } from "@/components/Motion";
 import { cachedSeatsRemaining } from "@/lib/seats";
 import { TierPrices } from "@/components/TierPrices";
 import { OPEN_TIERS, MIN_MONTHLY, CAP_DATE, GSAT_DATE, capCountdownNote, capDaysLeft, gsatDaysLeft, PRICE_RULE, TIER_PRICES, YEARLY_NOTE, SAMPLE, SAT_BOOK, SHORTS, SITE, SOCIAL, money, TIERED_YEARLY_TEXT, yearlyFromMonthly } from "@/lib/config";
@@ -92,11 +93,13 @@ export default async function HomePage() {
                   </p>
                 ) : null}
               </div>
-              <h1 className="display">寬數週練</h1>
+              <h1 className="display">
+                <span className="hl hl-1">寬數週練</span>
+              </h1>
               <p className="promise display">
-                每週把必錯題
+                <span className="hl hl-2">每週把必錯題</span>
                 <br />
-                練到不錯。
+                <span className="hl hl-3">練到不錯。</span>
               </p>
               <p className="sub hero-sub">
                 每週一份學生題本＋一份家長解答。家長不用會數學，照著解答就能對答案、看出孩子卡在哪。國中跟段考、高一高二打基礎、高三衝學測，SAT 也可以排。
@@ -155,7 +158,7 @@ export default async function HomePage() {
         </section>
 
         <section id="path" className="section">
-          <div className="wrap">
+          <div data-reveal className="wrap">
             <p className="kicker">三步看懂適不適合</p>
             <h2 className="display">免費練習題 → 試閱 → 方案</h2>
             <div className="path-steps">
@@ -186,7 +189,7 @@ export default async function HomePage() {
         </section>
 
         <section id="samples" className="section">
-          <div className="wrap">
+          <div data-reveal className="wrap">
             <p className="kicker">題本試閱</p>
             <h2 className="display">每週兩份 PDF 長這樣</h2>
             <p className="muted" style={{ maxWidth: 580 }}>
@@ -234,7 +237,7 @@ export default async function HomePage() {
         </section>
 
         <section id="videos" className="section ink-panel">
-          <div className="wrap">
+          <div data-reveal className="wrap">
             <p className="kicker">畫圖一眼懂</p>
             <h2 className="display">看吳寬老師怎麼教</h2>
             <p className="sub" style={{ maxWidth: 600 }}>
@@ -254,7 +257,7 @@ export default async function HomePage() {
         </section>
 
         <section id="teacher" className="section">
-          <div className="wrap" style={{ maxWidth: 720 }}>
+          <div data-reveal className="wrap" style={{ maxWidth: 720 }}>
             <p className="kicker">吳寬老師｜寬數</p>
             <h2 className="display">誰在出題</h2>
             <p className="muted" style={{ marginTop: 12 }}>
@@ -271,7 +274,7 @@ export default async function HomePage() {
         </section>
 
         <section id="how" className="section" style={{ paddingTop: 0 }}>
-          <div className="wrap">
+          <div data-reveal className="wrap">
             <p className="kicker">01</p>
             <h2 className="display">一週怎麼走完</h2>
             <p className="muted" style={{ maxWidth: 560 }}>
@@ -296,8 +299,8 @@ export default async function HomePage() {
           </div>
         </section>
 
-        <section className="section ink-panel">
-          <div className="wrap">
+        <section className="section ink-panel rules-panel">
+          <div data-reveal className="wrap">
             <p className="kicker">02</p>
             <h2 className="display">出題會看的四件事</h2>
             <p className="sub" style={{ maxWidth: 560 }}>
@@ -493,6 +496,7 @@ export default async function HomePage() {
           </div>
         </section>
       </main>
+      <Motion />
       <Footer />
     </>
   );
