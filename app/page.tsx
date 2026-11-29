@@ -56,12 +56,12 @@ export default async function HomePage() {
         <Suspense fallback={null}>
           <StudentHero />
         </Suspense>
-        <section id="exam-pack" className="exam-band" aria-label="第二次段考加強卷">
+        <section id="exam-pack" className="exam-band" aria-label="第三次段考加強卷">
           <div className="wrap">
             <div className="exam-card">
               <div>
                 <p className="kicker">段考前首推｜第二次段考約 11/25–11/26</p>
-                <h2 className="exam-card-h display">第二次段考加強卷</h2>
+                <h2 className="exam-card-h display">第三次段考加強卷</h2>
                 <p className="sub">國中（國一～國三）偏難加強卷，對準第二次段考常見單元；也有高一、高二卷。每級兩份 PDF：學生卷可列印作答，詳解家長卷附答案與步驟。電子檔，付款確認後傳送。</p>
                 <p className="exam-card-price"><strong>單級 NT$99</strong>・<strong>全套（國一～高二）NT$399</strong></p>
               </div>

@@ -686,7 +686,7 @@ picture { display: contents; }
 #custom-week { scroll-margin-top: 80px; }
 
 
-/* 第二次段考加強卷首推區 */
+/* 第三次段考加強卷首推區 */
 .exam-band { padding: 24px 0 0; }
 .exam-card { display: flex; gap: 24px; align-items: center; justify-content: space-between; padding: 22px 24px; border-radius: 16px; background: var(--paper-raised); box-shadow: var(--shadow-border); }
 .exam-card-h { margin: 4px 0 8px; font-size: clamp(24px, 4vw, 34px); }
