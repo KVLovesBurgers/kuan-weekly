@@ -1,4 +1,4 @@
-import { FREE_WEEK_RULE, TIERED_MONTHLY_TEXT, MIN_MONTHLY, PLAN_YEARLY_LABEL, TIERED_YEARLY_TEXT, YEARLY_NOTE } from "@/lib/config";
+import { SAMPLE, SAMPLES, SOCIAL, GRADE_SAMPLES, GRADE_SAMPLES_NOTE } from "@/lib/config";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Header } from "@/components/Header";
@@ -7,7 +7,7 @@ import { SocialDm } from "@/components/SocialDm";
 import { SampleImg } from "@/components/SampleImg";
 import { cookies } from "next/headers";
 import { getParent } from "@/lib/auth";
-import { startSampleCheckout, submitSampleLead } from "@/app/actions/lead";
+import { submitCustomWeekRequest, submitSampleLead } from "@/app/actions/lead";
 import {
   cleanSrc,
   cleanTrack,
@@ -16,14 +16,11 @@ import {
   LEAD_GRADES,
   LEAD_GRADE_COOKIE,
   GRADE_SAMPLE_KEY,
-  LEAD_ID_COOKIE,
   LEAD_ROLES,
   LEAD_TRACK_COOKIE,
-  LEAD_TRADE_COOKIE,
+  CUSTOM_WEEK_EDITIONS,
   type SampleTrack,
 } from "@/lib/leads";
-import { getDb, seatsRemaining } from "@/lib/db";
-import { BANK_TRANSFER, GRADE_OPTIONS, GRADE_SAMPLES, GRADE_SAMPLES_NOTE, SAMPLE, SAMPLES, SITE, SOCIAL, money } from "@/lib/config";
 
 export const metadata: Metadata = {
   title: "免費題本試閱｜寬數週練・國中數學每週練習",
@@ -67,33 +64,13 @@ export default async function SamplePage({
   const jar = await cookies();
   const unlocked = jar.get(LEAD_COOKIE)?.value === "1" || Boolean(parent);
   const justUnlocked = unlocked && one(sp.ok) === "1";
-  const remaining = await seatsRemaining();
-  const full = remaining <= 0;
   const track: SampleTrack = cleanTrack(one(sp.track)) || cleanTrack(jar.get(LEAD_TRACK_COOKIE)?.value) || "jh";
   const pack = SAMPLES[track];
   const leadGrade = jar.get(LEAD_GRADE_COOKIE)?.value ?? "";
   const mine = GRADE_SAMPLES.find((g) => g.key === GRADE_SAMPLE_KEY[leadGrade]);
-  const leadId = jar.get(LEAD_ID_COOKIE)?.value ?? "";
-  const canQuickSubscribe = unlocked && Boolean(leadId) && !parent;
-  const tradeParam = one(sp.trade).slice(0, 40);
-  let order: { id: string; plan: string; amount: number; display_name: string; email: string } | undefined;
-  if (tradeParam && jar.get(LEAD_TRADE_COOKIE)?.value === tradeParam) {
-    const db = await getDb();
-    order = (await db
-      .prepare(
-        `SELECT c.id, c.plan, c.amount, ch.display_name, p.email FROM checkout_attempts c
-         JOIN children ch ON ch.id = c.child_id JOIN parents p ON p.id = c.parent_id WHERE c.id = ?`,
-      )
-      .get(tradeParam)) as typeof order;
-  }
-  const leadGradeDefault = track === "sat" ? "SAT Math" : track === "gsat" ? "高三" : "國一";
-  const mailto = order
-    ? `mailto:${BANK_TRANSFER.proofEmail}?subject=${encodeURIComponent(
-        `寬數週練匯款證明｜${order.display_name}｜${order.id}`,
-      )}&body=${encodeURIComponent(
-        `老師您好，\n\n已匯款 ${SITE.currency}${money(order.amount)}（${order.plan === "yearly" ? "年繳" : "月繳"}）。\n訂單編號：${order.id}\n孩子：${order.display_name}\n家長信箱：${order.email}\n\n（請附上轉帳證明截圖）\n`,
-      )}`
-    : "";
+  const customOk = one(sp.custom) === "1";
+  const customError = one(sp.custom_error).slice(0, 80);
+  const customGradeDefault = track === "sat" ? "SAT" : track === "gsat" ? "高三" : "國一";
   return (
     <>
       <Header parentEmail={parent?.email} />
@@ -112,14 +89,14 @@ export default async function SamplePage({
           </p>
           <nav className="cta-row sample-jumps" aria-label="依階段看範例題本" style={{ marginTop: 16 }}>
             {[
-              ["#grade-elem", "小學"],
-              ["#grade-g7", "國中（國一～國三）"],
-              ["#grade-g10", "高中（高一～高三）"],
-              ["#grade-sat", "SAT"],
-              ["#grade-amc8", "AMC 8／10／12"],
-            ].map(([href, label]) => (
-              <a key={href} href={href} className="btn btn-ink">
-                {label}
+              ["#grade-g7", "國中（國一～國三）", true],
+              ["#grade-elem", "小學", false],
+              ["#grade-g10", "高中（高一～高三）", false],
+              ["#grade-sat", "SAT", false],
+              ["#grade-amc8", "AMC 8／10／12", false],
+            ].map(([href, label, primary]) => (
+              <a key={href as string} href={href as string} className={primary ? "btn btn-steel" : "btn btn-ink"}>
+                {label as string}
               </a>
             ))}
           </nav>
@@ -306,120 +283,85 @@ export default async function SamplePage({
             </figure>
           </div>
 
-          <section id="subscribe" className="card next-step" style={{ marginTop: 36, scrollMarginTop: 80 }} aria-labelledby="next-step-title">
-            {order ? (
-              <div style={{ width: "100%" }}>
-                <p className="kicker">已登記・待匯款</p>
-                <h2 id="next-step-title" className="display" style={{ fontSize: 24, margin: "4px 0 8px" }}>
-                  匯款開通「{order.display_name}」的週練
-                </h2>
-                <p className="price" style={{ margin: "0 0 8px" }}>
-                  {SITE.currency}
-                  {money(order.amount)}
-                  <small>
-                    {" "}
-                    · {order.plan === "yearly" ? "年繳" : "月繳"} · 訂單 {order.id}
-                  </small>
+          <section id="custom-week" className="card next-step" style={{ marginTop: 36, scrollMarginTop: 80 }} aria-labelledby="custom-week-title">
+            <div style={{ width: "100%" }}>
+              <p className="kicker">看完試閱之後</p>
+              <h2 id="custom-week-title" className="display" style={{ fontSize: 24, margin: "4px 0 8px" }}>
+                免費拿一份客製一週題本
+              </h2>
+              <p className="muted" style={{ margin: "0 0 12px", fontSize: 14 }}>
+                留下孩子年級、學校版本、段考範圍和家長 Email。老師會依這些資料做一份免費客製一週題本，用 Email 回覆。不收款。
+              </p>
+              {customOk ? (
+                <p className="banner ok" role="status" style={{ margin: "0 0 16px" }}>
+                  已收到，老師會用 Email 回覆。
                 </p>
-                <p style={{ margin: "8px 0" }}>
-                  <strong>
-                    {BANK_TRANSFER.bankName}（{BANK_TRANSFER.bankCode}）
-                  </strong>
-                  <br />
-                  戶名：<strong>{BANK_TRANSFER.accountName}</strong>
-                  <br />
-                  帳號：<strong style={{ letterSpacing: "0.04em" }}>{BANK_TRANSFER.accountNumber}</strong>
+              ) : null}
+              {customError ? (
+                <p className="banner warn" role="alert" style={{ margin: "0 0 16px" }}>
+                  {customError}
                 </p>
-                <ol className="steps-list">
-                  <li>完成匯款，備註填孩子稱呼或訂單編號</li>
-                  <li>
-                    把轉帳證明寄到 <a href={mailto} className="u">{BANK_TRANSFER.proofEmail}</a>
-                  </li>
-                  <li>確認入帳後約 1 個工作天開通，之後用 {order.email} 登入後台下載每週題本</li>
-                </ol>
-              </div>
-            ) : canQuickSubscribe && !full ? (
-              <div style={{ width: "100%" }}>
-                <p className="kicker">看完試閱之後</p>
-                <h2 id="next-step-title" className="display" style={{ fontSize: 24, margin: "4px 0 4px" }}>
-                  覺得適合，直接匯款訂閱
-                </h2>
-                <p className="muted" style={{ margin: "0 0 12px", fontSize: 14 }}>
-                  {FREE_WEEK_RULE}；也可年繳（依年級：{TIERED_YEARLY_TEXT}，＝月費×10），每位孩子計價。用剛剛留的信箱登記，不用再收登入信。
-                </p>
-                {error && one(sp.error).includes("孩子") ? (
-                  <p className="banner warn" role="alert">
-                    {error}
-                  </p>
-                ) : null}
-                <form action={startSampleCheckout} className="form">
-                  <label htmlFor="sub_name">孩子稱呼*</label>
-                  <input id="sub_name" name="display_name" required maxLength={40} autoComplete="off" placeholder="例如：安安" />
-                  <label htmlFor="sub_grade">年級*</label>
-                  <select id="sub_grade" name="grade" required defaultValue={leadGradeDefault}>
-                    {GRADE_OPTIONS.map((g) => (
-                      <option key={g}>{g}</option>
-                    ))}
-                  </select>
-                  <label htmlFor="sub_target">應考目標</label>
-                  <input id="sub_target" name="exam_target" maxLength={200} placeholder="例如：學測數A、段考、SAT" />
-                  <label htmlFor="sub_plan">方案*</label>
-                  <select id="sub_plan" name="plan" required defaultValue="monthly">
-                    <option value="monthly">{`月繳（依年級：${TIERED_MONTHLY_TEXT}）`}</option>
-                    <option value="yearly">{PLAN_YEARLY_LABEL}</option>
-                  </select>
-                  <button className="btn btn-ink" type="submit">
-                    看匯款帳號
-                  </button>
-                  <p className="muted" style={{ margin: 0, fontSize: 13 }}>
-                    送出即表示已閱讀 <Link href="/privacy" className="u">隱私權政策</Link>。校內進度、弱點單元之後可在後台補。
-                  </p>
-                </form>
-              </div>
-            ) : (
-              <>
-                <div>
-                  <p className="kicker">看完試閱之後</p>
-                  <h2 id="next-step-title" className="display" style={{ fontSize: 24, margin: "4px 0 4px" }}>
-                    覺得適合，就為孩子訂閱週練
-                  </h2>
-                  <p className="price">
-                    {SITE.currency}
-                    {money(MIN_MONTHLY)}
-                    <small> /月起 · 每位孩子</small>
-                  </p>
-                  <p className="muted" style={{ margin: "0 0 6px", fontSize: 14 }}>
-                    {FREE_WEEK_RULE}
-                  </p>
-                  <p className="muted" style={{ margin: 0, fontSize: 14 }}>
-                    也可選年繳（{YEARLY_NOTE}）。
-                  </p>
-                  <ol className="steps-list">
-                    <li>{unlocked ? "用信箱登入（不設密碼）" : "先在上面留信箱領試閱"}</li>
-                    <li>填孩子年級與應考目標</li>
-                    <li>匯款後寄證明，約 1 個工作天開通</li>
-                  </ol>
-                </div>
-                <div className="cta-row" style={{ marginTop: 0 }}>
-                  {full ? (
-                    <Link href="/waitlist" className="btn btn-ink">
-                      加入候補
-                    </Link>
-                  ) : unlocked ? (
-                    <Link href="/login?next=/subscribe" className="btn btn-ink">
-                      為孩子訂閱週練
-                    </Link>
-                  ) : (
-                    <a href="#get" className="btn btn-ink">
-                      先領試閱
-                    </a>
-                  )}
-                  <Link href="/#pricing" className="btn btn-paper">
-                    看方案細節
+              ) : null}
+              <form action={submitCustomWeekRequest} className="form">
+                <input type="hidden" name="src" value={src} />
+                {ft ? <input type="hidden" name="ft" value={ft} /> : null}
+                {Object.entries(utm).map(([k, v]) => (v ? <input key={k} type="hidden" name={k} value={v} /> : null))}
+                <label htmlFor="cw_email">家長 Email（必填）</label>
+                <input
+                  id="cw_email"
+                  name="email"
+                  type="email"
+                  required
+                  maxLength={200}
+                  autoComplete="email"
+                  inputMode="email"
+                  placeholder="parent@example.com"
+                />
+                <label htmlFor="cw_grade">孩子年級（必填）</label>
+                <select id="cw_grade" name="grade" required defaultValue={customGradeDefault}>
+                  {LEAD_GRADES.map((g) => (
+                    <option key={g} value={g}>
+                      {g}
+                    </option>
+                  ))}
+                </select>
+                <label htmlFor="cw_edition">學校版本（必填）</label>
+                <select id="cw_edition" name="edition" required defaultValue="">
+                  <option value="" disabled>
+                    請選擇
+                  </option>
+                  {CUSTOM_WEEK_EDITIONS.map((e) => (
+                    <option key={e} value={e}>
+                      {e}
+                    </option>
+                  ))}
+                </select>
+                <label htmlFor="cw_range">段考範圍（必填）</label>
+                <input
+                  id="cw_range"
+                  name="exam_range"
+                  required
+                  maxLength={200}
+                  placeholder="例如：翰林版 2-2 到 3-2，或學校公告的範圍"
+                />
+                <label htmlFor="cw_name">孩子稱呼（選填）</label>
+                <input id="cw_name" name="child_name" maxLength={40} autoComplete="off" placeholder="例如：安安" />
+                <button className="btn btn-ink" type="submit">
+                  申請免費客製一週題本
+                </button>
+                <p className="muted" style={{ margin: 0, fontSize: 13 }}>
+                  信箱只用來寄送客製一週題本與回覆，不會提供給第三方；想刪除隨時來信告知。詳見
+                  <Link href="/privacy" className="u">
+                    隱私權政策
                   </Link>
-                </div>
-              </>
-            )}
+                  。想先看月費與匯款方式，請到
+                  <Link href="/#pricing" className="u">
+                    方案
+                  </Link>
+                  。
+                </p>
+              </form>
+            </div>
           </section>
 
           <div className="card" style={{ marginTop: 20 }}>

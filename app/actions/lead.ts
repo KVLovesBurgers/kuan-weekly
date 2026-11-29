@@ -5,8 +5,8 @@ import { redirect } from "next/navigation";
 import { after } from "next/server";
 import { getDb } from "@/lib/db";
 import { uid } from "@/lib/ids";
-import { mailConfigured, sendFollowupEmail, sendLeadAlert } from "@/lib/mail";
-import { cleanSrc, cleanUtm, LEAD_COOKIE, LEAD_GRADES, LEAD_ID_COOKIE, LEAD_ROLES, LEAD_TRACK_COOKIE, LEAD_TRADE_COOKIE, LEAD_GRADE_COOKIE, cleanTrack, trackForGrade } from "@/lib/leads";
+import { mailConfigured, sendFollowupEmail, sendLeadAlert, sendCustomWeekAlert } from "@/lib/mail";
+import { cleanSrc, cleanUtm, CUSTOM_WEEK_EDITIONS, LEAD_COOKIE, LEAD_GRADES, LEAD_ID_COOKIE, LEAD_ROLES, LEAD_TRACK_COOKIE, LEAD_TRADE_COOKIE, LEAD_GRADE_COOKIE, cleanTrack, trackForGrade } from "@/lib/leads";
 import { seatsRemaining } from "@/lib/db";
 import { buildScopeDelivery, buildTrialDelivery, isTestAddress, TRIAL_APPLY_KIND } from "@/lib/followup";
 import { isTrialLead, SCOPE_GRADES, SCOPE_OPTIONS, scopeKind, scopeMailAllowed, TRIAL_D0_KIND } from "@/lib/trial";
@@ -236,4 +236,71 @@ export async function submitScopeChoice(formData: FormData) {
     });
   }
   back(pack && (!allowed || !mailConfigured()) && process.env.VERCEL_ENV !== "production" ? "scope=preview" : "scope=manual");
+}
+
+/** 免費客製一週題本申請：只通知老師，不記入試用，不寄 trial_d0／d1／d6。 */
+export async function submitCustomWeekRequest(formData: FormData) {
+  const email = String(formData.get("email") ?? "").trim().toLowerCase();
+  const src = cleanSrc(formData.get("src"));
+  const gradeRaw = String(formData.get("grade") ?? "").trim();
+  const grade = (LEAD_GRADES as readonly string[]).includes(gradeRaw) ? gradeRaw : "";
+  const editionRaw = String(formData.get("edition") ?? "").trim();
+  const edition = (CUSTOM_WEEK_EDITIONS as readonly string[]).includes(editionRaw) ? editionRaw : "";
+  const examRange = String(formData.get("exam_range") ?? "").trim().slice(0, 200);
+  const childName = String(formData.get("child_name") ?? "").trim().slice(0, 40);
+  const firstSrc = cleanSrc(formData.get("ft")) || cleanSrc(decodeURIComponent((await cookies()).get(FT_KEY)?.value ?? ""));
+  const utm = [
+    ...(["utm_source", "utm_medium", "utm_campaign"] as const)
+      .map((k) => [k, cleanUtm(formData.get(k))] as const)
+      .filter(([, v]) => v)
+      .map(([k, v]) => `${k}=${v}`),
+    ...(firstSrc ? [`first_src=${firstSrc}`] : []),
+  ].join("&");
+
+  const back = (q: string) => {
+    const params = new URLSearchParams();
+    if (src) params.set("src", src);
+    const extra = q.includes("=") ? q : "";
+    const qs = [params.toString(), extra].filter(Boolean).join("&");
+    redirect(`/sample${qs ? `?${qs}` : ""}#custom-week`);
+  };
+
+  if (email.length > 200 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    back("custom_error=" + encodeURIComponent("請輸入有效的電子信箱。"));
+  }
+  if (!grade || !edition || !examRange) {
+    back("custom_error=" + encodeURIComponent("請填孩子年級、學校版本與段考範圍。"));
+  }
+
+  const db = await getDb();
+  const now = new Date().toISOString();
+  const id = uid("cweek");
+  await db
+    .prepare(
+      `INSERT INTO custom_week_requests (id, email, grade, edition, exam_range, child_name, source, utm, created_at)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+    )
+    .run(id, email, grade, edition, examRange, childName, src, utm, now);
+
+  if (mailConfigured()) {
+    after(async () => {
+      try {
+        await sendCustomWeekAlert({
+          email,
+          grade,
+          edition,
+          examRange,
+          childName,
+          source: src,
+          utm,
+          createdAt: now,
+        });
+      } catch (err) {
+        console.error("custom week alert failed", err);
+      }
+    });
+  }
+  const params = new URLSearchParams({ custom: "1" });
+  if (src) params.set("src", src);
+  redirect(`/sample?${params.toString()}#custom-week`);
 }

@@ -12,7 +12,7 @@ function page(title: string, body: string, status: number) {
   const html = `<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title}｜寬數週練</title>
 <body style="font-family:system-ui,'Noto Sans TC',sans-serif;max-width:560px;margin:60px auto;padding:0 20px;line-height:1.7;color:#0F1419">
 <h1 style="font-size:22px">${title}</h1>${body}
-<p><a href="/sample#subscribe">看訂閱方式</a>　<a href="/">回寬數週練首頁</a></p></body></html>`;
+<p><a href="/#pricing">看訂閱方式</a>　<a href="/">回寬數週練首頁</a></p></body></html>`;
   return new NextResponse(html, { status, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" } });
 }
 

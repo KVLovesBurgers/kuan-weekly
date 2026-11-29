@@ -16,6 +16,7 @@ export function cleanTrack(raw: unknown): SampleTrack | "" {
   return s === "jh" || s === "gsat" || s === "sat" ? s : "";
 }
 export const LEAD_ROLES = ["家長", "學生"] as const;
+export const CUSTOM_WEEK_EDITIONS = ["南一", "康軒", "翰林", "其他"] as const;
 
 /** ?src= 只收英數、底線、連字號，最多 40 字（例：yt-short、yt-long、fb、ig）。 */
 export function cleanSrc(raw: unknown) {

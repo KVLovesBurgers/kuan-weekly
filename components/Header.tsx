@@ -20,6 +20,9 @@ export function Header({
           <span>寬數週練</span>
         </Link>
         <nav className="nav nav-desktop" aria-label="主要">
+          <Link href="/#exam-pack" className="hide-sm">
+            段考加強卷
+          </Link>
           <Link href="/units" className="hide-sm">
             練習題
           </Link>
@@ -43,7 +46,7 @@ export function Header({
           ) : (
             <Link href="/login">家長後台</Link>
           )}
-          <Link href="/sample" className="btn btn-steel" style={{ minHeight: 36, padding: "0 14px" }}>
+          <Link href="/sample?track=jh" className="btn btn-steel" style={{ minHeight: 36, padding: "0 14px" }}>
             免費題本試閱
           </Link>
         </nav>

@@ -681,6 +681,10 @@ picture { display: contents; }
 .tier-amount strong { font-family: var(--display); font-size: 26px; }
 .tier-amount { color: var(--muted); font-size: 14px; }
 .tier-list--compact .tier-amount strong { font-size: 20px; }
+.tier-list li.tier-featured { background: color-mix(in srgb, var(--steel, #4a5d73) 10%, transparent); margin: 4px -8px; padding: 10px 8px; border: 1px solid var(--line); border-radius: 8px; }
+.tier-list .tier-flag { display: inline-block; margin-left: 8px; font-size: 12px; letter-spacing: 0.04em; color: var(--ink, #0f1419); }
+#custom-week { scroll-margin-top: 80px; }
+
 
 /* 第二次段考加強卷首推區 */
 .exam-band { padding: 24px 0 0; }

@@ -287,6 +287,18 @@ async function migrate(db: KuanDb) {
       status TEXT NOT NULL,
       created_at TEXT NOT NULL
     );
+
+    CREATE TABLE IF NOT EXISTS custom_week_requests (
+      id TEXT PRIMARY KEY,
+      email TEXT NOT NULL,
+      grade TEXT NOT NULL,
+      edition TEXT NOT NULL,
+      exam_range TEXT NOT NULL,
+      child_name TEXT NOT NULL DEFAULT '',
+      source TEXT NOT NULL DEFAULT '',
+      utm TEXT NOT NULL DEFAULT '',
+      created_at TEXT NOT NULL
+    );
   `);
 }
 

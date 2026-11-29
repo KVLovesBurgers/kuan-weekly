@@ -62,7 +62,7 @@ export default async function HomePage() {
               <div>
                 <p className="kicker">段考前首推｜第二次段考約 11/25–11/26</p>
                 <h2 className="exam-card-h display">第二次段考加強卷</h2>
-                <p className="sub">國一～高二偏難加強卷，對準第二次段考常見單元。每級兩份 PDF：學生卷可列印作答，詳解家長卷附答案與步驟。電子檔，付款確認後傳送。</p>
+                <p className="sub">國中（國一～國三）偏難加強卷，對準第二次段考常見單元；也有高一、高二卷。每級兩份 PDF：學生卷可列印作答，詳解家長卷附答案與步驟。電子檔，付款確認後傳送。</p>
                 <p className="exam-card-price"><strong>單級 NT$99</strong>・<strong>全套（國一～高二）NT$399</strong></p>
               </div>
               <div className="exam-card-cta">
@@ -102,18 +102,18 @@ export default async function HomePage() {
                 <span className="hl hl-3">練到不錯。</span>
               </p>
               <p className="sub hero-sub">
-                每週一份學生題本＋一份家長解答。家長不用會數學，照著解答就能對答案、看出孩子卡在哪。國中跟段考、高一高二打基礎、高三衝學測，SAT 也可以排。
+                每週一份學生題本＋一份家長解答。家長不用會數學，照著解答就能對答案、看出孩子卡在哪。先對準國中段考；高中學測、SAT、AMC 也可以排。
               </p>
               <p className="sub hero-sub" style={{ marginTop: 8 }}>
                 <strong>成效一例：學測數學 11 級到分科 58 級。</strong>
               </p>
               <div className="cta-row" style={{ marginTop: 28 }}>
-                <Link href="/sample?track=gsat" className="btn btn-steel btn-lg">
-                  免費下載學測試閱
+                <Link href="/sample?track=jh" className="btn btn-steel btn-lg">
+                  免費領國中週練試閱
                 </Link>
               </div>
               <p className="muted" style={{ margin: "8px 0 0", fontSize: 13 }}>
-                留信箱即可下載，國中、SAT 也有對應試閱。<a href="#pricing" className="u">看方案與匯款方式</a>
+                留信箱即可下載國中試閱；學測、SAT 也有對應試閱。<a href="#pricing" className="u">看方案與匯款方式</a>
               </p>
               <p className="hero-price">
                 <strong>
@@ -124,19 +124,19 @@ export default async function HomePage() {
                 <span className="hero-price-tiers">各級月費：{OPEN_TIERS.map((k) => `${TIER_PRICES[k].label} ${money(TIER_PRICES[k].monthly)}`).join("・")}</span>
               </p>
             </div>
-            <Link href="/sample?track=gsat" className="hero-preview" aria-label="免費下載學測試閱：高三學測必錯 5 題">
+            <Link href="/sample?track=jh" className="hero-preview" aria-label="免費領國中週練試閱：學生題本第一頁">
               <span className="hero-preview-page hero-preview-page--back" aria-hidden="true">
-                <SampleImg kind="parent" pack="gsat" alt="" sizes="300px" />
+                <SampleImg kind="parent" pack="jh" alt="" sizes="300px" />
               </span>
               <span className="hero-preview-page">
                 <SampleImg
                   kind="student"
-                  pack="gsat"
-                  alt="寬數週練學測試閱學生題本第一頁：高三學測必錯 5 題"
+                  pack="jh"
+                  alt="寬數週練國中試閱學生題本第一頁"
                   sizes="340px"
                 />
               </span>
-              <span className="hero-preview-tag">學測試閱・高三必錯 5 題</span>
+              <span className="hero-preview-tag">國中試閱・跟段考範圍練</span>
             </Link>
           </div>
           <div className="wrap stats">
@@ -160,7 +160,7 @@ export default async function HomePage() {
         <section id="path" className="section">
           <div data-reveal className="wrap">
             <p className="kicker">三步看懂適不適合</p>
-            <h2 className="display">免費練習題 → 試閱 → 方案</h2>
+            <h2 className="display">免費練習題 → 試閱 → 免費客製一週</h2>
             <div className="path-steps">
               <div className="card">
                 <span className="path-no">第 1 步</span>
@@ -173,12 +173,13 @@ export default async function HomePage() {
                 <span className="path-no">第 2 步</span>
                 <strong className="display">一週試閱</strong>
                 <span className="muted">留信箱下載學生題本＋家長解答，實際寫一週看看。</span>
-                <Link href="/sample" className="u">領題本試閱</Link>
+                <Link href="/sample?track=jh" className="u">領題本試閱</Link>
               </div>
               <div className="card">
                 <span className="path-no">第 3 步</span>
-                <strong className="display">方案</strong>
-                <span className="muted">覺得適合再訂閱，按孩子計價，匯款後約 1 個工作天開通。</span>
+                <strong className="display">免費客製一週</strong>
+                <span className="muted">留下年級、學校版本與段考範圍，免費拿一份客製一週題本。</span>
+                <Link href="/sample?track=jh#custom-week" className="u">申請免費客製一週題本</Link>
                 <a href="#pricing" className="u">看方案與匯款方式</a>
               </div>
             </div>
@@ -327,7 +328,7 @@ export default async function HomePage() {
             <p className="kicker">03</p>
             <h2 className="display">方案</h2>
             <p className="muted">
-              一位孩子一份週練。{PRICE_RULE}。第二個孩子再加一席。目前以匯款開通；轉帳證明寄到老師信箱，確認後開席。
+              目前主推國中段考週練，每月 NT$799，一個月起。一位孩子一份週練。{PRICE_RULE}。第二個孩子再加一席。目前以匯款開通；轉帳證明寄到老師信箱，確認後開席。
             </p>
             <div className="grid-2" style={{ marginTop: 28 }}>
               <article className="card">
@@ -362,22 +363,6 @@ export default async function HomePage() {
                 </Link>
               )}
             </div>
-          </div>
-        </section>
-
-        <section id="sat" className="section" style={{ paddingTop: 0 }}>
-          <div className="wrap card sat-card">
-            <div>
-              <p className="kicker">另一份講義</p>
-              <h2 className="display" style={{ fontSize: 26, margin: "6px 0 8px" }}>
-                準備 Digital SAT？完整數學講義
-              </h2>
-              <p className="muted" style={{ margin: 0 }}>
-                21 章觀念練習本＋解答本＋2 套模考與附錄，題目全部原創，英文原題搭配中文詳解。電子 PDF，NT${money(SAT_BOOK.price)}。講義是另外販售的一次性商品，和 SAT 週練每月 NT${money(TIER_PRICES.sat.monthly)} 是分開的。
-                可以先<Link href="/sample?track=sat&src=home-sat#get">免費下載第 1 章試閱</Link>，或到 IG {SOCIAL.handle}、臉書粉專「{SOCIAL.facebookName}」私訊「{SOCIAL.satKeyword}」。
-              </p>
-            </div>
-            <SocialDm keyword={SOCIAL.satKeyword} />
           </div>
         </section>
 
@@ -463,11 +448,34 @@ export default async function HomePage() {
               </p>
             </div>
             <div className="cta-row" style={{ marginTop: 0 }}>
-              <Link href="/sample" className="btn btn-ink">
+              <Link href="/sample?track=jh" className="btn btn-ink">
                 免費看題本試閱
               </Link>
               <SocialDm compact />
             </div>
+          </div>
+        </section>
+
+        <section id="other-products" className="section" style={{ paddingTop: 0 }} aria-labelledby="other-products-title">
+          <div className="wrap">
+            <p className="kicker">其他商品</p>
+            <h2 id="other-products-title" className="display" style={{ fontSize: 24, margin: "0 0 8px" }}>SAT、學測也可以看</h2>
+            <p className="muted" style={{ margin: 0 }}>下面是 SAT 講義與學測猜題卷，和國中週練、段考加強卷分開販售。</p>
+          </div>
+        </section>
+        <section id="sat" className="section" style={{ paddingTop: 0 }}>
+          <div className="wrap card sat-card">
+            <div>
+              <p className="kicker">另一份講義</p>
+              <h2 className="display" style={{ fontSize: 26, margin: "6px 0 8px" }}>
+                準備 Digital SAT？完整數學講義
+              </h2>
+              <p className="muted" style={{ margin: 0 }}>
+                21 章觀念練習本＋解答本＋2 套模考與附錄，題目全部原創，英文原題搭配中文詳解。電子 PDF，NT${money(SAT_BOOK.price)}。講義是另外販售的一次性商品，和 SAT 週練每月 NT${money(TIER_PRICES.sat.monthly)} 是分開的。
+                可以先<Link href="/sample?track=sat&src=home-sat#get">免費下載第 1 章試閱</Link>，或到 IG {SOCIAL.handle}、臉書粉專「{SOCIAL.facebookName}」私訊「{SOCIAL.satKeyword}」。
+              </p>
+            </div>
+            <SocialDm keyword={SOCIAL.satKeyword} />
           </div>
         </section>
 

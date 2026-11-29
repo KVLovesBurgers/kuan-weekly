@@ -10,7 +10,7 @@ export function MobileNav({ parentEmail }: { parentEmail?: string | null }) {
 
   return (
     <div className="mobile-nav">
-      <Link href="/sample" className="btn btn-steel mobile-cta">
+      <Link href="/sample?track=jh" className="btn btn-steel mobile-cta">
         免費試閱
       </Link>
       <button
@@ -27,10 +27,13 @@ export function MobileNav({ parentEmail }: { parentEmail?: string | null }) {
       </button>
       {open ? (
         <div id="mobile-nav-panel" className="mobile-nav-panel" role="navigation" aria-label="手機選單">
+          <Link href="/#exam-pack" onClick={close}>
+            段考加強卷
+          </Link>
           <Link href="/units" onClick={close}>
             免費練習題（依單元）
           </Link>
-          <Link href="/sample" onClick={close}>
+          <Link href="/sample?track=jh" onClick={close}>
             領題本試閱
           </Link>
           <Link href="/quiz" onClick={close}>

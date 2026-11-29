@@ -19,7 +19,7 @@ export const FOLLOWUP_TEXT = `您好，我是吳寬老師。
 如果下個禮拜想繼續：依年級每月：國小 699／國中 799／高中 999／SAT 1,099／AMC 1,099，一個月起。回信跟我說要不要續就好。
 
 登記訂閱：
-https://kuan-weekly.vercel.app/sample#subscribe
+https://kuan-weekly.vercel.app/#pricing
 
 吳寬老師
 寬數週練
@@ -50,7 +50,7 @@ export function buildFollowup(lead: { role?: string; grade?: string }, now = new
 這封可以轉給家長看。如果下個禮拜想繼續：依年級每月：國小 699／國中 799／高中 999／SAT 1,099／AMC 1,099，一個月起。請家長回信跟我說要不要續就好。
 
 登記訂閱：
-${SITE_BASE}/sample#subscribe
+${SITE_BASE}/#pricing
 
 吳寬老師
 寬數週練
@@ -174,7 +174,7 @@ export function buildTrialReminder(lead: { role?: string; grade?: string; create
 這封可以轉給家長看。如果下個禮拜想繼續：依年級每月：國小 699／國中 799／高中 999／SAT 1,099／AMC 1,099，一個月起。請家長回信跟我說要不要續就好。
 
 登記訂閱：
-${SITE_BASE}/sample#subscribe
+${SITE_BASE}/#pricing
 
 吳寬老師
 寬數週練
@@ -190,7 +190,7 @@ ${SITE_BASE}
 如果下個禮拜想繼續：依年級每月：國小 699／國中 799／高中 999／SAT 1,099／AMC 1,099，一個月起。回信跟我說要不要續就好。
 
 登記訂閱：
-${SITE_BASE}/sample#subscribe
+${SITE_BASE}/#pricing
 
 這封也可以轉給家裡另一位家長看。
 

@@ -42,6 +42,36 @@ export async function sendLeadAlert(lead: {
   await sendMail({ to: SITE.contactEmail, subject, text, html });
 }
 
+/** 免費客製一週申請通知老師（寄到 SITE.contactEmail）。不觸發試用自動信。 */
+export async function sendCustomWeekAlert(req: {
+  email: string;
+  grade: string;
+  edition: string;
+  examRange: string;
+  childName: string;
+  source: string;
+  utm: string;
+  createdAt: string;
+}) {
+  const subject = `寬數週練｜免費客製一週申請 ${req.email}`;
+  const tw = new Date(req.createdAt).toLocaleString("zh-TW", { timeZone: "Asia/Taipei", hour12: false });
+  const rows: [string, string][] = [
+    ["家長信箱", req.email],
+    ["孩子稱呼", req.childName || "未填"],
+    ["孩子年級", req.grade],
+    ["學校版本", req.edition],
+    ["段考範圍", req.examRange],
+    ["來源 src", req.source || "direct"],
+    ["UTM", req.utm || "無"],
+    ["時間（台北）", tw],
+  ];
+  const text = `有人申請免費客製一週題本：\n\n${rows.map(([k, v]) => `${k}：${v}`).join("\n")}\n`;
+  const html = `<p>有人申請免費客製一週題本：</p><table>${rows
+    .map(([k, v]) => `<tr><td style="color:#666;padding-right:12px">${esc(k)}</td><td style="white-space:pre-wrap">${esc(v)}</td></tr>`)
+    .join("")}</table>`;
+  await sendMail({ to: SITE.contactEmail, subject, text, html });
+}
+
 /** 試閱頁直接登記匯款訂閱時通知老師。 */
 export async function sendCheckoutAlert(o: {
   email: string;
