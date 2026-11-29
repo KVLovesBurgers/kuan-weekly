@@ -1,3 +1,4 @@
+import { EXAM_CAMPAIGN } from "@/lib/exam-campaign";
 export const SITE = {
   name: "寬數週練",
   brand: "寬數",
@@ -304,7 +305,7 @@ export const COMPLETION_OPTIONS = [
 
 /** 開通時間提示：只在 2026-11-02（台北）以前顯示，過了自動消失，不延期。 */
 export const START_BY_DEADLINE = "2026-11-02T00:00:00+08:00";
-export const START_BY_NOTE = "11/2 前開通，第二次段考前可以練滿 3 週";
+export const START_BY_NOTE = EXAM_CAMPAIGN.startByNotePending;
 export function startByNote(now = new Date()) {
   return now.getTime() < new Date(START_BY_DEADLINE).getTime() ? START_BY_NOTE : "";
 }

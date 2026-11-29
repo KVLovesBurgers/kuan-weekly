@@ -1,3 +1,4 @@
+import { EXAM_CAMPAIGN } from "@/lib/exam-campaign";
 import type { LearnPage } from "@/lib/learn-pages";
 
 /** 2026-10-23 第三批：learn-queue.md 剩下的 Short 一次做完（同主題合併）。內容由 promo/seo/learn3/gen.py 產生。 */
@@ -259,7 +260,7 @@ export const LEARN_PAGES_3: LearnPage[] = [
     "keyword": "-3的平方",
     "title": "−3² 是 9 還是 −9？國一四則運算順序 5 題詳解｜Saber數學",
     "h1": "−3² 是多少：國一運算順序一次看懂",
-    "description": "−3² 等於 −9，(−3)² 才是 9：次方只管緊貼它的數字。再練 −12÷4×3 由左到右、混合括號與次方的計算，國一第二次段考範圍 5 題附詳解。",
+    description: EXAM_CAMPAIGN.learnOrderOfOpsDescPending,
     "level": "國中",
     "teaches": "負數的次方、四則運算順序、乘除由左到右",
     "short": {

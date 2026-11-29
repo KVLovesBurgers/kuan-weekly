@@ -6,6 +6,7 @@ import { scoreDiag, unlockDiag, type DiagUnlock } from "@/app/actions/diag";
 import { carrySourceQuery, currentOrFirstTouch } from "@/lib/first-touch";
 import { track } from "@/lib/track-client";
 import type { DiagScore, DiagSet } from "@/lib/diag";
+import { EXAM_CAMPAIGN } from "@/lib/exam-campaign";
 
 export type DiagSetView = {
   id: DiagSet;
@@ -74,8 +75,8 @@ export function DiagClient({ sets }: { sets: DiagSetView[] }) {
     return (
       <section className="quiz-intro">
         <p className="eyebrow">免費段考弱點檢測</p>
-        <h1 className="quiz-title">第二次段考，先找出弱點單元</h1>
-        <p className="quiz-lead">國中與高三對應 11/25-26 第二次段考範圍，高一、高二依 108 課綱章節出題；8 到 10 題單選，由簡到難，大約 10 分鐘。交卷馬上看到分數和弱點單元；留下 Email 就能看每題詳解；國中與高三另可領對應範圍的免費一週週練。</p>
+        <h1 className="quiz-title">{EXAM_CAMPAIGN.diagTitlePending}</h1>
+        <p className="quiz-lead">{EXAM_CAMPAIGN.diagLeadPending}</p>
         <h2 className="diag-h">國中</h2>
         <div className="quiz-pick">
           {sets.filter((s) => s.level === "國中").map((s) => (
@@ -158,7 +159,7 @@ export function DiagClient({ sets }: { sets: DiagSetView[] }) {
           <form className="quiz-submit card" onSubmit={onUnlock} id="unlock">
             <h2 className="diag-h" style={{ margin: 0 }}>{set.hasPacks ? "看每題詳解＋領免費一週週練" : "看每題詳解"}</h2>
             <p className="quiz-note" style={{ fontSize: 15 }}>
-              {set.hasPacks ? <>留下 Email，馬上在這頁看到每題詳解，並拿到 {set.label} 第二次段考範圍的一週週練（學生題本＋家長解答）。</> : <>留下 Email，馬上在這頁看到每題詳解。</>}
+              {set.hasPacks ? <>留下 Email，馬上在這頁看到每題詳解，並拿到 {set.label} {EXAM_CAMPAIGN.diagUnlockPackPhrasePending} 的一週週練（學生題本＋家長解答）。</> : <>留下 Email，馬上在這頁看到每題詳解。</>}
             </p>
             <div className="diag-role" role="radiogroup" aria-label="身分">
               {["家長", "學生"].map((r) => (

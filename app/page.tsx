@@ -12,6 +12,7 @@ import { Motion } from "@/components/Motion";
 import { cachedSeatsRemaining } from "@/lib/seats";
 import { TierPrices } from "@/components/TierPrices";
 import { OPEN_TIERS, MIN_MONTHLY, CAP_DATE, GSAT_DATE, capCountdownNote, capDaysLeft, gsatDaysLeft, PRICE_RULE, TIER_PRICES, YEARLY_NOTE, SAMPLE, SAT_BOOK, SHORTS, SITE, SOCIAL, money, TIERED_YEARLY_TEXT, yearlyFromMonthly } from "@/lib/config";
+import { EXAM_CAMPAIGN, packMailtoHref } from "@/lib/exam-campaign";
 
 // 行銷首頁改 ISR：邊緣快取、每 5 分鐘背景重算一次；後台開席時 revalidatePath("/") 會立即更新。
 export const revalidate = 300;
@@ -56,19 +57,19 @@ export default async function HomePage() {
         <Suspense fallback={null}>
           <StudentHero />
         </Suspense>
-        <section id="exam-pack" className="exam-band" aria-label="第三次段考加強卷">
+        <section id="exam-pack" className="exam-band" aria-label={EXAM_CAMPAIGN.packTitle}>
           <div className="wrap">
             <div className="exam-card">
               <div>
-                <p className="kicker">段考前首推｜第二次段考約 11/25–11/26</p>
-                <h2 className="exam-card-h display">第三次段考加強卷</h2>
-                <p className="sub">國中（國一～國三）偏難加強卷，對準第二次段考常見單元；也有高一、高二卷。每級兩份 PDF：學生卷可列印作答，詳解家長卷附答案與步驟。電子檔，付款確認後傳送。</p>
+                <p className="kicker">{EXAM_CAMPAIGN.kickerPending}</p>
+                <h2 className="exam-card-h display">{EXAM_CAMPAIGN.packTitle}</h2>
+                <p className="sub">國中（國一～國三）偏難加強卷，{EXAM_CAMPAIGN.packAimPending}；也有高一、高二卷。每級兩份 PDF：學生卷可列印作答，詳解家長卷附答案與步驟。電子檔，付款確認後傳送。</p>
                 <p className="exam-card-price"><strong>單級 NT$99</strong>・<strong>全套（國一～高二）NT$399</strong></p>
               </div>
               <div className="exam-card-cta">
                 <a className="btn btn-steel btn-lg" href={SOCIAL.instagramUrl} target="_blank" rel="noopener">私訊 IG {SOCIAL.handle}</a>
                 <a className="btn btn-ghost" href={SOCIAL.facebookUrl} target="_blank" rel="noopener">私訊 FB {SOCIAL.facebookName}</a>
-                <a className="btn btn-ghost" href="mailto:jjredick365@gmail.com?subject=%E7%AC%AC%E4%BA%8C%E6%AC%A1%E6%AE%B5%E8%80%83%E5%8A%A0%E5%BC%B7%E5%8D%B7">Email 告知年級或全套</a>
+                <a className="btn btn-ghost" href={packMailtoHref}>Email 告知年級或全套</a>
                 <a className="u" href="https://kuanmath.vercel.app/#exam99" target="_blank" rel="noopener">看各級範圍 →</a>
               </div>
             </div>
