@@ -92,11 +92,11 @@ export const GRADE_SAMPLES_NOTE =
   "以下是範例題本（10 題），實際題本依孩子需求客製：填好孩子的年級、進度與弱點，吳寬老師再出專屬題本。";
 export const GRADE_SAMPLES = [
   { key: "elem", label: "國小", unit: "分數、四則與單位換算", student: "/samples/sample-elem-student.pdf", parent: "/samples/sample-elem-parent.pdf" },
-  { key: "g7", label: "國一", unit: "正負數、分數、一元一次", student: "/samples/sample-g7-student.pdf", parent: "/samples/sample-g7-parent.pdf" },
-  { key: "g8", label: "國二", unit: "因式分解、一元二次、畢氏", student: "/samples/sample-g8-student.pdf", parent: "/samples/sample-g8-parent.pdf" },
-  { key: "g9", label: "國三", unit: "相似、圓、機率、二次函數", student: "/samples/sample-g9-student.pdf", parent: "/samples/sample-g9-parent.pdf" },
-  { key: "g10", label: "高一", unit: "絕對值、多項式、直線與圓", student: "/samples/sample-g10-student.pdf", parent: "/samples/sample-g10-parent.pdf" },
-  { key: "g11", label: "高二", unit: "三角函數、指數對數、向量", student: "/samples/sample-g11-student.pdf", parent: "/samples/sample-g11-parent.pdf" },
+  { key: "g7", label: "國一", unit: "代數式化簡、一元一次方程式、應用問題", student: "/samples/sample-g7-student.pdf", parent: "/samples/sample-g7-parent.pdf" },
+  { key: "g8", label: "國二", unit: "因式分解法、配方法與公式解、統計圖表", student: "/samples/sample-g8-student.pdf", parent: "/samples/sample-g8-parent.pdf" },
+  { key: "g9", label: "國三", unit: "證明與推理、外心內心與重心", student: "/samples/sample-g9-student.pdf", parent: "/samples/sample-g9-parent.pdf" },
+  { key: "g10", label: "高一", unit: "多項式函數、多項式不等式", student: "/samples/sample-g10-student.pdf", parent: "/samples/sample-g10-parent.pdf" },
+  { key: "g11", label: "高二", unit: "平面向量", student: "/samples/sample-g11-student.pdf", parent: "/samples/sample-g11-parent.pdf" },
   { key: "g12", label: "高三", unit: "學測綜合範例", student: "/samples/sample-g12-student.pdf", parent: "/samples/sample-g12-parent.pdf" },
   { key: "sat5", label: "SAT Math", unit: "綜合範例（含 Module 2 hard）", student: "/samples/sample-sat5-student.pdf", parent: "/samples/sample-sat5-parent.pdf" },
   { key: "amc8", label: "AMC 8", unit: "計數、數感與基礎幾何", student: "/samples/sample-amc8-student.pdf", parent: "/samples/sample-amc8-parent.pdf" },

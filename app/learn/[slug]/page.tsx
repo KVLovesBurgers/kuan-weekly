@@ -35,7 +35,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     title: { absolute: p.title },
     description: p.description,
     alternates: { canonical: url },
-    openGraph: { title: p.title, description: p.description, url, siteName: "Saber數學", locale: "zh_TW", type: "article", images: [{ url: `https://i.ytimg.com/vi/${p.short.id}/hqdefault.jpg` }] },
+    openGraph: { title: p.title, description: p.description, url, siteName: "Saber數學", locale: "zh_TW", type: "article", images: [{ url: p.short ? `https://i.ytimg.com/vi/${p.short.id}/hqdefault.jpg` : `${base}/og.png` }] },
     twitter: { card: "summary_large_image", title: p.title, description: p.description },
   };
 }
@@ -63,18 +63,22 @@ export default async function LearnPage({ params }: { params: Promise<{ slug: st
       dateModified: p.updated,
       url,
       mainEntityOfPage: url,
-      image: `https://i.ytimg.com/vi/${p.short.id}/hqdefault.jpg`,
+      image: p.short ? `https://i.ytimg.com/vi/${p.short.id}/hqdefault.jpg` : `${base}/og.png`,
       author: { "@type": "Person", name: "吳寬", url: base },
       publisher: { "@type": "Organization", name: "Saber數學", url: base },
-      video: {
-        "@type": "VideoObject",
-        name: p.short.title,
-        description: p.short.title,
-        thumbnailUrl: `https://i.ytimg.com/vi/${p.short.id}/hqdefault.jpg`,
-        embedUrl: `https://www.youtube.com/embed/${p.short.id}`,
-        contentUrl: `https://www.youtube.com/shorts/${p.short.id}`,
-        uploadDate: p.updated,
-      },
+      ...(p.short
+        ? {
+            video: {
+              "@type": "VideoObject",
+              name: p.short.title,
+              description: p.short.title,
+              thumbnailUrl: `https://i.ytimg.com/vi/${p.short.id}/hqdefault.jpg`,
+              embedUrl: `https://www.youtube.com/embed/${p.short.id}`,
+              contentUrl: `https://www.youtube.com/shorts/${p.short.id}`,
+              uploadDate: p.updated,
+            },
+          }
+        : {}),
     },
     {
       "@context": "https://schema.org",
@@ -134,6 +138,7 @@ export default async function LearnPage({ params }: { params: Promise<{ slug: st
               <h2>常見錯誤</h2>
               <ul>{L.mistakes.map((m, j) => <H key={j} as="li" html={m} />)}</ul>
             </article>
+            {p.short ? (
             <section className="lesson-q">
               <h2>一分鐘看懂：{p.short.title}</h2>
               <div style={{ position: "relative", width: "100%", maxWidth: 360, aspectRatio: "9 / 16", margin: "8px auto 0" }}>
@@ -147,6 +152,7 @@ export default async function LearnPage({ params }: { params: Promise<{ slug: st
                 />
               </div>
             </section>
+            ) : null}
             <section className="lesson-q">
               <h2>延伸閱讀</h2>
               <ul>

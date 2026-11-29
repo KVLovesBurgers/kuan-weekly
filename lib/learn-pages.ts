@@ -10,7 +10,7 @@ export type LearnPage = {
   description: string;
   level: string;
   teaches: string;
-  short: { id: string; title: string };
+  short?: { id: string; title: string };
   related: { href: string; label: string }[];
   lesson: Lesson;
   updated: string;

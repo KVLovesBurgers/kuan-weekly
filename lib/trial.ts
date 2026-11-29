@@ -14,7 +14,7 @@ export const TRIAL_D6_KIND = "trial_d6";
 
 export type TrialPack = { id: string; label: string; unit: string; studentPages: number; parentPages: number };
 export const TRIAL_PACKS: Record<string, TrialPack> = {
-  g7_frac: { id: "g7_frac", label: "國一", unit: EXAM_CAMPAIGN.trialUnits.g7_frac, studentPages: 4, parentPages: 4 },
+  g7_frac: { id: "g7_frac", label: "國一", unit: EXAM_CAMPAIGN.trialUnits.g7_frac, studentPages: 3, parentPages: 4 },
   g8_sqrt: { id: "g8_sqrt", label: "國二", unit: EXAM_CAMPAIGN.trialUnits.g8_sqrt, studentPages: 3, parentPages: 4 },
   g9_circle: { id: "g9_circle", label: "國三", unit: EXAM_CAMPAIGN.trialUnits.g9_circle, studentPages: 3, parentPages: 4 },
   g9_similar: { id: "g9_similar", label: "國三", unit: "相似形（會考必考）", studentPages: 3, parentPages: 4 },
@@ -76,8 +76,9 @@ export function trialUrl(base: string, leadId: string, packId: string, kind: "st
 /** /sample 留資料後選年級＋範圍：有對應週練包就自動寄（學生版＋家長版），沒有就交給老師手動回。 */
 export const SCOPE_GRADES = ["國一", "國二", "國三", "高一", "高二", "高三", "其他"] as const;
 export const SCOPE_OPTIONS: { value: string; label: string; grade: string; pack?: string }[] = [
-  { value: "g7_frac", label: "國一：因數倍數與分數運算", grade: "國一", pack: "g7_frac" },
-  { value: "g9_circle", label: "國三：圓", grade: "國三", pack: "g9_circle" },
+  { value: "g7_frac", label: "國一 3-1～3-3 一元一次方程式（第三次段考範圍）", grade: "國一", pack: "g7_frac" },
+  { value: "g8_sqrt", label: "國二 4-1～5-1 一元二次方程式與統計圖表（第三次段考範圍）", grade: "國二", pack: "g8_sqrt" },
+  { value: "g9_circle", label: "國三 3-1～3-2 證明與推理、外心內心與重心（第三次段考範圍）", grade: "國三", pack: "g9_circle" },
   { value: "g9_similar", label: "國三：相似形", grade: "國三", pack: "g9_similar" },
   { value: "g12_log_A", label: "高三學測：指數與對數", grade: "高三", pack: "g12_log_A" },
   { value: "g12_prob_B", label: "高三學測：排列組合與機率", grade: "高三", pack: "g12_prob_B" },
