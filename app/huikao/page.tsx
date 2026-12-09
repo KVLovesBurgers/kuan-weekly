@@ -1,115 +1,112 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
-import { joinHuikaoWaitlist } from "@/app/actions/parent";
+import { HuikaoMailForm } from "./HuikaoMailForm";
 import styles from "./huikao.module.css";
 
-export const dynamic = "force-dynamic";
+export const dynamic = "force-static";
 
 const IG = "https://ig.me/m/saber_math?text=" + encodeURIComponent("會考課");
+const SUMMARY = "已上線 10 集＋Q1、Q2＋模考①②，1/18 前全套補齊。";
 
 export const metadata: Metadata = {
   title: "國三會考數學系列課｜早鳥開放中｜寬數",
-  description: "吳寬老師的國三會考數學，全套 20 集早鳥開放中。已上線的集數現在就能看，其餘在 2027 年 1 月 18 日前補齊。私訊「會考課」。",
+  description: "吳寬老師的國三會考數學早鳥開放中。已上線 10 集＋Q1、Q2＋模考①②，1/18 前全套補齊。私訊「會考課」。",
   alternates: { canonical: "/huikao" },
 };
 
 const INCLUDES = [
-  ["B／A／A++", "每一集都有三級例題，以衝 A 為主。"],
-  ["分級隨堂題", "例題講完立刻寫，程度分開。"],
-  ["小測", "一集收得住，不是只看影片。"],
-  ["模考", "兩套模考已上線，照會考的節奏寫。"],
-  ["家長詳解", "步驟寫給家長看，對答案不用先會數學。"],
+  ["正片 8～12 分鐘", "一集講完一個重點。"],
+  ["學生題本", "看完就寫。"],
+  ["家長詳解", "每題有破題直覺、完整推導、常見陷阱。"],
 ] as const;
 
-const GROUPS: { unit: string; items: { code: string; title: string; live: boolean }[] }[] = [
+const GROUPS: { part: string; unit: string; note?: string; items: { code: string; title: string; live: boolean }[] }[] = [
   {
-    unit: "數與式",
+    part: "第一部分",
+    unit: "數與代數基礎",
+    note: "全部已上線",
     items: [
-      { code: "E01", title: "正負數與數線", live: true },
-      { code: "E02", title: "四則運算與指數", live: true },
-      { code: "E03", title: "科學記號", live: true },
+      { code: "E01", title: "會考地圖：題在考什麼、圖怎麼畫", live: true },
+      { code: "E02", title: "代數式化簡與因式分解常錯", live: true },
+      { code: "E03", title: "一元一次方程式與應用題畫線段", live: true },
+      { code: "E04", title: "二元一次聯立：代入／消去＋應用", live: true },
+      { code: "Q1", title: "階段小考（E01–E04）＋模考①", live: true },
     ],
   },
   {
-    unit: "方程式與比例",
+    part: "第二部分",
+    unit: "不等式、根號、二次",
+    note: "全部已上線",
     items: [
-      { code: "E04", title: "一元一次方程式", live: true },
-      { code: "E05", title: "二元一次聯立方程式", live: true },
-      { code: "E06", title: "比例與線型函數", live: true },
-      { code: "E07", title: "不等式", live: true },
+      { code: "E05", title: "不等式與數線（含交聯集陷阱）", live: true },
+      { code: "E06", title: "根號與二次方根：會考陷阱題（含畢氏）", live: true },
+      { code: "E07", title: "一元二次方程式三招", live: true },
+      { code: "E08", title: "二次函數與拋物線會考題", live: true },
+      { code: "Q2", title: "階段小考（E05–E08）＋模考②", live: true },
     ],
   },
   {
-    unit: "多項式與二次",
+    part: "第三部分",
+    unit: "函數與幾何",
     items: [
-      { code: "E08", title: "因式分解", live: true },
-      { code: "E09", title: "一元二次方程式", live: true },
-      { code: "E10", title: "函數圖形", live: true },
+      { code: "E09", title: "二次函數應用：最大最小與圖形判讀", live: true },
+      { code: "E10", title: "直角坐標與線型函數", live: true },
+      { code: "E11", title: "比例式與相似形入門", live: false },
+      { code: "E12", title: "三角形全等與平行四邊形／特殊四邊形", live: false },
+      { code: "E13", title: "相似形＋輔助線（高頻畫法）", live: false },
+      { code: "Q3", title: "階段小考（E09–E13）", live: false },
     ],
   },
   {
-    unit: "幾何",
+    part: "第四部分",
+    unit: "圓、機率統計、素養",
     items: [
-      { code: "E11", title: "三角形與全等", live: false },
-      { code: "E12", title: "平行與四邊形", live: false },
-      { code: "E13", title: "畢氏定理", live: false },
-      { code: "E14", title: "相似形", live: false },
-      { code: "E15", title: "圓", live: false },
-      { code: "E16", title: "立體圖形", live: false },
+      { code: "E14", title: "圓：圓心角、圓周角、切線", live: false },
+      { code: "E15", title: "幾何綜合：三角＋相似＋圓", live: false },
+      { code: "E16", title: "機率：樹狀圖與古典機率", live: false },
+      { code: "E17", title: "統計：平均／中位／盒狀與讀圖", live: false },
+      { code: "E18", title: "會考素養長文題拆解", live: false },
+      { code: "Q4", title: "階段小考（E14–E18）", live: false },
     ],
   },
   {
-    unit: "統計、機率與總整理",
+    part: "第五部分",
+    unit: "加碼單元",
     items: [
-      { code: "E17", title: "統計圖表", live: false },
-      { code: "E18", title: "機率", live: false },
-      { code: "E19", title: "數列", live: false },
-      { code: "E20", title: "會考綜合", live: false },
-    ],
-  },
-  {
-    unit: "模考",
-    items: [
-      { code: "Q1", title: "模考①", live: true },
-      { code: "Q2", title: "模考②", live: true },
+      { code: "E19", title: "數列與級數（等差、等比）", live: false },
+      { code: "E20", title: "外心、內心、重心", live: false },
+      { code: "③", title: "模考③（範圍 E01–E20）＋讀書週曆", live: false },
     ],
   },
 ];
 
-export default async function HuikaoWaitlistPage({
-  searchParams,
-}: {
-  searchParams: Promise<Record<string, string | undefined>>;
-}) {
-  const sp = await searchParams;
-  const src = sp.src ?? "";
+export default function HuikaoWaitlistPage() {
   return (
     <>
       <Header />
       <main id="main" className={styles.pad}>
-        <section className="hero">
+        <section className={`hero ${styles.heroFill}`}>
           <div className="wrap">
             <p className="kicker">國三會考數學</p>
-            <h1 className="display">早鳥開放中</h1>
-            <p className="lead">
-              全套 20 集。會考範圍一次排完，以衝 A 為主，保 B 到 A++ 都有題。E01 到 E10，加上兩套模考，現在就能看。其餘 1 月 18 日前補齊。
-            </p>
+            <h1 className={styles.fastTitle}>早鳥開放中</h1>
+            <p className="lead">{SUMMARY}私訊就能開始看。</p>
             <div className={styles.actions}>
               <a className="btn btn-steel" href={IG} target="_blank" rel="noopener noreferrer">
                 私訊吳寬老師「會考課」
               </a>
               <a className="btn btn-ghost" href="#list">
-                看 20 集目錄
+                看目錄
               </a>
             </div>
           </div>
         </section>
 
-        <section className="section" style={{ paddingBottom: 24 }}>
+        <section className={`section ${styles.defer}`} style={{ paddingBottom: 8 }}>
           <div className="wrap">
             <p className="kicker">每一集都有</p>
-            <h2 className="display">不是只看一段影片</h2>
+            <h2 className="display">正片、題本、詳解</h2>
             <div className={styles.includes}>
               {INCLUDES.map(([title, body]) => (
                 <article key={title} className={styles.item}>
@@ -123,14 +120,17 @@ export default async function HuikaoWaitlistPage({
           </div>
         </section>
 
-        <section className="section" id="list" style={{ paddingTop: 24 }}>
+        <section className={`section ${styles.defer}`} id="list" style={{ paddingTop: 28 }}>
           <div className="wrap">
             <p className="kicker">目錄</p>
-            <h2 className="display">20 集，外加 2 套模考</h2>
-            <p className="muted">已上線的，私訊就能開始。還沒上的，1/18 前補齊。</p>
+            <h2 className="display">全套怎麼排</h2>
+            <p className="muted">{SUMMARY}</p>
             {GROUPS.map((g) => (
-              <div key={g.unit} className={styles.group}>
-                <h3 className="display">{g.unit}</h3>
+              <div key={g.part} className={styles.group}>
+                <h3 className="display">
+                  {g.part}　{g.unit}
+                  {g.note ? <span className={styles.note}>{g.note}</span> : null}
+                </h3>
                 {g.items.map((item) => (
                   <div key={item.code} className={styles.row}>
                     <span className={styles.code}>{item.code}</span>
@@ -143,7 +143,7 @@ export default async function HuikaoWaitlistPage({
           </div>
         </section>
 
-        <section className="section" style={{ paddingTop: 12 }}>
+        <section className={`section ${styles.defer}`} style={{ paddingTop: 12 }}>
           <div className="wrap">
             <div className={styles.teacher}>
               <p className="kicker">老師</p>
@@ -156,50 +156,27 @@ export default async function HuikaoWaitlistPage({
             <div className="faq" style={{ marginTop: 28 }}>
               <p className="kicker">先問清楚</p>
               <h2 className="display">怎麼開始</h2>
-              <details open>
+              <details>
                 <summary>怎麼交付</summary>
                 <p className="muted">私訊「會考課」之後，雲端資料夾分享到你的信箱。</p>
               </details>
               <details>
                 <summary>還沒完成的集數</summary>
-                <p className="muted">E11 到 E20 在 2027 年 1 月 18 日前補齊，不另收費。</p>
+                <p className="muted">1/18 前全套補齊。</p>
               </details>
               <details>
                 <summary>適合誰</summary>
-                <p className="muted">國三，準備會考。想把保 B 的題寫穩，再往衝 A、A++ 拉的學生。家長要看得懂詳解的，也適合。</p>
+                <p className="muted">國三，準備會考。想把基礎寫穩，再往衝 A、A++ 拉的學生和家長。</p>
               </details>
             </div>
 
-            <div id="mail" style={{ marginTop: 36 }}>
-              <p className="kicker">信箱</p>
-              <h2 className="display">想先收到更新，留下信箱</h2>
-              <p className="muted">主路是私訊。信箱用來通知新的一集，不需要付款。</p>
-              {sp.ok ? <p className="banner ok">已留下信箱。有更新會通知你。</p> : null}
-              {sp.error ? <p className="banner warn">{sp.error}</p> : null}
-              <form action={joinHuikaoWaitlist} className={`form card ${styles.formWrap}`}>
-                <input type="hidden" name="src" value={src} />
-                <label htmlFor="hk_email">電子信箱</label>
-                <input id="hk_email" name="email" type="email" required autoComplete="email" placeholder="you@example.com" />
-                <label htmlFor="hk_grade">孩子年級</label>
-                <select id="hk_grade" name="grade" defaultValue="國三">
-                  <option>國三</option>
-                  <option>國二</option>
-                  <option>國一</option>
-                  <option>其他</option>
-                </select>
-                <label htmlFor="hk_note">最想加強的單元（選填）</label>
-                <textarea id="hk_note" name="note" placeholder="例如：二次函數、圓、應用題" />
-                <button className="btn btn-paper" type="submit">
-                  留下信箱
-                </button>
-              </form>
-            </div>
+            <HuikaoMail />
 
             <div className={styles.bottom}>
               <h2 className="display" style={{ marginTop: 0 }}>
                 現在就開始
               </h2>
-              <p>私訊吳寬老師「會考課」。已上線的集數立刻看，其餘 1 月 18 日前補齊。</p>
+              <p>{SUMMARY}</p>
               <a className="btn btn-steel" href={IG} target="_blank" rel="noopener noreferrer">
                 私訊吳寬老師「會考課」
               </a>
@@ -214,5 +191,18 @@ export default async function HuikaoWaitlistPage({
       </div>
       <Footer />
     </>
+  );
+}
+
+function HuikaoMail() {
+  return (
+    <div id="mail" style={{ marginTop: 36 }}>
+      <p className="kicker">信箱</p>
+      <h2 className="display">想先收到更新，留下信箱</h2>
+      <p className="muted">主路是私訊。信箱用來通知之後補上的集數。</p>
+      <Suspense fallback={null}>
+        <HuikaoMailForm />
+      </Suspense>
+    </div>
   );
 }
