@@ -31,7 +31,7 @@ export async function submitPreviewLead(formData: FormData) {
     .map(([k, v]) => `${k}=${v}`)
     .join("&");
 
-  const back = (message: string) => {
+  const back = (message: string): never => {
     const q = new URLSearchParams({ error: message });
     if (src) q.set("src", src);
     redirect(`/preview/${lesson}?${q.toString()}#get`);
@@ -42,29 +42,34 @@ export async function submitPreviewLead(formData: FormData) {
   }
   if (!role) back("請選擇家長或學生。");
 
-  const saved = await upsertPreviewLead({
-    email,
-    grade,
-    role,
-    lesson,
-    source: src,
-    firstSrc,
-    utm,
-  });
-
-  const db = await getDb();
-  const now = new Date().toISOString();
-  await db
-    .prepare("INSERT INTO site_events (id, kind, target, source, created_at) VALUES (?, 'preview_unlock', ?, ?, ?)")
-    .run(uid("ev"), lesson, src, now);
-
-  jar.set(PREVIEW_COOKIE, await signPreviewCookie(email), {
-    httpOnly: true,
-    sameSite: "lax",
-    path: "/",
-    secure: process.env.NODE_ENV === "production",
-    maxAge: PREVIEW_COOKIE_MAX_AGE,
-  });
+  let saved: Awaited<ReturnType<typeof upsertPreviewLead>>;
+  let db: Awaited<ReturnType<typeof getDb>>;
+  try {
+    saved = await upsertPreviewLead({
+      email,
+      grade,
+      role,
+      lesson,
+      source: src,
+      firstSrc,
+      utm,
+    });
+    db = await getDb();
+    const now = new Date().toISOString();
+    await db
+      .prepare("INSERT INTO site_events (id, kind, target, source, created_at) VALUES (?, 'preview_unlock', ?, ?, ?)")
+      .run(uid("ev"), lesson, src, now);
+    jar.set(PREVIEW_COOKIE, await signPreviewCookie(email), {
+      httpOnly: true,
+      sameSite: "lax",
+      path: "/",
+      secure: process.env.NODE_ENV === "production",
+      maxAge: PREVIEW_COOKIE_MAX_AGE,
+    });
+  } catch (err) {
+    console.error("preview lead failed", err);
+    return back("名單暫時寫不進去。請改私訊吳寬老師「週課」。");
+  }
 
   const previewTest = email.startsWith("jjredick365+previewtest");
   if ((saved.created && mailConfigured()) || previewTest) {
@@ -85,7 +90,6 @@ export async function submitPreviewLead(formData: FormData) {
           console.error("preview alert failed", err);
         }
       }
-      // 驗證用信箱寄完通知就清掉，不留在正式名單。
       if (previewTest) {
         try {
           await db.prepare("DELETE FROM lesson_preview_leads WHERE email = ?").run(email);

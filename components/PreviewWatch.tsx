@@ -5,11 +5,12 @@ import { PREVIEW_IG_URL } from "@/lib/lesson-preview";
 import { SITE } from "@/lib/config";
 import { currentOrFirstTouch } from "@/lib/first-touch";
 import { track } from "@/lib/track-client";
+import styles from "@/app/preview/preview.module.css";
 
 export function PreviewPlayer({ src, poster, title }: { src: string; poster: string; title: string }) {
   return (
     <video
-      className="preview-player"
+      className={styles.player}
       controls
       playsInline
       preload="none"

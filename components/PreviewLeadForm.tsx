@@ -28,9 +28,12 @@ export function PreviewLeadForm({ lesson }: { lesson: string }) {
 
   return (
     <form id="get" action={submitPreviewLead} className="form card lead-form" style={{ marginTop: 20, scrollMarginTop: 80 }}>
-      <h2 className="display" style={{ fontSize: 22, margin: 0 }}>
-        留下信箱，看第一段
+      <h2 className="display" style={{ fontSize: 26, margin: 0 }}>
+        留下信箱，現在看第一段
       </h2>
+      <p className="muted" style={{ margin: 0 }}>
+        填完就進影片。
+      </p>
       {needEmail ? (
         <p className="banner warn" role="status" style={{ margin: 0 }}>
           請先留下電子信箱，再看這一段。

@@ -1,0 +1,96 @@
+.media { min-width: 0; }
+.copy h1 { margin: 8px 0 12px; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+.actions .btn { min-width: 180px; }
+
+.stage {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #0f1419;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 18px 40px rgba(15, 20, 25, 0.28), 0 0 0 1px #24303c;
+}
+.stage img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  background: #0f1419;
+}
+.player {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  object-position: center;
+  background: #0f1419;
+  border-radius: 20px;
+}
+.play {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 72px;
+  height: 72px;
+  margin: -36px 0 0 -36px;
+  border-radius: 999px;
+  background: color-mix(in srgb, #faf7f0 94%, transparent);
+  color: #0f1419;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+}
+.play svg { margin-left: 3px; }
+
+.catalog { display: grid; gap: 20px; }
+.lesson {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 12px 12px 18px;
+  background: var(--paper-raised);
+  border-radius: 24px;
+  box-shadow: var(--shadow-border);
+  color: inherit;
+}
+.lesson h2 { margin: 4px 8px 0; font-size: clamp(24px, 4vw, 30px); }
+.pack, .mins { margin: 0 8px; }
+.pack { color: var(--charcoal); }
+.lesson .btn { margin: 4px 8px 0; align-self: flex-start; }
+@media (max-width: 860px) {
+  .lesson .btn { align-self: stretch; }
+}
+
+.points { display: grid; gap: 14px; }
+.point {
+  background: var(--paper-raised);
+  border-radius: 20px;
+  box-shadow: var(--shadow-border);
+  padding: 22px 22px 20px;
+}
+.point strong {
+  display: block;
+  font-family: var(--display);
+  font-size: 22px;
+  margin-bottom: 6px;
+}
+.creds {
+  margin-top: 28px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+@media (max-width: 860px) {
+  .media { order: -1; }
+  .actions .btn { width: 100%; }
+}
+@media (min-width: 860px) {
+  .catalog, .points { grid-template-columns: 1fr 1fr; }
+  .points { grid-template-columns: repeat(3, 1fr); }
+}
