@@ -6,8 +6,8 @@ import { joinHuikaoWaitlist } from "@/app/actions/parent";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "國三會考數學系列課｜加入候補｜寬數",
-  description: "吳寬老師的國三會考數學系列課製作中。留下信箱加入候補，開放時第一時間通知。候補不收費。",
+  title: "國三會考數學系列課｜早鳥開放中｜寬數",
+  description: "吳寬老師的國三會考數學系列課早鳥開放中。全套 20 集，已完成的集數可以立刻開始看，其餘在 2027 年 1 月 18 日前補齊。私訊「會考課」。",
   alternates: { canonical: "/huikao" },
 };
 
@@ -24,14 +24,19 @@ export default async function HuikaoWaitlistPage({
       <main id="main" className="section">
         <div className="wrap" style={{ maxWidth: 560 }}>
           <p className="kicker">國三會考數學系列課</p>
-          <h1 className="display">加入候補名單</h1>
+          <h1 className="display">早鳥開放中</h1>
           <p>
-            會考數學總複習課｜全範圍 20 集。每集精講保 B、衝 A、A++ 三級例題，搭配分級隨堂題、小測和模考，以衝 A 為主。製作中，留言或私訊「會考課」，做好通知你。
+            會考數學總複習課，全套 20 集。每集精講保 B、衝 A、A++ 三級例題，搭配分級隨堂題、小測和模考，以衝 A 為主。早鳥開放中，私訊「會考課」。已完成的集數可以立刻開始看，其餘在 2027 年 1 月 18 日前補齊。
+          </p>
+          <p>
+            <a className="u" href="https://ig.me/m/saber_math?text=%E6%9C%83%E8%80%83%E8%AA%B2" target="_blank" rel="noopener noreferrer">
+              私訊吳寬老師「會考課」
+            </a>
           </p>
           <p className="muted">
-            也可以留下信箱，課程開放時會依候補順序通知你。候補不收費，也不需要付款。
+            也可以留下信箱，之後的集數更新時通知你。不需要付款。
           </p>
-          {sp.ok ? <p className="banner ok">已登記候補。開放時會寄信通知，無需付款。</p> : null}
+          {sp.ok ? <p className="banner ok">已留下信箱。有更新會寄信通知，不需要付款。</p> : null}
           {sp.error ? <p className="banner warn">{sp.error}</p> : null}
           <form action={joinHuikaoWaitlist} className="form card" style={{ marginTop: 20 }}>
             <input type="hidden" name="src" value={src} />
@@ -47,7 +52,7 @@ export default async function HuikaoWaitlistPage({
             <label htmlFor="hk_note">最想加強的單元（選填）</label>
             <textarea id="hk_note" name="note" placeholder="例如：二次函數、幾何證明、應用題" />
             <button className="btn btn-ink" type="submit">
-              加入候補
+              留下信箱
             </button>
           </form>
         </div>
