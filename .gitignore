@@ -16,3 +16,4 @@ data/*.sqlite-shm
 !data/NotoSansCJKtc-Regular.ttf
 .vercel
 .env*
+preview-parts/

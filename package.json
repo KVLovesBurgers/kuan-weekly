@@ -5,7 +5,7 @@
   "description": "寬數週練 — 小學到高中數學每週練習包訂閱（v1）",
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "node scripts/assemble-preview-media.mjs && next build",
     "start": "next start",
     "lint": "next lint"
   },
