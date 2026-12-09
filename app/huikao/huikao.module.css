@@ -1,0 +1,93 @@
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
+.actions .btn { min-width: 220px; }
+
+.heroFill {
+  min-height: calc(100svh - 64px);
+  display: flex;
+  align-items: center;
+}
+.fastTitle {
+  font-family: var(--sans);
+  font-size: clamp(40px, 8vw, 64px);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  margin: 8px 0 0;
+  font-weight: 600;
+}
+.includes { display: grid; gap: 12px; margin-top: 18px; }
+.item {
+  background: var(--paper-raised);
+  border-radius: 18px;
+  box-shadow: var(--shadow-border);
+  padding: 18px 18px 16px;
+}
+.item strong { display: block; font-family: var(--display); font-size: 20px; margin-bottom: 4px; }
+
+.group { margin-top: 28px; }
+.group h3 { margin: 0 0 4px; font-size: 20px; }
+.note { display: block; margin-top: 2px; font-family: var(--sans); font-size: 13px; font-weight: 500; letter-spacing: 0; color: var(--ok); }
+.row {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: center;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--line);
+}
+.code { font-family: var(--display); font-size: 18px; color: #4f6075; }
+.title { font-size: 16px; }
+.live, .soon {
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  border-radius: 999px;
+  padding: 5px 10px;
+  white-space: nowrap;
+}
+.live { background: #e5f0ea; color: var(--ok); }
+.soon { color: var(--muted); box-shadow: var(--shadow-border); }
+
+.teacher {
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: 24px;
+  padding: 28px 24px;
+}
+.teacher p { margin: 8px 0 0; color: color-mix(in srgb, var(--paper) 78%, transparent); }
+
+.bottom {
+  margin-top: 36px;
+  padding: 28px 24px;
+  border-radius: 24px;
+  background: var(--ink);
+  color: var(--paper);
+}
+.bottom p { color: color-mix(in srgb, var(--paper) 75%, transparent); }
+.bottom .btn { margin-top: 8px; }
+
+.formWrap { max-width: 520px; margin-top: 8px; }
+.sticky { display: none; }
+
+.defer {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 720px;
+}
+@media (min-width: 720px) {
+  .includes { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 860px) {
+  .actions .btn { width: 100%; }
+  .heroFill { padding-bottom: 108px; }
+  .pad { padding-bottom: 84px; }
+  .sticky {
+    display: block;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 30;
+    padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+    background: var(--paper);
+    box-shadow: 0 -1px 0 var(--line);
+  }
+  .sticky .btn { width: 100%; }
+}

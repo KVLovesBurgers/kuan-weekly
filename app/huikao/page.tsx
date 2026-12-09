@@ -1,58 +1,208 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
-import { joinHuikaoWaitlist } from "@/app/actions/parent";
+import { HuikaoMailForm } from "./HuikaoMailForm";
+import styles from "./huikao.module.css";
 
-export const dynamic = "force-dynamic";
+export const dynamic = "force-static";
+
+const IG = "https://ig.me/m/saber_math?text=" + encodeURIComponent("會考課");
+const SUMMARY = "已上線 10 集＋Q1、Q2＋模考①②，1/18 前全套補齊。";
 
 export const metadata: Metadata = {
-  title: "國三會考數學系列課｜加入候補｜寬數",
-  description: "吳寬老師的國三會考數學系列課製作中。留下信箱加入候補，開放時第一時間通知。候補不收費。",
+  title: "國三會考數學系列課｜早鳥開放中｜寬數",
+  description: "吳寬老師的國三會考數學早鳥開放中。已上線 10 集＋Q1、Q2＋模考①②，1/18 前全套補齊。私訊「會考課」。",
   alternates: { canonical: "/huikao" },
 };
 
-export default async function HuikaoWaitlistPage({
-  searchParams,
-}: {
-  searchParams: Promise<Record<string, string | undefined>>;
-}) {
-  const sp = await searchParams;
-  const src = sp.src ?? "";
+const INCLUDES = [
+  ["正片 8～12 分鐘", "一集講完一個重點。"],
+  ["學生題本", "看完就寫。"],
+  ["家長詳解", "每題有破題直覺、完整推導、常見陷阱。"],
+] as const;
+
+const GROUPS: { part: string; unit: string; note?: string; items: { code: string; title: string; live: boolean }[] }[] = [
+  {
+    part: "第一部分",
+    unit: "數與代數基礎",
+    note: "全部已上線",
+    items: [
+      { code: "E01", title: "會考地圖：題在考什麼、圖怎麼畫", live: true },
+      { code: "E02", title: "代數式化簡與因式分解常錯", live: true },
+      { code: "E03", title: "一元一次方程式與應用題畫線段", live: true },
+      { code: "E04", title: "二元一次聯立：代入／消去＋應用", live: true },
+      { code: "Q1", title: "階段小考（E01–E04）＋模考①", live: true },
+    ],
+  },
+  {
+    part: "第二部分",
+    unit: "不等式、根號、二次",
+    note: "全部已上線",
+    items: [
+      { code: "E05", title: "不等式與數線（含交聯集陷阱）", live: true },
+      { code: "E06", title: "根號與二次方根：會考陷阱題（含畢氏）", live: true },
+      { code: "E07", title: "一元二次方程式三招", live: true },
+      { code: "E08", title: "二次函數與拋物線會考題", live: true },
+      { code: "Q2", title: "階段小考（E05–E08）＋模考②", live: true },
+    ],
+  },
+  {
+    part: "第三部分",
+    unit: "函數與幾何",
+    items: [
+      { code: "E09", title: "二次函數應用：最大最小與圖形判讀", live: true },
+      { code: "E10", title: "直角坐標與線型函數", live: true },
+      { code: "E11", title: "比例式與相似形入門", live: false },
+      { code: "E12", title: "三角形全等與平行四邊形／特殊四邊形", live: false },
+      { code: "E13", title: "相似形＋輔助線（高頻畫法）", live: false },
+      { code: "Q3", title: "階段小考（E09–E13）", live: false },
+    ],
+  },
+  {
+    part: "第四部分",
+    unit: "圓、機率統計、素養",
+    items: [
+      { code: "E14", title: "圓：圓心角、圓周角、切線", live: false },
+      { code: "E15", title: "幾何綜合：三角＋相似＋圓", live: false },
+      { code: "E16", title: "機率：樹狀圖與古典機率", live: false },
+      { code: "E17", title: "統計：平均／中位／盒狀與讀圖", live: false },
+      { code: "E18", title: "會考素養長文題拆解", live: false },
+      { code: "Q4", title: "階段小考（E14–E18）", live: false },
+    ],
+  },
+  {
+    part: "第五部分",
+    unit: "加碼單元",
+    items: [
+      { code: "E19", title: "數列與級數（等差、等比）", live: false },
+      { code: "E20", title: "外心、內心、重心", live: false },
+      { code: "③", title: "模考③（範圍 E01–E20）＋讀書週曆", live: false },
+    ],
+  },
+];
+
+export default function HuikaoWaitlistPage() {
   return (
     <>
       <Header />
-      <main id="main" className="section">
-        <div className="wrap" style={{ maxWidth: 560 }}>
-          <p className="kicker">國三會考數學系列課</p>
-          <h1 className="display">加入候補名單</h1>
-          <p>
-            會考數學總複習課｜全範圍 20 集。每集精講保 B、衝 A、A++ 三級例題，搭配分級隨堂題、小測和模考，以衝 A 為主。製作中，留言或私訊「會考課」，做好通知你。
-          </p>
-          <p className="muted">
-            也可以留下信箱，課程開放時會依候補順序通知你。候補不收費，也不需要付款。
-          </p>
-          {sp.ok ? <p className="banner ok">已登記候補。開放時會寄信通知，無需付款。</p> : null}
-          {sp.error ? <p className="banner warn">{sp.error}</p> : null}
-          <form action={joinHuikaoWaitlist} className="form card" style={{ marginTop: 20 }}>
-            <input type="hidden" name="src" value={src} />
-            <label htmlFor="hk_email">電子信箱</label>
-            <input id="hk_email" name="email" type="email" required autoComplete="email" placeholder="you@example.com" />
-            <label htmlFor="hk_grade">孩子年級</label>
-            <select id="hk_grade" name="grade" defaultValue="國三">
-              <option>國三</option>
-              <option>國二</option>
-              <option>國一</option>
-              <option>其他</option>
-            </select>
-            <label htmlFor="hk_note">最想加強的單元（選填）</label>
-            <textarea id="hk_note" name="note" placeholder="例如：二次函數、幾何證明、應用題" />
-            <button className="btn btn-ink" type="submit">
-              加入候補
-            </button>
-          </form>
-        </div>
+      <main id="main" className={styles.pad}>
+        <section className={`hero ${styles.heroFill}`}>
+          <div className="wrap">
+            <p className="kicker">國三會考數學</p>
+            <h1 className={styles.fastTitle}>早鳥開放中</h1>
+            <p className="lead">{SUMMARY}私訊就能開始看。</p>
+            <div className={styles.actions}>
+              <a className="btn btn-steel" href={IG} target="_blank" rel="noopener noreferrer">
+                私訊吳寬老師「會考課」
+              </a>
+              <a className="btn btn-ghost" href="#list">
+                看目錄
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <section className={`section ${styles.defer}`} style={{ paddingBottom: 8 }}>
+          <div className="wrap">
+            <p className="kicker">每一集都有</p>
+            <h2 className="display">正片、題本、詳解</h2>
+            <div className={styles.includes}>
+              {INCLUDES.map(([title, body]) => (
+                <article key={title} className={styles.item}>
+                  <strong>{title}</strong>
+                  <p className="muted" style={{ margin: 0 }}>
+                    {body}
+                  </p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className={`section ${styles.defer}`} id="list" style={{ paddingTop: 28 }}>
+          <div className="wrap">
+            <p className="kicker">目錄</p>
+            <h2 className="display">全套怎麼排</h2>
+            <p className="muted">{SUMMARY}</p>
+            {GROUPS.map((g) => (
+              <div key={g.part} className={styles.group}>
+                <h3 className="display">
+                  {g.part}　{g.unit}
+                  {g.note ? <span className={styles.note}>{g.note}</span> : null}
+                </h3>
+                {g.items.map((item) => (
+                  <div key={item.code} className={styles.row}>
+                    <span className={styles.code}>{item.code}</span>
+                    <span className={styles.title}>{item.title}</span>
+                    <span className={item.live ? styles.live : styles.soon}>{item.live ? "已上線" : "1/18 前補齊"}</span>
+                  </div>
+                ))}
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section className={`section ${styles.defer}`} style={{ paddingTop: 12 }}>
+          <div className="wrap">
+            <div className={styles.teacher}>
+              <p className="kicker">老師</p>
+              <h2 className="display" style={{ margin: "8px 0 0" }}>
+                吳寬老師
+              </h2>
+              <p>交大應數畢業｜現任國中數學教師｜曾任菁英國際 SAT 數學老師｜梭羅國際教育 AMC 競賽數學老師</p>
+            </div>
+
+            <div className="faq" style={{ marginTop: 28 }}>
+              <p className="kicker">先問清楚</p>
+              <h2 className="display">怎麼開始</h2>
+              <details>
+                <summary>怎麼交付</summary>
+                <p className="muted">私訊「會考課」之後，雲端資料夾分享到你的信箱。</p>
+              </details>
+              <details>
+                <summary>還沒完成的集數</summary>
+                <p className="muted">1/18 前全套補齊。</p>
+              </details>
+              <details>
+                <summary>適合誰</summary>
+                <p className="muted">國三，準備會考。想把基礎寫穩，再往衝 A、A++ 拉的學生和家長。</p>
+              </details>
+            </div>
+
+            <HuikaoMail />
+
+            <div className={styles.bottom}>
+              <h2 className="display" style={{ marginTop: 0 }}>
+                現在就開始
+              </h2>
+              <p>{SUMMARY}</p>
+              <a className="btn btn-steel" href={IG} target="_blank" rel="noopener noreferrer">
+                私訊吳寬老師「會考課」
+              </a>
+            </div>
+          </div>
+        </section>
       </main>
+      <div className={styles.sticky}>
+        <a className="btn btn-ink" href={IG} target="_blank" rel="noopener noreferrer">
+          私訊吳寬老師「會考課」
+        </a>
+      </div>
       <Footer />
     </>
+  );
+}
+
+function HuikaoMail() {
+  return (
+    <div id="mail" style={{ marginTop: 36 }}>
+      <p className="kicker">信箱</p>
+      <h2 className="display">想先收到更新，留下信箱</h2>
+      <p className="muted">主路是私訊。信箱用來通知之後補上的集數。</p>
+      <Suspense fallback={null}>
+        <HuikaoMailForm />
+      </Suspense>
+    </div>
   );
 }
