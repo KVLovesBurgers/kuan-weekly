@@ -42,6 +42,36 @@ export async function sendLeadAlert(lead: {
   await sendMail({ to: SITE.contactEmail, subject, text, html });
 }
 
+/** 週課試看名單通知老師（寄到 SITE.contactEmail）。名單不在 leads，不觸發試用自動信。 */
+export async function sendPreviewAlert(lead: {
+  email: string;
+  grade: string;
+  role: string;
+  lesson: string;
+  source: string;
+  firstSrc: string;
+  utm: string;
+  createdAt: string;
+}) {
+  const subject = `寬數週練｜新週課試看名單 ${lead.email}`;
+  const tw = new Date(lead.createdAt).toLocaleString("zh-TW", { timeZone: "Asia/Taipei", hour12: false });
+  const rows: [string, string][] = [
+    ["信箱", lead.email],
+    ["課程", lead.lesson],
+    ["身分", lead.role || "未填"],
+    ["孩子年級", lead.grade || "未填"],
+    ["來源 src", lead.source || "direct"],
+    ["最初來源", lead.firstSrc || "無"],
+    ["UTM", lead.utm || "無"],
+    ["時間（台北）", tw],
+  ];
+  const text = `有人留下信箱看週課第一段：\n\n${rows.map(([k, v]) => `${k}：${v}`).join("\n")}\n`;
+  const html = `<p>有人留下信箱看週課第一段：</p><table>${rows
+    .map(([k, v]) => `<tr><td style="color:#666;padding-right:12px">${esc(k)}</td><td style="white-space:pre-wrap">${esc(v)}</td></tr>`)
+    .join("")}</table>`;
+  await sendMail({ to: SITE.contactEmail, subject, text, html });
+}
+
 /** 免費客製一週申請通知老師（寄到 SITE.contactEmail）。不觸發試用自動信。 */
 export async function sendCustomWeekAlert(req: {
   email: string;

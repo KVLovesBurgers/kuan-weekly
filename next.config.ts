@@ -25,6 +25,18 @@ const nextConfig: NextConfig = {
         source: "/:dir(sheets|fonts)/:file*",
         headers: [{ key: "Cache-Control", value: "public, max-age=86400, s-maxage=604800, stale-while-revalidate=86400" }],
       },
+      {
+        source: "/preview-media/:file*.webp",
+        headers: [{ key: "Cache-Control", value: "public, max-age=86400, s-maxage=604800, stale-while-revalidate=86400" }],
+      },
+      {
+        // 試看影片不進共用快取。真正的鎖在 middleware 的 kw_preview。
+        source: "/preview-media/:file*.mp4",
+        headers: [
+          { key: "Cache-Control", value: "private, no-store" },
+          { key: "X-Robots-Tag", value: "noindex, nofollow" },
+        ],
+      },
     ];
   },
 };

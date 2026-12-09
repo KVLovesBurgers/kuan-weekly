@@ -6,7 +6,7 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
-        disallow: ["/admin", "/dashboard", "/api/", "/files/", "/pdf/", "/login/verify", "/subscribe/", "/archive/"],
+        disallow: ["/admin", "/dashboard", "/api/", "/files/", "/pdf/", "/login/verify", "/subscribe/", "/archive/", "/preview-media/"],
       },
     ],
     sitemap: "https://kuan-weekly.vercel.app/sitemap.xml",

@@ -108,6 +108,9 @@ async function openDb(): Promise<KuanDb> {
   await addColumns(db);
   // 上線驗證用的測試名單（jjredick365+leadtest@…）一律清掉，不留在試閱名單。
   await db.prepare("DELETE FROM leads WHERE email LIKE 'jjredick365+leadtest@%'").run();
+  // 週課試看的測試信箱（jjredick365+previewtest@…）不留在試看名單，也不留測試來源事件。
+  await db.prepare("DELETE FROM lesson_preview_leads WHERE email LIKE 'jjredick365+previewtest%'").run();
+  await db.prepare("DELETE FROM site_events WHERE source = 'previewtest' AND kind LIKE 'preview_%'").run();
   // 家教候補上線驗證用測試信箱（jjredick365+tutortest@…）：開啟時記下筆數後清掉 leads／waitlist／事件。
   {
     const t = "jjredick365+tutortest@%";
@@ -298,6 +301,20 @@ async function migrate(db: KuanDb) {
       source TEXT NOT NULL DEFAULT '',
       utm TEXT NOT NULL DEFAULT '',
       created_at TEXT NOT NULL
+    );
+
+    CREATE TABLE IF NOT EXISTS lesson_preview_leads (
+      id TEXT PRIMARY KEY,
+      email TEXT NOT NULL,
+      grade TEXT NOT NULL DEFAULT '',
+      role TEXT NOT NULL DEFAULT '',
+      lesson TEXT NOT NULL,
+      source TEXT NOT NULL DEFAULT '',
+      first_src TEXT NOT NULL DEFAULT '',
+      utm TEXT NOT NULL DEFAULT '',
+      created_at TEXT NOT NULL,
+      last_seen_at TEXT NOT NULL,
+      UNIQUE (email, lesson)
     );
   `);
 }

@@ -2,7 +2,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getAdmin } from "@/lib/auth";
 import { ConfirmDelete } from "@/components/ConfirmDelete";
-import { adminLogout, activateChild, createWeek, deleteLead, deleteQuizResults, deleteChild } from "@/app/actions/admin";
+import { adminLogout, activateChild, createWeek, deleteLead, deletePreviewLead, deleteQuizResults, deleteChild } from "@/app/actions/admin";
 import { getDb, paidSeatCount, seatsRemaining, type ChildRow, type FeedbackRow } from "@/lib/db";
 import { listWeeks, pdfsForWeek } from "@/lib/weeks";
 import { funnelBySrc, rate } from "@/lib/funnel";
@@ -32,6 +32,21 @@ export default async function AdminHome({
     note: string;
     created_at: string;
   }[];
+  const previewLeads = (await db.prepare("SELECT * FROM lesson_preview_leads ORDER BY created_at DESC LIMIT 200").all()) as {
+    id: string;
+    email: string;
+    grade: string;
+    role: string;
+    lesson: string;
+    source: string;
+    first_src: string;
+    utm: string;
+    created_at: string;
+    last_seen_at: string;
+  }[];
+  const previewSrc = (await db
+    .prepare("SELECT source, COUNT(*) AS n FROM lesson_preview_leads GROUP BY source ORDER BY n DESC")
+    .all()) as { source: string; n: number }[];
   const leads = (await db.prepare("SELECT * FROM leads ORDER BY created_at DESC LIMIT 200").all()) as {
     id: string;
     email: string;
@@ -243,7 +258,32 @@ export default async function AdminHome({
           <ul>
             {events.map((e) => (
               <li key={`${e.kind}-${e.target}-${e.source}`}>
-                {({ unit_view: "單元包頁瀏覽", units_view: "單元包列表瀏覽", unit_pdf: "單元包 PDF 下載", sample_pdf: "試閱 PDF 下載", share_click: "傳給爸媽看", quiz_view: "小卷頁進入", sample_view: "試閱頁進入", diag_view: "段考檢測頁進入", diag_start: "段考檢測開始作答", diag_submit: "段考檢測交卷", mock_view: "學測模擬考頁進入", mock_start: "學測模擬考開始作答", mock_submit: "學測模擬考交卷" } as Record<string, string>)[e.kind] ?? e.kind} · {e.target || "-"} · 來源 {e.source || "direct"} · {Number(e.n)} 次
+                {({ unit_view: "單元包頁瀏覽", units_view: "單元包列表瀏覽", unit_pdf: "單元包 PDF 下載", sample_pdf: "試閱 PDF 下載", share_click: "傳給爸媽看", quiz_view: "小卷頁進入", sample_view: "試閱頁進入", diag_view: "段考檢測頁進入", diag_start: "段考檢測開始作答", diag_submit: "段考檢測交卷", mock_view: "學測模擬考頁進入", mock_start: "學測模擬考開始作答", mock_submit: "學測模擬考交卷", preview_view: "週課試看頁進入", preview_unlock: "週課試看解鎖", preview_cta_click: "週課試看私訊" } as Record<string, string>)[e.kind] ?? e.kind} · {e.target || "-"} · 來源 {e.source || "direct"} · {Number(e.n)} 次
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section style={{ marginTop: 40 }} id="preview-leads">
+          <h2 className="display">週課試看名單</h2>
+          <p className="muted">
+            這份名單在另一張表，不進試閱名單，也不會收到試用跟進信。依來源：
+            {previewSrc.length ? previewSrc.map((r) => ` ${r.source || "direct"} ${Number(r.n)}`).join("、") : " 還沒有人"}
+          </p>
+          {previewLeads.length === 0 ? <p className="muted">目前沒有週課試看名單。</p> : null}
+          <ul>
+            {previewLeads.map((l) => (
+              <li key={l.id}>
+                {l.email} · {l.lesson} · {l.role || "未填"} · {l.grade || "未填年級"} · 來源 {l.source || "direct"}
+                {l.first_src ? ` · 最初 ${l.first_src}` : ""}
+                {l.utm ? ` · ${l.utm}` : ""} ·{" "}
+                {new Date(l.created_at).toLocaleString("zh-TW", { timeZone: "Asia/Taipei", hour12: false })}{" "}
+                <form action={deletePreviewLead} style={{ display: "inline" }}>
+                  <input type="hidden" name="id" value={l.id} />
+                  <button type="submit" className="u" style={{ background: "none", border: 0, padding: 0, cursor: "pointer", color: "inherit" }}>
+                    刪除
+                  </button>
+                </form>
               </li>
             ))}
           </ul>

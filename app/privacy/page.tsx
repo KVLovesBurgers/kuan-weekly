@@ -27,6 +27,7 @@ export default function PrivacyPage() {
           <ul className="muted" style={{ lineHeight: 1.9 }}>
             <li>家長電子信箱（登入與聯絡）</li>
             <li>索取題本試閱時留下的信箱、身分（家長／學生）、孩子年級（選填）與來源頁面</li>
+            <li>看週課第一段時留下的信箱、身分、孩子年級與來源頁面</li>
             <li>孩子暱稱、年級、校內進度、應考目標、弱點單元</li>
             <li>每週作答進度與難度／完成度回饋、卡關單元</li>
             <li>訂閱方案、匯款對帳相關紀錄（開通用）</li>
