@@ -10,6 +10,9 @@ export function MobileNav({ parentEmail }: { parentEmail?: string | null }) {
 
   return (
     <div className="mobile-nav">
+      <Link href="/huikao" className="mobile-huikao">
+        會考課
+      </Link>
       <Link href="/sample?track=jh" className="btn btn-steel mobile-cta">
         免費試閱
       </Link>
@@ -27,6 +30,9 @@ export function MobileNav({ parentEmail }: { parentEmail?: string | null }) {
       </button>
       {open ? (
         <div id="mobile-nav-panel" className="mobile-nav-panel" role="navigation" aria-label="手機選單">
+          <Link href="/huikao" onClick={close}>
+            會考課
+          </Link>
           <Link href="/#exam-pack" onClick={close}>
             段考加強卷
           </Link>

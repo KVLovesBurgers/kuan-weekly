@@ -21,6 +21,9 @@ export function Header({
           <span>{SITE.offering}</span>
         </Link>
         <nav className="nav nav-desktop" aria-label="主要">
+          <Link href="/huikao" className="nav-huikao">
+            會考課
+          </Link>
           <Link href="/#exam-pack" className="hide-sm">
             段考加強卷
           </Link>
