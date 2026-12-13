@@ -30,6 +30,8 @@ https://kuan-weekly.vercel.app
 
 export const STUDENT_SUBJECT = "試閱寫完了嗎？這封可以轉給家長看";
 const SITE_BASE = "https://kuan-weekly.vercel.app";
+/** 試用送達信裡的週課試看。src 用 sample_email，方便和網站上其他 ?src= 分開。 */
+const PREVIEW_TRIAL_URL = `${SITE_BASE}/preview?src=sample_email`;
 
 /** 依年級給一份對應的免費練習（/units 的單元錨點）；其他年級不加。 */
 export function unitLinkForGrade(grade: string) {
@@ -127,7 +129,7 @@ export async function eligibleFollowupLeads(db: KuanDb, now = new Date()) {
 
 // ---------------- 7 天完整試用（草稿，2026-10-20） ----------------
 
-/** 第 1 天送達信：下載連結＋用法＋關閉日期。取代這些人的 trial_d1（不會再收原本的跟進信）。 */
+/** 第 1 天送達信：下載連結＋用法＋關閉日期，並介紹週練＋週課與 /preview 試看。取代這些人的 trial_d1（不會再收原本的跟進信）。 */
 export function buildTrialDelivery(lead: { id: string; role?: string; grade?: string; created_at: string }) {
   const end = trialEndLabel(lead.created_at);
   const packs = packsForGrade(lead.grade ?? "");
@@ -135,7 +137,14 @@ export function buildTrialDelivery(lead: { id: string; role?: string; grade?: st
     .map((p) => `【${p.label}・${p.unit}】\n學生題本：${trialUrl(SITE_BASE, lead.id, p.id, "student")}\n家長解答：${trialUrl(SITE_BASE, lead.id, p.id, "parent")}`)
     .join("\n\n");
   const student = lead.role === "學生";
-  const subject = `寬數週練 試用題本：${end}關閉`;
+  const subject = `寬數週練＋週課 試用題本：${end}關閉`;
+  const offer = `國一～國三現在有「週練＋週課」。週練是每週題本，週課是同一單元的影片課：先看老師怎麼講，再寫當週的題，卡住的地方比較容易對上。
+
+「週練＋週課合購」（國一～國三）：月費 NT$1,399／年繳 NT$13,990（年繳＝月費×10）。
+也可以「單訂週練」：國小 NT$699／國中 NT$799／高中 NT$999／SAT・AMC NT$1,099（年繳＝月費×10）。
+
+週課試看在網站上就能看，不用等 Google Drive 開權限：
+${PREVIEW_TRIAL_URL}`;
   const text = `${student ? "你好" : "您好"}，我是吳寬老師。
 
 這是寬數週練的試用完整題本（7 天），${packs.length > 1 ? `共 ${packs.length} 份，` : ""}每份都是完整的一週：學生題本 15 題（基礎、常考、進階三關）＋家長解答（每題步驟和常見錯誤）。
@@ -149,7 +158,9 @@ ${links}
 2. 寫完打開家長解答，第一頁是答案速查，先對對錯。
 3. 錯的題目看步驟拆解${student ? "，講給家長或自己聽一遍" : "，請孩子講給您聽"}；講不出來的那一步，就是卡住的地方。
 ${student ? "\n這封可以轉給家長看。\n" : ""}
-寫完或卡住，直接回這封信告訴我題號就好。
+${offer}
+
+寫完或卡住，直接回這封信告訴我題號就好。想讓孩子一起上週練＋週課，回信告訴我年級即可。
 
 吳寬老師
 寬數週練
