@@ -17,12 +17,12 @@ export default async function SubscribePage({
 }: {
   searchParams: Promise<Record<string, string | undefined>>;
 }) {
-  const parent = await getParent();
-  if (!parent) redirect("/login?next=/subscribe");
-  const remaining = await seatsRemaining();
-  if (remaining <= 0) redirect("/waitlist");
   const sp = await searchParams;
   const combo = sp.offer === "combo";
+  const parent = await getParent();
+  if (!parent) redirect("/login?next=" + encodeURIComponent(combo ? "/subscribe?offer=combo" : "/subscribe"));
+  const remaining = await seatsRemaining();
+  if (remaining <= 0) redirect("/waitlist");
 
   return (
     <>

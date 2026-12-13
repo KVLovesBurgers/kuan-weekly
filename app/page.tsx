@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { StudentHero } from "@/components/StudentHero";
@@ -18,6 +19,29 @@ import { EXAM_CAMPAIGN, packMailtoHref } from "@/lib/exam-campaign";
 // 行銷首頁改 ISR：邊緣快取、每 5 分鐘背景重算一次；後台開席時 revalidatePath("/") 會立即更新。
 export const revalidate = 300;
 
+/** 會考數學總複習課。早鳥至 12/25，12/26 起為定價。 */
+const HUIKAO_EARLY = 2490;
+const HUIKAO_REGULAR = 2690;
+const COMBO_HREF = "/login?next=" + encodeURIComponent("/subscribe?offer=combo");
+
+const homeTitle = "會考數學總複習課｜早鳥 NT$2,490｜寬數";
+const homeDescription =
+  "吳寬老師的會考數學總複習課：20 集主課＋4 次階段小測＋3 次模考，涵蓋國一～國三 1～6 冊。已完成 E01～E11／Q1／Q2／模考①②，付款後馬上給，其餘 1/18 前補齊。早鳥 NT$2,490（12/25 前付款），12/26 起 NT$2,690。另有週練＋週課與第三次段考加強卷。";
+
+export const metadata: Metadata = {
+  title: homeTitle,
+  description: homeDescription,
+  openGraph: {
+    title: homeTitle,
+    description: homeDescription,
+    url: SITE.url,
+  },
+  twitter: {
+    title: homeTitle,
+    description: homeDescription,
+  },
+};
+
 const offersLd = {
   "@context": "https://schema.org",
   "@type": "EducationalOrganization",
@@ -26,17 +50,25 @@ const offersLd = {
   makesOffer: [
     {
       "@type": "Offer",
+      name: "會考數學總複習課｜早鳥",
+      price: HUIKAO_EARLY,
+      priceCurrency: "TWD",
+      url: `${SITE.url}/huikao`,
+      priceValidUntil: "2026-12-25",
+    },
+    {
+      "@type": "Offer",
       name: `寬數週練＋週課合購｜按月｜${COMBO.gradesLabel}`,
       price: COMBO.monthly,
       priceCurrency: "TWD",
-      url: `${SITE.url}/#pricing`,
+      url: `${SITE.url}/subscribe?offer=combo`,
     },
     {
       "@type": "Offer",
       name: `寬數週練＋週課合購｜按年｜${COMBO.gradesLabel}`,
       price: yearlyFromMonthly(COMBO.monthly),
       priceCurrency: "TWD",
-      url: `${SITE.url}/#pricing`,
+      url: `${SITE.url}/subscribe?offer=combo`,
     },
     ...(Object.keys(TIER_PRICES) as (keyof typeof TIER_PRICES)[]).map((k) => ({
       "@type": "Offer",
@@ -72,34 +104,12 @@ export default async function HomePage() {
         <Suspense fallback={null}>
           <StudentHero />
         </Suspense>
-        <section id="exam-pack" className="exam-band" aria-label={EXAM_CAMPAIGN.packTitle}>
-          <div className="wrap">
-            <div className="exam-card">
-              <div>
-                <p className="kicker">{EXAM_CAMPAIGN.kicker}</p>
-                <h2 className="exam-card-h display">{EXAM_CAMPAIGN.packTitle}</h2>
-                <p className="sub">國中（國一～國三）偏難加強卷，{EXAM_CAMPAIGN.packAim}也有高一、高二數A卷。國中約 1/15–1/20，高中約 1/18–1/19。每級兩份 PDF：學生卷可列印作答，詳解家長卷附答案與步驟。電子檔，付款確認後傳送。</p>
-                <p className="exam-card-price"><strong>單級 NT$99</strong>・<strong>全套（國一～高二）NT$399</strong></p>
-              </div>
-              <div className="exam-card-cta">
-                <a className="btn btn-steel btn-lg" href={SOCIAL.instagramUrl} target="_blank" rel="noopener">私訊 IG {SOCIAL.handle}</a>
-                <a className="btn btn-ghost" href={SOCIAL.facebookUrl} target="_blank" rel="noopener">私訊 FB {SOCIAL.facebookName}</a>
-                <a className="btn btn-ghost" href={packMailtoHref}>Email 告知年級或全套</a>
-                <a className="u" href="https://kuanmath.vercel.app/#exam99" target="_blank" rel="noopener">看各級範圍 →</a>
-                <Link href="/exam-pack" className="u">先看題目與詳解試閱</Link>
-              </div>
-            </div>
-          </div>
-        </section>
 
-        <section className="hero">
+        <section className="hero" aria-labelledby="huikao-title">
           <div className="wrap hero-grid">
             <div>
-              <p className="kicker">吳寬老師｜交大應數｜國中數學教師｜SAT・AMC・會考・學測</p>
+              <p className="product-rank"><span className="rank-no">01</span>主推課程</p>
               <div className="countdown-list">
-                <p className="countdown-chip" title={`116 學年度學測 ${GSAT_DATE.slice(0, 10)} 起`}>
-                  距離 116 學測（2027/1/22）還有 <strong>{daysLeft}</strong> 天
-                </p>
                 {capDays > 0 ? (
                   <p className="countdown-chip" title={`116 年國中教育會考 ${CAP_DATE.slice(0, 10)} 起`}>
                     距離 116 會考（2027/5/15）還有 <strong>{capDays}</strong> 天
@@ -110,74 +120,175 @@ export default async function HomePage() {
                   </p>
                 ) : null}
               </div>
-              <h1 className="display">
-                <span className="hl hl-1">寬數週練＋週課</span>
+              <h1 id="huikao-title" className="display hero-title">
+                <span className="hl hl-1">會考數學總複習課</span>
               </h1>
-              <p className="promise display">
-                <span className="hl hl-2">公式背熟了，</span>
-                <br />
-                <span className="hl hl-3">考試還是丟分。</span>
-              </p>
-              <p className="sub hero-sub">
-                段考丟分，多半不是公式沒背到。題目一轉彎，就不知道第一步該走哪。週課把單元拆開講完；週練每週把必錯題練到不錯。家長照著詳解就能對答案。先對準國中；高中學測、SAT、AMC 也可以只訂週練。
-              </p>
-              <p className="sub hero-sub" style={{ marginTop: 8 }}>
+              <p className="kicker hero-credential">吳寬老師｜交大應數｜國中數學教師｜SAT・AMC・會考・學測</p>
+              <p className="hero-result">
                 <strong>成效一例：學測數學 11 級到分科 58 級。重考生躍升 6 級分。</strong>
               </p>
-              <div className="cta-row" style={{ marginTop: 28 }}>
-                <Link href="/preview" className="btn btn-steel btn-lg">
-                  先看週課第一段
-                </Link>
-                <Link href="/sample?track=jh" className="btn btn-ghost btn-lg">
-                  免費領國中週練試閱
-                </Link>
-              </div>
-              <p className="muted" style={{ margin: "8px 0 0", fontSize: 13 }}>
-                週課第一段留信箱就能看；週練試閱留信箱即可下載，學測、SAT 也有對應試閱。<a href="#pricing" className="u">看合購與單訂週練</a>
+              <p className="hero-facts-copy">
+                涵蓋國一～國三 1～6 冊會考全範圍。共 20 集主課＋4 次階段小測＋3 次模考。每集 8～12 分鐘主影片＋學生題本＋三欄家長詳解。已完成 E01～E11／Q1／Q2／模考①②，付款後馬上給；其餘 1/18 前補齊。
               </p>
               <p className="hero-price">
                 <strong>
-                  {SITE.currency}
-                  {money(COMBO.monthly)}
-                </strong>{" "}
-                /月・週練＋週課合購（{COMBO.gradesLabel}）
-                <span className="hero-price-tiers">
-                  年繳 {SITE.currency}
-                  {money(yearlyFromMonthly(COMBO.monthly))}（＝月費×10，省 2 個月）
-                </span>
-                <span className="hero-price-tiers">
-                  或單訂週練 {SITE.currency}
-                  {money(MIN_MONTHLY)} /月起・{OPEN_TIERS.map((k) => `${TIER_PRICES[k].label} ${money(TIER_PRICES[k].monthly)}`).join("・")}
-                </span>
+                  早鳥 {SITE.currency}
+                  {money(HUIKAO_EARLY)}
+                </strong>
+                <span className="hero-price-tiers">12/25 前付款。12/26 起 {SITE.currency}{money(HUIKAO_REGULAR)}。</span>
               </p>
+              <div className="cta-row">
+                <Link href="/huikao" className="btn btn-steel btn-lg">
+                  查看課程與試看
+                </Link>
+              </div>
             </div>
-            <Link href="/sample?track=jh" className="hero-preview" aria-label="免費領國中週練試閱：學生題本第一頁">
-              <span className="hero-preview-page hero-preview-page--back" aria-hidden="true">
-                <SampleImg kind="parent" pack="jh" alt="" sizes="300px" />
-              </span>
-              <span className="hero-preview-page">
-                <SampleImg
-                  kind="student"
-                  pack="jh"
-                  alt="寬數週練國中試閱學生題本第一頁"
-                  sizes="340px"
-                />
-              </span>
-              <span className="hero-preview-tag">國中試閱・跟段考範圍練</span>
-            </Link>
+            <aside className="hero-panel" aria-label="會考課早鳥與交付">
+              <p className="kicker">早鳥價</p>
+              <p className="hero-panel-price">
+                {SITE.currency}
+                {money(HUIKAO_EARLY)}
+              </p>
+              <p className="hero-panel-note">12/25 前付款。12/26 起 {SITE.currency}{money(HUIKAO_REGULAR)}。</p>
+              <ul className="hero-deliver">
+                <li>
+                  <strong>已完成，付款後馬上給</strong>
+                  <br />
+                  E01～E11／Q1／Q2／模考①②
+                </li>
+                <li>
+                  <strong>其餘 1/18 前補齊</strong>
+                  <br />
+                  共 20 集主課＋4 次階段小測＋3 次模考
+                </li>
+                <li>
+                  <strong>每一集都有</strong>
+                  <br />
+                  8～12 分鐘主影片＋學生題本＋三欄家長詳解
+                </li>
+              </ul>
+              <Link href="/huikao" className="btn btn-steel btn-lg">
+                了解會考課
+              </Link>
+            </aside>
           </div>
           <div className="wrap stats">
             <div>
-              <strong className="display">跟學校進度</strong>
-              <span className="sub">依年級、版本與段考範圍出題</span>
+              <strong className="display">20 集主課</strong>
+              <span className="sub">4 次階段小測＋3 次模考</span>
             </div>
             <div>
-              <strong className="display">兩份 PDF</strong>
-              <span className="sub">學生題本＋家長解答，按孩子計價</span>
+              <strong className="display">8～12 分鐘</strong>
+              <span className="sub">主影片＋學生題本＋三欄家長詳解</span>
             </div>
             <div>
-              <strong className="display">四段影片</strong>
-              <span className="sub">週課：觀念 3 段＋進階 1 段</span>
+              <strong className="display">1～6 冊</strong>
+              <span className="sub">國一～國三會考全範圍</span>
+            </div>
+          </div>
+        </section>
+
+        <section id="weekly" className="section product-next" aria-labelledby="weekly-title">
+          <div className="wrap">
+            <div className="product-split">
+              <div>
+                <p className="product-rank"><span className="rank-no">02</span>每週跟進度</p>
+                <h2 id="weekly-title" className="display">寬數週練＋週課</h2>
+                <p className="product-promise display">
+                  公式背熟了，
+                  <br />
+                  考試還是丟分。
+                </p>
+                <p className="muted" style={{ marginTop: 12, maxWidth: 560 }}>
+                  段考丟分，多半不是公式沒背到。題目一轉彎，就不知道第一步該走哪。週課把單元拆開講完；週練每週把必錯題練到不錯。家長照著詳解就能對答案。先對準國中；高中學測、SAT、AMC 也可以只訂週練。
+                </p>
+                <p className="countdown-chip" title={`116 學年度學測 ${GSAT_DATE.slice(0, 10)} 起`} style={{ color: "inherit" }}>
+                  距離 116 學測（2027/1/22）還有 <strong>{daysLeft}</strong> 天
+                </p>
+                <p className="product-price">
+                  <strong>
+                    {SITE.currency}
+                    {money(COMBO.monthly)}
+                  </strong>
+                  <span>國一～國三合購月費。年繳 {SITE.currency}{money(yearlyFromMonthly(COMBO.monthly))}（＝月費×10，省 2 個月）。</span>
+                  <span>
+                    也可單訂週練，{SITE.currency}
+                    {money(MIN_MONTHLY)} /月起・{OPEN_TIERS.map((k) => `${TIER_PRICES[k].label} ${money(TIER_PRICES[k].monthly)}`).join("・")}
+                  </span>
+                </p>
+                <ul className="offer-includes">
+                  <li>4 段影片：觀念＋進階</li>
+                  <li>每週進度題本與家長詳解</li>
+                </ul>
+                <div className="cta-row">
+                  <Link href="/preview" className="btn btn-ink btn-lg">
+                    先看週課第一段
+                  </Link>
+                  {full ? (
+                    <Link href="/waitlist" className="btn btn-steel btn-lg">
+                      登記候補
+                    </Link>
+                  ) : (
+                    <Link href={COMBO_HREF} className="btn btn-steel btn-lg">
+                      開始合購
+                    </Link>
+                  )}
+                </div>
+                <p className="muted" style={{ margin: "10px 0 0", fontSize: 14 }}>
+                  <a href="#pricing" className="u">完整方案比較</a>
+                  {" · "}
+                  <Link href="/sample?track=jh" className="u">免費領國中週練試閱</Link>
+                </p>
+              </div>
+              <Link href="/sample?track=jh" className="hero-preview" aria-label="免費領國中週練試閱：學生題本第一頁">
+                <span className="hero-preview-page hero-preview-page--back" aria-hidden="true">
+                  <SampleImg kind="parent" pack="jh" alt="" sizes="300px" />
+                </span>
+                <span className="hero-preview-page">
+                  <SampleImg
+                    kind="student"
+                    pack="jh"
+                    alt="寬數週練國中試閱學生題本第一頁"
+                    sizes="340px"
+                  />
+                </span>
+                <span className="hero-preview-tag">國中試閱・跟段考範圍練</span>
+              </Link>
+            </div>
+            <div className="stats">
+              <div>
+                <strong className="display">跟學校進度</strong>
+                <span className="sub">依年級、版本與段考範圍出題</span>
+              </div>
+              <div>
+                <strong className="display">兩份 PDF</strong>
+                <span className="sub">學生題本＋家長解答，按孩子計價</span>
+              </div>
+              <div>
+                <strong className="display">四段影片</strong>
+                <span className="sub">週課：觀念 3 段＋進階 1 段</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="exam-pack" className="exam-band" aria-label={EXAM_CAMPAIGN.packTitle}>
+          <div className="wrap">
+            <p className="product-rank"><span className="rank-no">03</span>段考前加強</p>
+            <div className="exam-card">
+              <div>
+                <p className="kicker">{EXAM_CAMPAIGN.kicker}</p>
+                <h2 className="exam-card-h display">{EXAM_CAMPAIGN.packTitle}</h2>
+                <p className="sub">國中（國一～國三）偏難加強卷，{EXAM_CAMPAIGN.packAim}也有高一、高二數A卷。國中約 1/15–1/20，高中約 1/18–1/19。每級兩份 PDF：學生卷可列印作答，詳解家長卷附答案與步驟。電子檔，付款確認後傳送。</p>
+                <p className="exam-card-price"><strong>單級 NT$99</strong>・<strong>全套（國一～高二）NT$399</strong></p>
+              </div>
+              <div className="exam-card-cta">
+                <a className="btn btn-steel btn-lg" href={SOCIAL.instagramUrl} target="_blank" rel="noopener">私訊 IG {SOCIAL.handle}</a>
+                <a className="btn btn-quiet" href={SOCIAL.facebookUrl} target="_blank" rel="noopener">私訊 FB {SOCIAL.facebookName}</a>
+                <a className="btn btn-quiet" href={packMailtoHref}>Email 告知年級或全套</a>
+                <a className="u" href="https://kuanmath.vercel.app/#exam99" target="_blank" rel="noopener">看各級範圍 →</a>
+                <Link href="/exam-pack" className="u">先看題目與詳解試閱</Link>
+              </div>
             </div>
           </div>
         </section>
@@ -190,26 +301,12 @@ export default async function HomePage() {
 
         <section id="lesson" className="section">
           <div data-reveal className="wrap">
-            <p className="kicker">週課</p>
-            <h2 className="display">一個單元，拆成走得完的四段</h2>
+            <p className="kicker">週課開放單元</p>
+            <h2 className="display">現在就能看的單元</h2>
             <p className="muted" style={{ maxWidth: 640 }}>
               公式會背，變形題還是停住，因為第一步沒有被拆開。週課不另開一套進度，對準國中課本的單元：先把觀念走完，再練進階那一題。
             </p>
-            <div className="grid-3" style={{ marginTop: 28 }}>
-              <article className="card">
-                <h3>4 段影片</h3>
-                <p className="muted">觀念 3 段，進階 1 段。一堂講完一個單元，不把整章塞進一支長片。</p>
-              </article>
-              <article className="card">
-                <h3>學生題本</h3>
-                <p className="muted">看完就寫。題目跟著這一堂的觀念，不另開一套題。</p>
-              </article>
-              <article className="card">
-                <h3>家長詳解</h3>
-                <p className="muted">破題直覺、完整推導、常見陷阱。家長對得了答案，也看得出孩子卡在哪一步。</p>
-              </article>
-            </div>
-            <div className="card" style={{ marginTop: 16 }}>
+            <div className="card" style={{ marginTop: 28 }}>
               <h3>目前開放單元</h3>
               <OpenLessons />
               <p className="lesson-shop">
@@ -224,39 +321,69 @@ export default async function HomePage() {
                 <a href="#pricing" className="u">比較合購與單訂週練</a>
               </div>
             </div>
+            <div className="grid-3" style={{ marginTop: 16 }}>
+              <article className="card">
+                <h3>4 段影片</h3>
+                <p className="muted">觀念 3 段，進階 1 段。一堂講完一個單元，不把整章塞進一支長片。</p>
+              </article>
+              <article className="card">
+                <h3>學生題本</h3>
+                <p className="muted">看完就寫。題目跟著這一堂的觀念，不另開一套題。</p>
+              </article>
+              <article className="card">
+                <h3>家長詳解</h3>
+                <p className="muted">破題直覺、完整推導、常見陷阱。家長對得了答案，也看得出孩子卡在哪一步。</p>
+              </article>
+            </div>
           </div>
         </section>
 
-        <section id="path" className="section">
+        <section id="how" className="section" style={{ paddingTop: 0 }}>
           <div data-reveal className="wrap">
-            <p className="kicker">三步看懂適不適合</p>
-            <h2 className="display">免費練習題 → 試閱 → 免費客製一週</h2>
-            <div className="path-steps">
-              <div className="card">
-                <span className="path-no">第 1 步</span>
-                <strong className="display">免費練習題</strong>
-                <span className="muted">依單元整理，卡在哪個單元就從那裡開始練，每份都有題目和逐步詳解。</span>
-                <Link href="/units" className="u">依單元找練習題</Link>
-                <Link href="/videos-practice" className="u">看完影片？用影片編號找題目</Link>
-              </div>
-              <div className="card">
-                <span className="path-no">第 2 步</span>
-                <strong className="display">一週試閱</strong>
-                <span className="muted">留信箱下載學生題本＋家長解答，實際寫一週看看。</span>
-                <Link href="/sample?track=jh" className="u">領題本試閱</Link>
-              </div>
-              <div className="card">
-                <span className="path-no">第 3 步</span>
-                <strong className="display">免費客製一週</strong>
-                <span className="muted">留下年級、學校版本與段考範圍，免費拿一份客製一週題本。</span>
-                <Link href="/sample?track=jh#custom-week" className="u">申請免費客製一週題本</Link>
-                <a href="#pricing" className="u">看方案與匯款方式</a>
-              </div>
-            </div>
-            <p className="muted" style={{ marginTop: 16 }}>
-              想先看老師怎麼講一個單元？<Link href="/preview" className="u">週課第一段現在就能看</Link>。
-              高三準備學測？<Link href="/quiz" className="u">免費學測數學模擬測驗</Link>，數A、數B 各 10 題，交卷後看分數和弱點單元。
+            <p className="kicker">怎麼進行</p>
+            <h2 className="display">一週怎麼走完</h2>
+            <p className="muted" style={{ maxWidth: 560 }}>
+              題做完，答案在家長那份 PDF；老師用你填的三欄回饋（偏易／剛好／偏難）決定下一週要不要加碼或放慢。
             </p>
+            <div className="grid-3" style={{ marginTop: 28 }}>
+              {[
+                [
+                  "週一出題",
+                  "依孩子年級、校內進度、應考目標與弱點單元出該週題本，把段考常錯的題型排進來。",
+                ],
+                ["孩子作答", "學生 PDF 可列印或平板作答。先讀本週觀念，提示寫在題下，不把解答混進去。"],
+                ["家長對答＋回饋", "家長 PDF 含步驟拆解。填難度、完成度、卡關單元，三欄就夠。"],
+              ].map(([t, d], i) => (
+                <article className="card" key={t}>
+                  <p className="kicker">0{i + 1}</p>
+                  <h3>{t}</h3>
+                  <p className="muted">{d}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="section ink-panel rules-panel">
+          <div data-reveal className="wrap">
+            <p className="kicker">出題之前</p>
+            <h2 className="display">出題會看的四件事</h2>
+            <p className="sub" style={{ maxWidth: 560 }}>
+              訂閱時先填，之後可在家長後台改。
+            </p>
+            <div className="grid-2" style={{ marginTop: 28 }}>
+              {[
+                ["年級", "以國一到高三為主；小學、SAT Math 與 AMC 8／10／12 也收。題距與符號習慣跟著學制走。"],
+                ["校內進度", "例如「翰林版二次函數剛結束，下一章指數對數」。"],
+                ["應考目標", "自由填寫，例如跟上段考、會考、學測，或目前想把哪個單元寫穩。"],
+                ["弱點單元", "三角恆等式、向量內積、一元二次、應用題列式……寫孩子真正卡住的名字。"],
+              ].map(([t, d]) => (
+                <article className="card" key={t}>
+                  <h3>{t}</h3>
+                  <p className="sub">{d}</p>
+                </article>
+              ))}
+            </div>
           </div>
         </section>
 
@@ -308,6 +435,39 @@ export default async function HomePage() {
           </div>
         </section>
 
+        <section id="path" className="section" style={{ paddingTop: 0 }}>
+          <div data-reveal className="wrap">
+            <p className="kicker">三步看懂適不適合</p>
+            <h2 className="display">免費練習題 → 試閱 → 免費客製一週</h2>
+            <div className="path-steps">
+              <div className="card">
+                <span className="path-no">第 1 步</span>
+                <strong className="display">免費練習題</strong>
+                <span className="muted">依單元整理，卡在哪個單元就從那裡開始練，每份都有題目和逐步詳解。</span>
+                <Link href="/units" className="u">依單元找練習題</Link>
+                <Link href="/videos-practice" className="u">看完影片？用影片編號找題目</Link>
+              </div>
+              <div className="card">
+                <span className="path-no">第 2 步</span>
+                <strong className="display">一週試閱</strong>
+                <span className="muted">留信箱下載學生題本＋家長解答，實際寫一週看看。</span>
+                <Link href="/sample?track=jh" className="u">領題本試閱</Link>
+              </div>
+              <div className="card">
+                <span className="path-no">第 3 步</span>
+                <strong className="display">免費客製一週</strong>
+                <span className="muted">留下年級、學校版本與段考範圍，免費拿一份客製一週題本。</span>
+                <Link href="/sample?track=jh#custom-week" className="u">申請免費客製一週題本</Link>
+                <a href="#pricing" className="u">看方案與匯款方式</a>
+              </div>
+            </div>
+            <p className="muted" style={{ marginTop: 16 }}>
+              想先看老師怎麼講一個單元？<Link href="/preview" className="u">週課第一段現在就能看</Link>。
+              高三準備學測？<Link href="/quiz" className="u">免費學測數學模擬測驗</Link>，數A、數B 各 10 題，交卷後看分數和弱點單元。
+            </p>
+          </div>
+        </section>
+
         <section id="videos" className="section ink-panel">
           <div data-reveal className="wrap">
             <p className="kicker">畫圖一眼懂</p>
@@ -345,59 +505,10 @@ export default async function HomePage() {
           </div>
         </section>
 
-        <section id="how" className="section" style={{ paddingTop: 0 }}>
-          <div data-reveal className="wrap">
-            <p className="kicker">01</p>
-            <h2 className="display">一週怎麼走完</h2>
-            <p className="muted" style={{ maxWidth: 560 }}>
-              題做完，答案在家長那份 PDF；老師用你填的三欄回饋（偏易／剛好／偏難）決定下一週要不要加碼或放慢。
-            </p>
-            <div className="grid-3" style={{ marginTop: 28 }}>
-              {[
-                [
-                  "週一出題",
-                  "依孩子年級、校內進度、應考目標與弱點單元出該週題本，把段考常錯的題型排進來。",
-                ],
-                ["孩子作答", "學生 PDF 可列印或平板作答。先讀本週觀念，提示寫在題下，不把解答混進去。"],
-                ["家長對答＋回饋", "家長 PDF 含步驟拆解。填難度、完成度、卡關單元，三欄就夠。"],
-              ].map(([t, d], i) => (
-                <article className="card" key={t}>
-                  <p className="kicker">0{i + 1}</p>
-                  <h3>{t}</h3>
-                  <p className="muted">{d}</p>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className="section ink-panel rules-panel">
-          <div data-reveal className="wrap">
-            <p className="kicker">02</p>
-            <h2 className="display">出題會看的四件事</h2>
-            <p className="sub" style={{ maxWidth: 560 }}>
-              訂閱時先填，之後可在家長後台改。
-            </p>
-            <div className="grid-2" style={{ marginTop: 28 }}>
-              {[
-                ["年級", "以國一到高三為主；小學、SAT Math 與 AMC 8／10／12 也收。題距與符號習慣跟著學制走。"],
-                ["校內進度", "例如「翰林版二次函數剛結束，下一章指數對數」。"],
-                ["應考目標", "自由填寫，例如跟上段考、會考、學測，或目前想把哪個單元寫穩。"],
-                ["弱點單元", "三角恆等式、向量內積、一元二次、應用題列式……寫孩子真正卡住的名字。"],
-              ].map(([t, d]) => (
-                <article className="card" key={t}>
-                  <h3>{t}</h3>
-                  <p className="sub">{d}</p>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section id="pricing" className="section">
+        <section id="pricing" className="section" style={{ paddingTop: 0 }}>
           <div className="wrap">
-            <p className="kicker">03</p>
-            <h2 className="display">合購，或只訂週練</h2>
+            <p className="kicker">方案</p>
+            <h2 className="display">完整方案比較</h2>
             <p className="muted">
               國一到國三可以合購週練＋週課，也可以只訂週練。小學、高中、SAT、AMC 單訂週練。一位孩子一份。{PRICE_RULE}。第二個孩子再加一席。目前以匯款開通；轉帳證明寄到老師信箱，確認後開席。只想先買某一堂週課：單堂 {SITE.currency}{money(LESSON_PRICE.single)}，{LESSON_PRICE.chapterLabel} {SITE.currency}{money(LESSON_PRICE.chapter)}。
             </p>
@@ -429,7 +540,7 @@ export default async function HomePage() {
                   {full ? (
                     <Link href="/waitlist" className="btn btn-ink">登記候補</Link>
                   ) : (
-                    <Link href={"/login?next=" + encodeURIComponent("/subscribe?offer=combo")} className="btn btn-ink">
+                    <Link href={COMBO_HREF} className="btn btn-ink">
                       開始合購
                     </Link>
                   )}
@@ -465,7 +576,7 @@ export default async function HomePage() {
 
         <section id="faq" className="section faq">
           <div className="wrap">
-            <p className="kicker">04</p>
+            <p className="kicker">問答</p>
             <h2 className="display">常見問題</h2>
             {(
               [
@@ -563,14 +674,17 @@ export default async function HomePage() {
             <Logo size={40} />
             <div style={{ flex: 1, minWidth: 220 }}>
               <h2 className="display" style={{ margin: 0, fontSize: 28 }}>
-                先看週課，或先拿一週題本
+                先看會考課，或先看一週怎麼教
               </h2>
               <p className="muted" style={{ margin: "6px 0 0" }}>
-                週課第一段現在就能看。週練試閱留個信箱就能下載；有問題到 IG {SOCIAL.handle} 或臉書粉專「{SOCIAL.facebookName}」私訊「{SOCIAL.weeklyKeyword}」。
+                會考總複習已完成的集數，付款後馬上給。週課第一段現在就能看；週練試閱留個信箱就能下載。
               </p>
             </div>
             <div className="cta-row" style={{ marginTop: 0 }}>
-              <Link href="/preview" className="btn btn-ink">
+              <Link href="/huikao" className="btn btn-ink">
+                查看會考課
+              </Link>
+              <Link href="/preview" className="btn btn-steel">
                 先看週課第一段
               </Link>
               <Link href="/sample?track=jh" className="btn btn-paper">
@@ -585,7 +699,7 @@ export default async function HomePage() {
           <div className="wrap">
             <p className="kicker">其他商品</p>
             <h2 id="other-products-title" className="display" style={{ fontSize: 24, margin: "0 0 8px" }}>SAT、學測也可以看</h2>
-            <p className="muted" style={{ margin: 0 }}>下面是 SAT 講義與學測猜題卷，和國中週練、段考加強卷分開販售。</p>
+            <p className="muted" style={{ margin: 0 }}>下面是 SAT 講義與學測猜題卷，和會考課、國中週練、段考加強卷分開販售。</p>
           </div>
         </section>
         <section id="sat" className="section" style={{ paddingTop: 0 }}>

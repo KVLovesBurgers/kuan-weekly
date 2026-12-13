@@ -55,14 +55,15 @@ button, input, select, textarea { font-family: inherit; }
 }
 .site-header .bar {
   display: flex; align-items: center; justify-content: space-between;
-  height: 64px; gap: 12px;
+  min-height: 64px; height: auto; gap: 12px;
+  padding: 8px 0;
 }
 .brand { display: flex; align-items: center; gap: 8px; color: var(--paper); }
 .brand span { font-family: var(--display); font-size: 16px; letter-spacing: -0.03em; }
 @media (max-width: 420px) {
   .brand span { font-size: 14px; }
 }
-.nav { display: flex; gap: 4px; align-items: center; }
+.nav { display: flex; gap: 4px; align-items: center; flex-wrap: wrap; justify-content: flex-end; row-gap: 4px; }
 .nav a, .nav .ghost {
   color: color-mix(in srgb, var(--paper) 72%, transparent);
   font-size: 14px; padding: 8px 12px; border-radius: 8px;
@@ -703,8 +704,15 @@ picture { display: contents; }
 #custom-week { scroll-margin-top: 80px; }
 
 
-/* 第三次段考加強卷首推區 */
-.exam-band { padding: 24px 0 0; }
+/* 第三次段考加強卷（首頁第 3 順位）。次要按鈕在淺色卡片上用深字，避免 btn-ghost 的淺字貼在淺底。 */
+.exam-band { padding: 8px 0 72px; }
+.btn-quiet {
+  background: #fff;
+  color: var(--ink);
+  font-weight: 600;
+  box-shadow: 0 0 0 1px #8d8374;
+}
+.btn-quiet:hover { background: #efeae0; }
 .exam-card { display: flex; gap: 24px; align-items: center; justify-content: space-between; padding: 22px 24px; border-radius: 16px; background: var(--paper-raised); box-shadow: var(--shadow-border); }
 .exam-card-h { margin: 4px 0 8px; font-size: clamp(24px, 4vw, 34px); }
 .exam-card-price { margin: 10px 0 0; font-size: 17px; }
@@ -749,4 +757,139 @@ html[data-hero-played] .hero .hl { animation: none; }
   .path-steps .card:hover, #how .card:hover, .rules-panel .card:hover,
   .path-steps .card:active, #how .card:active, .rules-panel .card:active,
   .hero-preview:hover .hero-preview-page:not(.hero-preview-page--back), .short-play:hover img { transform: none !important; }
+}
+
+/* 首頁產品順位：會考課（深色主視覺）→ 週練＋週課 → 段考加強卷 */
+.nav a.nav-huikao {
+  color: var(--ink);
+  background: var(--steel);
+  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: 999px;
+}
+.nav a.nav-huikao:hover { color: var(--ink); background: var(--steel-deep); }
+.mobile-huikao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: var(--steel);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.brand { min-width: 0; }
+.brand span { white-space: nowrap; }
+.mobile-nav .mobile-cta {
+  background: transparent;
+  color: var(--paper);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--paper) 55%, transparent);
+  white-space: nowrap;
+}
+@media (max-width: 380px) {
+  .brand span { display: none; }
+}
+
+.hero h1.hero-title { font-size: clamp(34px, 4.8vw, 56px); max-width: 12em; }
+.hero-facts-copy {
+  margin-top: 14px;
+  max-width: 38rem;
+  font-size: 17px;
+  line-height: 1.75;
+  color: color-mix(in srgb, var(--paper) 88%, transparent);
+}
+.hero .hero-credential {
+  margin: 14px 0 0;
+  color: color-mix(in srgb, var(--paper) 90%, transparent);
+  letter-spacing: 0.06em;
+}
+.hero .stats .sub { color: color-mix(in srgb, var(--paper) 78%, transparent); }
+.hero-result { margin: 6px 0 0; color: var(--paper); font-size: 15px; }
+.product-rank {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 10px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: #4f6075;
+}
+.hero .product-rank { color: color-mix(in srgb, var(--paper) 84%, transparent); }
+.rank-no {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 32px;
+  height: 28px;
+  padding: 0 8px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--display);
+  font-size: 14px;
+  letter-spacing: 0;
+}
+.hero .rank-no { background: var(--steel); color: var(--ink); }
+.hero-panel {
+  position: relative;
+  background: color-mix(in srgb, var(--paper) 8%, var(--ink-soft));
+  border-radius: 20px;
+  padding: 26px 24px 22px;
+  box-shadow: 0 0 0 1px var(--line-dark), 0 24px 50px rgba(0, 0, 0, 0.28);
+}
+.hero-panel-price {
+  margin: 4px 0 0;
+  font-family: var(--display);
+  font-size: clamp(40px, 5vw, 52px);
+  line-height: 1.05;
+  color: var(--paper);
+}
+.hero-panel-note {
+  margin: 8px 0 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: color-mix(in srgb, var(--paper) 86%, transparent);
+}
+.hero-deliver { list-style: none; margin: 16px 0 0; padding: 0; }
+.hero-deliver li {
+  padding: 10px 0;
+  border-top: 1px solid var(--line-dark);
+  font-size: 15px;
+  line-height: 1.55;
+  color: color-mix(in srgb, var(--paper) 88%, transparent);
+}
+.hero-deliver strong { color: var(--paper); font-weight: 600; }
+.hero-panel .btn { width: 100%; margin-top: 6px; }
+
+.product-next {
+  background: var(--paper-raised);
+  box-shadow: inset 0 1px 0 var(--line), inset 0 -1px 0 var(--line);
+  padding-bottom: 36px;
+}
+.product-split {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 40px;
+  align-items: center;
+}
+.product-promise {
+  font-size: clamp(24px, 3.2vw, 32px);
+  line-height: 1.4;
+  margin: 4px 0 0;
+  font-weight: 600;
+}
+.product-price { margin: 16px 0 0; font-size: 16px; }
+.product-price strong { font-family: var(--display); font-size: 32px; line-height: 1.1; }
+.product-price span { display: block; margin-top: 4px; color: #4f6075; font-size: 15px; }
+.product-next .stats { border-top-color: var(--line); margin-top: 40px; }
+.product-next .stats div { border-right-color: var(--line); }
+.product-next .hero-preview { margin-right: 12px; }
+@media (max-width: 860px) {
+  .product-split { grid-template-columns: 1fr; }
+  .product-next .stats div { border-bottom-color: var(--line); }
+  .product-next .hero-preview { margin-right: auto; }
 }
