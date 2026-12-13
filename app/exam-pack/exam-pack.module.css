@@ -1,12 +1,8 @@
 .pad { padding-bottom: 0; }
 
 .title {
-  font-family: var(--sans);
-  font-weight: 600;
-  font-size: clamp(36px, 6.4vw, 64px);
-  line-height: 1.12;
-  letter-spacing: -0.03em;
-  margin: 8px 0 0;
+  font-weight: 500;
+  letter-spacing: -0.02em;
 }
 .heroLead {
   font-size: 18px;

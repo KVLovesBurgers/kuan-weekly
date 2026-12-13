@@ -52,7 +52,7 @@ export default function ExamPackPage() {
         <section className={`hero ${styles.heroFill}`}>
           <div className="wrap">
             <p className="kicker">吳寬老師・段考前</p>
-            <h1 className={styles.title}>第三次段考加強卷</h1>
+            <h1 className={`display ${styles.title}`}>第三次段考加強卷</h1>
             <p className={styles.heroLead}>
               依照各校第三次段考範圍精選最容易丟分的偏難題，附「破題直覺、完整推導、常見陷阱」三欄式家長詳解，讓孩子段考不再在同一種題目丟分。
             </p>
