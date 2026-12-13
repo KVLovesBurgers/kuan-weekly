@@ -3,16 +3,21 @@ import { Suspense } from "react";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { HuikaoMailForm } from "./HuikaoMailForm";
+import { E01Player, E01Sheet } from "./E01Media";
 import styles from "./huikao.module.css";
 
 export const dynamic = "force-static";
 
 const IG = "https://ig.me/m/saber_math?text=" + encodeURIComponent("會考課");
-const SUMMARY = "已上線 10 集＋Q1、Q2＋模考①②，1/18 前全套補齊。";
+const SUMMARY = "已上線 E01～E11、Q1、Q2、模考①②。E12～E20、Q3、Q4、模考③於 1/18 前補齊。";
+const E01_VIDEO = "/huikao-media/e01-v7-ba84ddd6.mp4";
+const E01_POSTER = "/huikao-media/e01-poster.webp";
+const E01_STUDENT_PDF = "/huikao-media/e01-student-workbook.pdf";
+const E01_PARENT_PDF = "/huikao-media/e01-parent-answers.pdf";
 
 export const metadata: Metadata = {
   title: "國三會考數學系列課｜早鳥開放中｜寬數",
-  description: "吳寬老師的國三會考數學早鳥開放中。已上線 10 集＋Q1、Q2＋模考①②，1/18 前全套補齊。私訊「會考課」。",
+  description: "吳寬老師的國三會考數學早鳥開放中。已上線 E01～E11、Q1、Q2、模考①②，其餘 E12～E20、Q3、Q4、模考③於 1/18 前補齊。私訊「會考課」。",
   alternates: { canonical: "/huikao" },
 };
 
@@ -50,10 +55,11 @@ const GROUPS: { part: string; unit: string; note?: string; items: { code: string
   {
     part: "第三部分",
     unit: "函數與幾何",
+    note: "E09–E11 已上線",
     items: [
       { code: "E09", title: "二次函數應用：最大最小與圖形判讀", live: true },
       { code: "E10", title: "直角坐標與線型函數", live: true },
-      { code: "E11", title: "比例式與相似形入門", live: false },
+      { code: "E11", title: "比例式與相似形入門", live: true },
       { code: "E12", title: "三角形全等與平行四邊形／特殊四邊形", live: false },
       { code: "E13", title: "相似形＋輔助線（高頻畫法）", live: false },
       { code: "Q3", title: "階段小考（E09–E13）", live: false },
@@ -96,9 +102,65 @@ export default function HuikaoWaitlistPage() {
               <a className="btn btn-steel" href={IG} target="_blank" rel="noopener noreferrer">
                 私訊吳寬老師「會考課」
               </a>
+              <a className="btn btn-ghost" href="#e01">
+                先看 E01
+              </a>
               <a className="btn btn-ghost" href="#list">
                 看目錄
               </a>
+            </div>
+          </div>
+        </section>
+
+        <section id="e01" className={`section ${styles.preview}`}>
+          <div className="wrap">
+            <p className="kicker">E01 試看</p>
+            <h2 className="display">會考地圖：題在考什麼、圖怎麼畫</h2>
+            <p className={styles.previewLead}>正片、學生題本、三欄家長詳解都在這頁。不必等雲端權限，直接看教學怎麼寫。</p>
+            <figure className={styles.stage}>
+              <E01Player src={E01_VIDEO} poster={E01_POSTER} label="E01 會考地圖：題在考什麼、圖怎麼畫" />
+              <noscript>
+                <video className={styles.player} controls playsInline preload="metadata" poster={E01_POSTER} width={1920} height={1080}>
+                  <source src={E01_VIDEO} type="video/mp4" />
+                </video>
+              </noscript>
+              <figcaption>正片約 8 分鐘。按播放即可看，手機直接在頁面上播放。</figcaption>
+            </figure>
+            <div className={styles.books}>
+              <article className={styles.book}>
+                <p className="kicker">學生題本</p>
+                <h3 className="display">看完就寫</h3>
+                <p className="muted">9 頁。圖跟題在同一頁，必做從保 B、衝 A 到 A++。</p>
+                <div className={styles.sheets}>
+                  <E01Sheet stem="e01-student-p1" alt="E01 學生題本第 1 頁，本課怎麼用與保 B 例題" caption="第 1 頁・這一集怎麼用，保 B 從條件表開始" />
+                  <E01Sheet stem="e01-student-p2" alt="E01 學生題本第 2 頁，幾何題與圖" caption="第 2 頁・衝 A、A++ 幾何題，圖跟選項在同一頁" />
+                </div>
+                <div className={styles.bookActions}>
+                  <a className="btn btn-ink" href={E01_STUDENT_PDF} target="_blank" rel="noopener noreferrer">
+                    打開學生題本
+                  </a>
+                  <a className="btn btn-paper" href={E01_STUDENT_PDF} download="E01-學生題本.pdf">
+                    下載學生題本
+                  </a>
+                </div>
+              </article>
+              <article className={styles.book}>
+                <p className="kicker">家長詳解</p>
+                <h3 className="display">三欄寫清楚</h3>
+                <p className="muted">10 頁。每一題分成破題直覺、完整推導、常見陷阱。A++ 附完整思路，並對回影片時間。</p>
+                <div className={styles.sheets}>
+                  <E01Sheet stem="e01-parent-p8" alt="E01 家長詳解第 8 頁，破題直覺、完整推導、常見陷阱" caption="第 8 頁・破題直覺、完整推導、常見陷阱" />
+                  <E01Sheet stem="e01-parent-p1" alt="E01 家長詳解第 1 頁，影片章節時間對照" caption="第 1 頁・影片章節時間，對回每一題" />
+                </div>
+                <div className={styles.bookActions}>
+                  <a className="btn btn-ink" href={E01_PARENT_PDF} target="_blank" rel="noopener noreferrer">
+                    打開家長詳解
+                  </a>
+                  <a className="btn btn-paper" href={E01_PARENT_PDF} download="E01-三欄家長詳解.pdf">
+                    下載家長詳解
+                  </a>
+                </div>
+              </article>
             </div>
           </div>
         </section>
@@ -162,7 +224,7 @@ export default function HuikaoWaitlistPage() {
               </details>
               <details>
                 <summary>還沒完成的集數</summary>
-                <p className="muted">1/18 前全套補齊。</p>
+                <p className="muted">E01～E11、Q1、Q2、模考①②已經可以看。E12～E20、Q3、Q4、模考③於 1/18 前補齊。</p>
               </details>
               <details>
                 <summary>適合誰</summary>
