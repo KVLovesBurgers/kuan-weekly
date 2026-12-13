@@ -7,6 +7,7 @@ export const PREVIEW_MEDIA: Record<string, string> = {
   "g7-3-1": "g7-3-1-p1-48cf375b.mp4",
   "g7-3-2": "g7-3-2-p1-08012bcc.mp4",
   "g8-4-3": "g8-4-3-p1-8a225c54.mp4",
+  "g9-3-1": "g9-3-1-p1-8f40dc21.mp4",
 };
 
 export function previewFileFor(slug: string) {
