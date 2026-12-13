@@ -16,6 +16,8 @@ export function Footer() {
           </p>
           <p className="dim">週練：每週題本＋家長解答。週課：單元影片＋題本＋詳解。跟著學校進度。</p>
           <p className="dim" style={{ marginTop: 8 }}>
+            <Link href="/huikao">會考課</Link>
+            {" · "}
             <Link href="/preview">週課試看</Link>
             {" · "}
             <Link href="/sample">題本試閱</Link>
