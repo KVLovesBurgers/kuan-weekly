@@ -6,13 +6,21 @@
   display: flex;
   align-items: center;
 }
-.fastTitle {
-  font-family: var(--sans);
-  font-size: clamp(40px, 8vw, 64px);
-  line-height: 1.12;
-  letter-spacing: -0.02em;
-  margin: 8px 0 0;
+/* 與首頁 .display 同一套襯線：KW Serif／Noto Serif TC。權重 600、字距略收，大標才不會糊成黑體。 */
+.heroFill h1.fastTitle {
+  font-family: var(--display);
   font-weight: 600;
+  font-size: clamp(40px, 8vw, 60px);
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  margin: 10px 0 0;
+}
+.pad :global(h2.display),
+.pad :global(h3.display) {
+  font-family: var(--display);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
 }
 .includes { display: grid; gap: 12px; margin-top: 18px; }
 .item {
