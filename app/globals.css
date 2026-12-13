@@ -67,6 +67,7 @@ button, input, select, textarea { font-family: inherit; }
   color: color-mix(in srgb, var(--paper) 72%, transparent);
   font-size: 14px; padding: 8px 12px; border-radius: 8px;
 }
+.nav a.btn-steel { color: var(--ink); }
 .nav a:hover { color: var(--paper); }
 
 .btn {

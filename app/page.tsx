@@ -86,6 +86,7 @@ export default async function HomePage() {
                 <a className="btn btn-ghost" href={SOCIAL.facebookUrl} target="_blank" rel="noopener">私訊 FB {SOCIAL.facebookName}</a>
                 <a className="btn btn-ghost" href={packMailtoHref}>Email 告知年級或全套</a>
                 <a className="u" href="https://kuanmath.vercel.app/#exam99" target="_blank" rel="noopener">看各級範圍 →</a>
+                <Link href="/exam-pack" className="u">先看題目與詳解試閱</Link>
               </div>
             </div>
           </div>

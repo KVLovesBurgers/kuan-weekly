@@ -18,6 +18,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...LEARN_PAGES.map((p) => ({ url: `${base}/learn/${p.slug}`, lastModified: new Date(p.updated), changeFrequency: "monthly" as const, priority: 0.8 })),
     { url: `${base}/privacy`, lastModified: now, changeFrequency: "yearly", priority: 0.2 },
     { url: `${base}/preview`, lastModified: now, changeFrequency: "weekly", priority: 0.5 },
+    { url: `${base}/exam-pack`, lastModified: now, changeFrequency: "weekly", priority: 0.8 },
     ...LESSON_PREVIEWS.map((l) => ({ url: `${base}/preview/${l.slug}`, lastModified: now, changeFrequency: "monthly" as const, priority: 0.5 })),
   ];
 }
