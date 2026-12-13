@@ -3,11 +3,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
+import { OpenLessons } from "@/components/OpenLessons";
 import { SocialDm } from "@/components/SocialDm";
 import { SampleImg } from "@/components/SampleImg";
 import { cookies } from "next/headers";
 import { getParent } from "@/lib/auth";
-import { submitCustomWeekRequest, submitSampleLead } from "@/app/actions/lead";
+import { submitSampleLead } from "@/app/actions/lead";
+import { GRADE_PREVIEW, previewButton, previewFallbackGrades, previewHref, type GradePreviewKey } from "@/lib/lesson-preview";
 import {
   cleanSrc,
   cleanTrack,
@@ -18,27 +20,26 @@ import {
   GRADE_SAMPLE_KEY,
   LEAD_ROLES,
   LEAD_TRACK_COOKIE,
-  CUSTOM_WEEK_EDITIONS,
   type SampleTrack,
 } from "@/lib/leads";
 
 export const metadata: Metadata = {
-  title: "免費題本試閱｜寬數週練・國中數學每週練習",
-  description: "留下信箱，依孩子年級免費下載寬數週練試閱：國中段考、高中學測必錯題、SAT Math、AMC 8／10／12。吳寬老師出題，家長解答含步驟拆解。",
+  title: "題本試閱｜寬數週練＋週課",
+  description: "寬數週練＋週課：國一～國三週課把單元拆成 4 段影片講清楚，週練每週把題型練穩。留下信箱，依年級下載試閱題本。",
   alternates: { canonical: "/sample" },
   openGraph: {
-    title: "免費題本試閱｜寬數週練",
-    description: "留下信箱，免費下載一週學生題本＋家長解答，看看寬數週練長什麼樣子。",
+    title: "題本試閱｜寬數週練＋週課",
+    description: "國一～國三主推週練＋週課。週課把單元拆成 4 段影片講清楚，週練每週把題型練穩。",
     url: "/sample",
-    siteName: "寬數週練",
+    siteName: "寬數週練＋週課",
     locale: "zh_TW",
     type: "website",
-    images: [{ url: "/og.png", width: 1280, height: 720, alt: "寬數週練｜免費題本試閱" }],
+    images: [{ url: "/og.png", width: 1280, height: 720, alt: "寬數週練＋週課｜題本試閱" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "免費題本試閱｜寬數週練",
-    description: "留下信箱，免費下載一週學生題本＋家長解答，看看寬數週練長什麼樣子。",
+    title: "題本試閱｜寬數週練＋週課",
+    description: "國一～國三主推週練＋週課。週課把單元拆成 4 段影片講清楚，週練每週把題型練穩。",
     images: ["/og.png"],
   },
 };
@@ -68,9 +69,8 @@ export default async function SamplePage({
   const pack = SAMPLES[track];
   const leadGrade = jar.get(LEAD_GRADE_COOKIE)?.value ?? "";
   const mine = GRADE_SAMPLES.find((g) => g.key === GRADE_SAMPLE_KEY[leadGrade]);
-  const customOk = one(sp.custom) === "1";
-  const customError = one(sp.custom_error).slice(0, 80);
-  const customGradeDefault = track === "sat" ? "SAT" : track === "gsat" ? "高三" : "國一";
+  const previewButtons = (Object.keys(GRADE_PREVIEW) as GradePreviewKey[]).map((key) => previewButton(key));
+  const standInGrades = previewFallbackGrades();
   return (
     <>
       <Header parentEmail={parent?.email} />
@@ -80,6 +80,9 @@ export default async function SamplePage({
           <h1 className="display" style={{ fontSize: "clamp(32px, 5vw, 44px)", margin: "8px 0 12px" }}>
             領題本試閱
           </h1>
+          <p style={{ maxWidth: 640, marginTop: 0 }}>
+            國一～國三主推週練＋週課：週課把單元拆成 4 段影片講清楚，週練每週把題型練穩。
+          </p>
           <p className="muted" style={{ maxWidth: 620 }}>
             依孩子年級給你對應的一份：<strong>國中</strong>是真實的一週（{SAMPLE.unit}，學生題本 3 頁＋家長解答 4 頁）；<strong>高中</strong>是學測必錯 5 題（對數、向量、條件機率、數列、餘弦定理），附步驟與常見錯誤；<strong>SAT</strong> 是 Digital SAT Math 講義第 1 章與解答本；<strong>AMC 8／10／12</strong> 各有一份範例題本＋解答。A4 可以直接列印給孩子寫。
           </p>
@@ -283,84 +286,44 @@ export default async function SamplePage({
             </figure>
           </div>
 
-          <section id="custom-week" className="card next-step" style={{ marginTop: 36, scrollMarginTop: 80 }} aria-labelledby="custom-week-title">
-            <div style={{ width: "100%" }}>
-              <p className="kicker">看完試閱之後</p>
-              <h2 id="custom-week-title" className="display" style={{ fontSize: 24, margin: "4px 0 8px" }}>
-                免費拿一份客製一週題本
-              </h2>
-              <p className="muted" style={{ margin: "0 0 12px", fontSize: 14 }}>
-                留下孩子年級、學校版本、段考範圍和家長 Email。老師會依這些資料做一份免費客製一週題本，用 Email 回覆。不收款。
+          <section id="lesson-preview" className="card" style={{ marginTop: 36, scrollMarginTop: 80 }} aria-labelledby="lesson-preview-title">
+            <p className="kicker">週課試看</p>
+            <h2 id="lesson-preview-title" className="display" style={{ fontSize: 24, margin: "4px 0 8px" }}>
+              看週課第一段
+            </h2>
+            <p className="muted" style={{ margin: "0 0 4px" }}>
+              國一、國二、國三各連到該年級單元的第一段。
+            </p>
+            <div className="cta-row">
+              {previewButtons.map((btn) => (
+                <Link key={btn.grade} href={btn.href} className="btn btn-ink">
+                  {btn.label}
+                </Link>
+              ))}
+            </div>
+            {standInGrades.length ? (
+              <p className="muted" style={{ margin: "12px 0 0", fontSize: 14 }}>
+                {standInGrades.join("、")}第一段尚未上線，按鈕先連到國一示範單元。
               </p>
-              {customOk ? (
-                <p className="banner ok" role="status" style={{ margin: "0 0 16px" }}>
-                  已收到，老師會用 Email 回覆。
-                </p>
-              ) : null}
-              {customError ? (
-                <p className="banner warn" role="alert" style={{ margin: "0 0 16px" }}>
-                  {customError}
-                </p>
-              ) : null}
-              <form action={submitCustomWeekRequest} className="form">
-                <input type="hidden" name="src" value={src} />
-                {ft ? <input type="hidden" name="ft" value={ft} /> : null}
-                {Object.entries(utm).map(([k, v]) => (v ? <input key={k} type="hidden" name={k} value={v} /> : null))}
-                <label htmlFor="cw_email">家長 Email（必填）</label>
-                <input
-                  id="cw_email"
-                  name="email"
-                  type="email"
-                  required
-                  maxLength={200}
-                  autoComplete="email"
-                  inputMode="email"
-                  placeholder="parent@example.com"
-                />
-                <label htmlFor="cw_grade">孩子年級（必填）</label>
-                <select id="cw_grade" name="grade" required defaultValue={customGradeDefault}>
-                  {LEAD_GRADES.map((g) => (
-                    <option key={g} value={g}>
-                      {g}
-                    </option>
-                  ))}
-                </select>
-                <label htmlFor="cw_edition">學校版本（必填）</label>
-                <select id="cw_edition" name="edition" required defaultValue="">
-                  <option value="" disabled>
-                    請選擇
-                  </option>
-                  {CUSTOM_WEEK_EDITIONS.map((e) => (
-                    <option key={e} value={e}>
-                      {e}
-                    </option>
-                  ))}
-                </select>
-                <label htmlFor="cw_range">段考範圍（必填）</label>
-                <input
-                  id="cw_range"
-                  name="exam_range"
-                  required
-                  maxLength={200}
-                  placeholder="例如：翰林版 2-2 到 3-2，或學校公告的範圍"
-                />
-                <label htmlFor="cw_name">孩子稱呼（選填）</label>
-                <input id="cw_name" name="child_name" maxLength={40} autoComplete="off" placeholder="例如：安安" />
-                <button className="btn btn-ink" type="submit">
-                  申請免費客製一週題本
-                </button>
-                <p className="muted" style={{ margin: 0, fontSize: 13 }}>
-                  信箱只用來寄送客製一週題本與回覆，不會提供給第三方；想刪除隨時來信告知。詳見
-                  <Link href="/privacy" className="u">
-                    隱私權政策
-                  </Link>
-                  。想先看月費與匯款方式，請到
-                  <Link href="/#pricing" className="u">
-                    方案
-                  </Link>
-                  。
-                </p>
-              </form>
+            ) : null}
+            <h3 style={{ fontSize: 16, margin: "18px 0 0" }}>目前開放單元</h3>
+            <OpenLessons />
+          </section>
+
+          <section id="custom-week" className="card" style={{ marginTop: 20, scrollMarginTop: 80 }} aria-labelledby="custom-note-title">
+            <h2 id="custom-note-title" className="display" style={{ fontSize: 22, margin: "0 0 8px" }}>
+              訂閱後可客製講義
+            </h2>
+            <p style={{ margin: "0 0 12px" }}>
+              訂閱後，講義可依孩子需求（年級、版本、進度、程度、弱點）客製。
+            </p>
+            <div className="cta-row" style={{ marginTop: 0 }}>
+              <Link className="btn btn-ink" href="/subscribe">
+                看訂閱
+              </Link>
+              <Link className="btn btn-paper" href="/#pricing">
+                看方案
+              </Link>
             </div>
           </section>
 
@@ -375,8 +338,8 @@ export default async function SamplePage({
           </div>
 
           <p style={{ marginTop: 20 }}>
-            <Link href="/#videos" className="u muted">
-              先看吳寬老師怎麼教（YouTube 短影片）
+            <Link href={previewHref("", "sample")} className="u muted">
+              先看週課第一段
             </Link>
           </p>
         </div>

@@ -12,6 +12,7 @@ const root = process.cwd();
 const jobs = [
   { name: "g7-3-1-p1-48cf375b.mp4", dir: "public/preview-media" },
   { name: "g7-3-2-p1-08012bcc.mp4", dir: "public/preview-media" },
+  { name: "g8-4-3-p1-8a225c54.mp4", dir: "public/preview-media" },
   { name: "e01-v7-ba84ddd6.mp4", dir: "public/huikao-media" },
 ];
 

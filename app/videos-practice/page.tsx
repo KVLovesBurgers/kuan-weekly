@@ -9,6 +9,7 @@ import { TrackView } from "@/components/Tracking";
 import { VideoPracticeList } from "@/components/VideoPracticeList";
 import { liveUnitPacks } from "@/lib/unit-packs";
 import { KIND_ORDER, videoRows, GRADE_ORDER } from "@/lib/video-practice";
+import { previewHref } from "@/lib/lesson-preview";
 
 export const metadata: Metadata = {
   title: "影片練習題：用影片編號找題目，每份附解答｜Saber數學",
@@ -85,9 +86,10 @@ export default function VideosPracticePage() {
 
           <div className="practice-promo">
             <p>
-              <strong>練習題都免費。</strong>想每週固定練一份這種附詳解的題本，可以先免費試閱寬數週練（留信箱即可下載）：
+              <strong>練習題都免費。</strong>想每週固定練一份這種附詳解的題本，可以看看寬數週練＋週課，或先免費試閱（留信箱即可下載）：
             </p>
             <p className="practice-promo-links">
+              <Link href={previewHref("", "videos-top")} className="practice-cta-link">看週課第一段</Link>
               {([
                 ["jh", "國中試閱"],
                 ["gsat", "學測試閱"],
@@ -142,7 +144,10 @@ export default function VideosPracticePage() {
           <DiagCta src="videos-diag" />
 
           <div className="practice-cta">
-            <p className="muted">想每週固定練一份這種有詳解的題目，可以看看寬數週練。</p>
+            <p className="muted">想每週固定練一份這種有詳解的題目，可以看看寬數週練＋週課。</p>
+            <p style={{ margin: "0 0 4px" }}>
+              <Link href={previewHref("", "videos")} className="practice-cta-link">看週課第一段</Link>
+            </p>
             <Suspense fallback={<Link href="/sample?src=videos" className="practice-cta-link">免費試閱一週題本</Link>}>
               <UnitTrialLink base="videos" />
             </Suspense>
