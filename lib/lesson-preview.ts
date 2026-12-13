@@ -38,6 +38,15 @@ export const LESSON_PREVIEWS: readonly LessonPreview[] = [
     poster: "/preview-media/g8-4-3-p1.webp",
     minutes: 8,
   },
+  {
+    slug: "g9-3-1",
+    gradeLabel: "國三",
+    code: "3-1",
+    unit: "推理證明",
+    title: "國三 3-1 推理證明",
+    poster: "/preview-media/g9-3-1-p1.webp",
+    minutes: 9,
+  },
 ];
 
 export function lessonBySlug(slug: string) {
@@ -48,13 +57,13 @@ export function lessonBySlug(slug: string) {
 export const PREVIEW_IG_URL = `https://ig.me/m/saber_math?text=${encodeURIComponent("週課")}`;
 
 /**
- * 各年級週課第一段試看。國三第一段上線後只改 g9。
- * 國三暫時連到國一 3-2。
+ * 各年級週課第一段試看。國一 3-2、國二 4-3、國三 3-1 各連自己年級的第一段。
+ * 某年級的第一段還沒有時，才暫時連到國一（見 previewIsFallback）。
  */
 export const GRADE_PREVIEW = {
   g7: "g7-3-2",
   g8: "g8-4-3",
-  g9: "g7-3-2",
+  g9: "g9-3-1",
 } as const;
 
 export type GradePreviewKey = keyof typeof GRADE_PREVIEW;
