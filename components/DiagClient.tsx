@@ -1,6 +1,7 @@
 "use client";
 
 import { PaidNext } from "@/components/PaidNext";
+import Link from "next/link";
 import { useEffect, useState, useTransition } from "react";
 import { scoreDiag, unlockDiag, type DiagUnlock } from "@/app/actions/diag";
 import { carrySourceQuery, currentOrFirstTouch } from "@/lib/first-touch";
@@ -150,7 +151,7 @@ export function DiagClient({ sets }: { sets: DiagSetView[] }) {
 
         <p className="quiz-note" style={{ marginTop: 16 }}>
           測完弱的部分，可以用第三次段考加強卷補。
-          <a className="u" href="/?src=diag-result#exam-pack">看週練站加強卷</a>
+          <Link className="u" href="/?src=diag-result#exam-pack">看週練站加強卷</Link>
           {" · "}
           <a className="u" href="https://kuanmath.vercel.app/?src=diag-result#exam99" target="_blank" rel="noopener">看各級範圍</a>
         </p>

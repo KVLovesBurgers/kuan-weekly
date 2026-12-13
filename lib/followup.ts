@@ -1,9 +1,11 @@
 import type { KuanDb } from "./db";
+import { COMBO, TIER_PRICES, money, yearlyFromMonthly } from "./config";
+import { previewAbsolute, previewIsFallback } from "./lesson-preview";
 import { isTrialLead, packsForGrade, trialEndLabel, trialEndsAt, trialUrl, TRIAL_D6_KIND, TRIAL_PACKS } from "./trial";
 
 export const FOLLOWUP_KIND = "trial_d1";
 export const FOLLOWUP_SUBJECT = "試閱寫完了嗎？3 步看出孩子卡在哪";
-/** 2026-10-25 改為定稿 /workspace/promo/trial-followup-draft-20261025.md：第一週 NT$199，之後依年級每月：國小 699／國中 799／高中 999／SAT 1,099／AMC 1,099＋訂閱連結；刪「免費寄第一週」。舊註：2026-10-22 使用者核准：訂閱資訊改為免費寄題本的要求（2026-10-24 起統一為「第一週」，避免被讀成每週免費）。使用者 2026-10-19 核准的原稿（/workspace/promo/trial-followup-draft.md 第 9–31 行）。2026-10-20 核准加入：開通時間提示（{{START_BY}}）與年級練習連結（{{UNIT_LINK}}），其餘不改。直接寄請用 buildFollowup()。 */
+/** 家長版試閱隔天跟進信。價格與週課試看由 subscriptionPitch() 依年級填入 {{OFFER}}。直接寄請用 buildFollowup()。 */
 export const FOLLOWUP_TEXT = `您好，我是吳寬老師。
 
 前幾天您領了寬數週練的題本試閱，想跟您分享怎麼用最有效：
@@ -16,7 +18,10 @@ export const FOLLOWUP_TEXT = `您好，我是吳寬老師。
 
 想問一下孩子寫起來感覺如何？哪一題特別卡，回信跟我說題號就好。
 {{UNIT_LINK}}
-如果下個禮拜想繼續：依年級每月：國小 699／國中 799／高中 999／SAT 1,099／AMC 1,099，一個月起。回信跟我說要不要續就好。
+如果下個禮拜想繼續：
+{{OFFER}}
+
+回信跟我說要不要續就好。
 
 登記訂閱：
 https://kuan-weekly.vercel.app/#pricing
@@ -30,8 +35,30 @@ https://kuan-weekly.vercel.app
 
 export const STUDENT_SUBJECT = "試閱寫完了嗎？這封可以轉給家長看";
 const SITE_BASE = "https://kuan-weekly.vercel.app";
-/** 試用送達信裡的週課試看。src 用 sample_email，方便和網站上其他 ?src= 分開。 */
-const PREVIEW_TRIAL_URL = `${SITE_BASE}/preview?src=sample_email`;
+
+/** 國小、高中、SAT、AMC 只寫單訂週練，不寫合購。年級空著視為國中主推。 */
+export function weeklyOnlyAudience(grade: string) {
+  const g = grade.trim();
+  if (!g) return false;
+  if (g === "國小" || /^小[一二三四五六]$/.test(g)) return true;
+  if (g.startsWith("高")) return true;
+  if (g === "SAT" || g === "SAT Math" || g.startsWith("AMC")) return true;
+  return false;
+}
+
+/** 跟進信與提醒信的價格段。高中、國小、SAT、AMC 不寫合購。試看連結一律依年級對照，沒有自己的第一段就用國一。 */
+export function subscriptionPitch(grade: string, src: string) {
+  const weekly = `也可以只訂週練：國中每月 NT$${money(TIER_PRICES.junior.monthly)}（國小 ${TIER_PRICES.elementary.monthly}／高中 ${TIER_PRICES.senior.monthly}／SAT・AMC ${money(TIER_PRICES.sat.monthly)}）。`;
+  const url = previewAbsolute(grade, src, SITE_BASE);
+  const watch = previewIsFallback(grade)
+    ? `週課試看（${grade}第一段尚未上線，先看國一示範單元）：\n${url}`
+    : weeklyOnlyAudience(grade)
+      ? `週課試看（國一第一段）：\n${url}`
+      : `週課試看：\n${url}`;
+  if (weeklyOnlyAudience(grade)) return `${weekly}\n\n${watch}`;
+  const combo = `國一～國三主推『週練＋週課』合購：月費 NT$${money(COMBO.monthly)}，年繳 NT$${money(yearlyFromMonthly(COMBO.monthly))}。`;
+  return `${combo}\n${weekly}\n\n${watch}`;
+}
 
 /** 依年級給一份對應的免費練習（/units 的單元錨點）；其他年級不加。 */
 export function unitLinkForGrade(grade: string) {
@@ -49,7 +76,10 @@ export function buildFollowup(lead: { role?: string; grade?: string }, now = new
 
 想問一下寫起來感覺如何？哪一題特別卡，回信跟我說題號就好。
 
-這封可以轉給家長看。如果下個禮拜想繼續：依年級每月：國小 699／國中 799／高中 999／SAT 1,099／AMC 1,099，一個月起。請家長回信跟我說要不要續就好。
+這封可以轉給家長看。如果下個禮拜想繼續：
+${subscriptionPitch(lead.grade ?? "", "trial_d1")}
+
+請家長回信跟我說要不要續就好。
 
 登記訂閱：
 ${SITE_BASE}/#pricing
@@ -64,7 +94,10 @@ ${SITE_BASE}
   }
   const unit = unitLinkForGrade(lead.grade ?? "");
   const unitLine = unit ? `\n另外送一份和孩子年級對應的免費練習：${unit.label}\n${unit.url}\n` : "";
-  const text = FOLLOWUP_TEXT.replace("{{UNIT_LINK}}", unitLine);
+  const text = FOLLOWUP_TEXT.replace("{{UNIT_LINK}}", unitLine).replace(
+    "{{OFFER}}",
+    subscriptionPitch(lead.grade ?? "", "trial_d1"),
+  );
   return { subject: FOLLOWUP_SUBJECT, text, variant: unit ? `parent-${lead.grade}` : "parent" };
 }
 
@@ -144,7 +177,7 @@ export function buildTrialDelivery(lead: { id: string; role?: string; grade?: st
 也可以「單訂週練」：國小 NT$699／國中 NT$799／高中 NT$999／SAT・AMC NT$1,099（年繳＝月費×10）。
 
 週課試看在網站上就能看，不用等 Google Drive 開權限：
-${PREVIEW_TRIAL_URL}`;
+${previewAbsolute(lead.grade ?? "", "trial_d0", SITE_BASE)}`;
   const text = `${student ? "你好" : "您好"}，我是吳寬老師。
 
 這是寬數週練的試用完整題本（7 天），${packs.length > 1 ? `共 ${packs.length} 份，` : ""}每份都是完整的一週：學生題本 15 題（基礎、常考、進階三關）＋家長解答（每題步驟和常見錯誤）。
@@ -182,7 +215,10 @@ export function buildTrialReminder(lead: { role?: string; grade?: string; create
 
 想問一下寫起來感覺如何？哪一題特別卡，回信跟我說題號就好。
 
-這封可以轉給家長看。如果下個禮拜想繼續：依年級每月：國小 699／國中 799／高中 999／SAT 1,099／AMC 1,099，一個月起。請家長回信跟我說要不要續就好。
+這封可以轉給家長看。如果下個禮拜想繼續：
+${subscriptionPitch(lead.grade ?? "", "trial_d6")}
+
+請家長回信跟我說要不要續就好。
 
 登記訂閱：
 ${SITE_BASE}/#pricing
@@ -198,7 +234,10 @@ ${SITE_BASE}
 
 想問一下孩子寫起來感覺如何？哪一題特別卡，回信跟我說題號就好。
 
-如果下個禮拜想繼續：依年級每月：國小 699／國中 799／高中 999／SAT 1,099／AMC 1,099，一個月起。回信跟我說要不要續就好。
+如果下個禮拜想繼續：
+${subscriptionPitch(lead.grade ?? "", "trial_d6")}
+
+回信跟我說要不要續就好。
 
 登記訂閱：
 ${SITE_BASE}/#pricing

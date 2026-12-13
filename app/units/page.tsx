@@ -9,6 +9,7 @@ import { ShareToParents } from "@/components/ShareToParents";
 import { TrackView } from "@/components/Tracking";
 import { PackCard, SheetCard } from "@/components/UnitSheets";
 import { hasLesson, hasLivePack, liveUnitPacks, unitSheets } from "@/lib/unit-packs";
+import { previewHref } from "@/lib/lesson-preview";
 
 export const metadata: Metadata = {
   title: "免費練習題與單元包：依單元找題目，每份附解答｜Saber數學",
@@ -138,7 +139,10 @@ export default function UnitsPage() {
           <ShareToParents path="/units" />
 
           <div className="practice-cta">
-            <p className="muted">想每週固定練一份這種有詳解的題目，可以看看寬數週練。</p>
+            <p className="muted">想每週固定練一份這種有詳解的題目，可以看看寬數週練＋週課。</p>
+            <p style={{ margin: "0 0 4px" }}>
+              <Link href={previewHref("", "units")} className="practice-cta-link">看週課第一段</Link>
+            </p>
             <Suspense fallback={<Link href="/sample?src=units" className="practice-cta-link">免費試閱一週題本</Link>}>
               <UnitTrialLink base="units" />
             </Suspense>

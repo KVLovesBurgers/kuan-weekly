@@ -13,6 +13,7 @@ import { PackCard, SheetCard } from "@/components/UnitSheets";
 import { UnitLesson, plain } from "@/components/UnitLesson";
 import { UNIT_LESSONS } from "@/lib/unit-lessons";
 import { LEARN_PAGES } from "@/lib/learn-pages";
+import { previewHref, previewLinkLabel } from "@/lib/lesson-preview";
 
 const UNIT_LEARN: Record<string, string> = { prob: "conditional-probability", vector: "vector-dot-product", "jh-circle": "similar-triangles" };
 import "katex/dist/katex.min.css";
@@ -131,7 +132,18 @@ export default async function UnitPage({ params }: { params: Promise<{ slug: str
           </p>
 
           <div className="practice-cta">
-            <p className="muted">想每週固定練一份這種有詳解的題目，可以看看寬數週練。</p>
+            {u.track === "jh" ? (
+              <>
+                <p className="muted">想每週固定練一份這種有詳解的題目，可以看看寬數週練＋週課。</p>
+                <p style={{ margin: "0 0 4px" }}>
+                  <Link href={previewHref(u.slug === "jh-circle" ? "國三" : "", `unit-${u.slug}`)} className="practice-cta-link">
+                    {previewLinkLabel(u.slug === "jh-circle" ? "國三" : "")}
+                  </Link>
+                </p>
+              </>
+            ) : (
+              <p className="muted">想每週固定練一份這種有詳解的題目，可以看看寬數週練。</p>
+            )}
             <Suspense
               fallback={
                 <Link href={`/sample?track=${u.track}&src=unit-${u.slug}`} className="practice-cta-link">

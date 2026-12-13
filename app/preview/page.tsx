@@ -83,7 +83,7 @@ export default function PreviewIndexPage() {
             <div className="card" style={{ marginTop: 28 }}>
               <h2 className="display" style={{ fontSize: 26, marginTop: 0 }}>目前開放單元</h2>
               <p className="muted" style={{ marginTop: 0 }}>
-                上面兩堂可以先看第一段。週課目前開放的範圍如下。
+                上面可以先看第一段。週課目前開放的範圍如下。
               </p>
               <OpenLessons />
               <p className="lesson-shop">

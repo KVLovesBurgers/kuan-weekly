@@ -15,6 +15,7 @@ import { TierPrices } from "@/components/TierPrices";
 import { OpenLessons } from "@/components/OpenLessons";
 import { OPEN_TIERS, MIN_MONTHLY, CAP_DATE, GSAT_DATE, capCountdownNote, capDaysLeft, gsatDaysLeft, PRICE_RULE, TIER_PRICES, SAMPLE, SAT_BOOK, SHORTS, SITE, SOCIAL, money, TIERED_YEARLY_TEXT, yearlyFromMonthly, COMBO, LESSON_PRICE } from "@/lib/config";
 import { EXAM_CAMPAIGN, packMailtoHref } from "@/lib/exam-campaign";
+import { previewHref } from "@/lib/lesson-preview";
 
 // 行銷首頁改 ISR：邊緣快取、每 5 分鐘背景重算一次；後台開席時 revalidatePath("/") 會立即更新。
 export const revalidate = 300;
@@ -438,7 +439,7 @@ export default async function HomePage() {
         <section id="path" className="section" style={{ paddingTop: 0 }}>
           <div data-reveal className="wrap">
             <p className="kicker">三步看懂適不適合</p>
-            <h2 className="display">免費練習題 → 試閱 → 免費客製一週</h2>
+            <h2 className="display">免費練習題 → 試閱 → 訂閱後客製</h2>
             <div className="path-steps">
               <div className="card">
                 <span className="path-no">第 1 步</span>
@@ -455,9 +456,10 @@ export default async function HomePage() {
               </div>
               <div className="card">
                 <span className="path-no">第 3 步</span>
-                <strong className="display">免費客製一週</strong>
-                <span className="muted">留下年級、學校版本與段考範圍，免費拿一份客製一週題本。</span>
-                <Link href="/sample?track=jh#custom-week" className="u">申請免費客製一週題本</Link>
+                <strong className="display">訂閱後客製</strong>
+                <span className="muted">訂閱後，講義可依孩子需求（年級、版本、進度、程度、弱點）客製。</span>
+                <Link href="/subscribe" className="u">看訂閱</Link>
+                <Link href={previewHref("", "home")} className="u">看週課第一段</Link>
                 <a href="#pricing" className="u">看方案與匯款方式</a>
               </div>
             </div>
