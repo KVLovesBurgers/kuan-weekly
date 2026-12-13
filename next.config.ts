@@ -30,6 +30,11 @@ const nextConfig: NextConfig = {
         headers: [{ key: "Cache-Control", value: "public, max-age=86400, s-maxage=604800, stale-while-revalidate=86400" }],
       },
       {
+        // 會考課 E01 封面、題本預覽、PDF：檔名不帶內容雜湊的圖與 PDF 不設 immutable。
+        source: "/huikao-media/:file*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=86400, s-maxage=604800, stale-while-revalidate=86400" }],
+      },
+      {
         // 試看影片不進共用快取。真正的鎖在 middleware 的 kw_preview。
         source: "/preview-media/:file*.mp4",
         headers: [

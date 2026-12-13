@@ -1,5 +1,5 @@
 .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
-.actions .btn { min-width: 220px; }
+.actions :global(.btn) { min-width: 220px; }
 
 .heroFill {
   min-height: calc(100svh - 64px);
@@ -62,7 +62,7 @@
   color: var(--paper);
 }
 .bottom p { color: color-mix(in srgb, var(--paper) 75%, transparent); }
-.bottom .btn { margin-top: 8px; }
+.bottom :global(.btn) { margin-top: 8px; }
 
 .formWrap { max-width: 520px; margin-top: 8px; }
 .sticky { display: none; }
@@ -71,11 +71,97 @@
   content-visibility: auto;
   contain-intrinsic-size: auto 720px;
 }
+
+.preview {
+  scroll-margin-top: 76px;
+  padding-top: 56px;
+  padding-bottom: 28px;
+}
+.previewLead {
+  max-width: 38rem;
+  margin: 0;
+  font-size: 18px;
+}
+.stage {
+  margin: 22px 0 0;
+}
+.stage figcaption {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.player {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  background: #0f1419;
+  border-radius: 20px;
+  box-shadow: 0 18px 40px rgba(15, 20, 25, 0.18), 0 0 0 1px #24303c;
+}
+.books {
+  display: grid;
+  gap: 16px;
+  margin-top: 28px;
+}
+.book {
+  background: var(--paper-raised);
+  border-radius: 24px;
+  box-shadow: var(--shadow-border);
+  padding: 22px 18px 18px;
+}
+.book h3 {
+  margin: 6px 0 8px;
+  font-size: 28px;
+}
+.book > .muted { margin: 0; }
+.sheets {
+  display: grid;
+  gap: 14px;
+  margin-top: 16px;
+}
+.sheet {
+  margin: 0;
+  background: #fff;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: var(--shadow-border);
+}
+.sheet img {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #fff;
+}
+.sheetHold {
+  width: 100%;
+  aspect-ratio: 900 / 1273;
+  background: #fff;
+}
+.sheet figcaption {
+  margin: 0;
+  padding: 10px 12px 12px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--muted);
+  background: var(--paper);
+}
+.bookActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
 @media (min-width: 720px) {
   .includes { grid-template-columns: repeat(3, 1fr); }
 }
+@media (min-width: 900px) {
+  .books { grid-template-columns: 1fr 1fr; align-items: start; }
+}
 @media (max-width: 860px) {
-  .actions .btn { width: 100%; }
+  .actions :global(.btn) { width: 100%; flex: 1 1 100%; }
+  .bookActions :global(.btn) { flex: 1 1 calc(50% - 10px); }
   .heroFill { padding-bottom: 108px; }
   .pad { padding-bottom: 84px; }
   .sticky {
@@ -89,5 +175,5 @@
     background: var(--paper);
     box-shadow: 0 -1px 0 var(--line);
   }
-  .sticky .btn { width: 100%; }
+  .sticky :global(.btn) { width: 100%; }
 }

@@ -1,16 +1,23 @@
 /**
- * 把 preview-parts/ 裡的位元組片段拼回 public/preview-media/*.mp4。
- * 片段是原檔的連續切割，拼完的 SHA1 與原檔相同。
+ * 把 preview-parts/ 裡的位元組片段拼回 mp4。
+ * 片段是原檔的連續切割（檔名 `<mp4>.000`、`<mp4>.001`…），拼完的 SHA1 與原檔相同。
  * Git 部署已經帶著完整 mp4、沒有片段時，什麼都不做。
+ * 試看影片在 public/preview-media/（middleware 要 kw_preview）。
+ * 會考課 E01 正片在 public/huikao-media/，頁面直接播放，不進試看鎖。
  */
 import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
 
 const root = process.cwd();
-const jobs = ["g7-3-1-p1-48cf375b.mp4", "g7-3-2-p1-08012bcc.mp4"];
+const jobs = [
+  { name: "g7-3-1-p1-48cf375b.mp4", dir: "public/preview-media" },
+  { name: "g7-3-2-p1-08012bcc.mp4", dir: "public/preview-media" },
+  { name: "e01-v7-ba84ddd6.mp4", dir: "public/huikao-media" },
+];
 
-for (const name of jobs) {
-  const out = path.join(root, "public/preview-media", name);
+for (const job of jobs) {
+  const { name } = job;
+  const out = path.join(root, job.dir, name);
   const partsDir = path.join(root, "preview-parts");
   const parts = existsSync(partsDir)
     ? readdirSync(partsDir)
