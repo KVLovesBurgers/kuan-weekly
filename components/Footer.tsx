@@ -12,10 +12,12 @@ export function Footer() {
             <span>寬數</span>
           </div>
           <p className="dim" style={{ marginTop: 12 }}>
-            {SITE.teacher} · {SITE.name}
+            {SITE.teacher} · {SITE.offering}
           </p>
-          <p className="dim">國中・高中數學每週題本＋家長解答。跟著學校進度，依程度排題。</p>
+          <p className="dim">週練：每週題本＋家長解答。週課：單元影片＋題本＋詳解。跟著學校進度。</p>
           <p className="dim" style={{ marginTop: 8 }}>
+            <Link href="/preview">週課試看</Link>
+            {" · "}
             <Link href="/sample">題本試閱</Link>
             {" · "}
             <a href={SITE.oneOnOneUrl}>認識老師</a>

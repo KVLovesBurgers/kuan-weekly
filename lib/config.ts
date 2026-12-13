@@ -12,6 +12,8 @@ export const SITE = {
   oneOnOneUrl: "https://kuanmath.vercel.app",
   contactEmail: "jjredick365@gmail.com",
   url: "https://kuan-weekly.vercel.app",
+  /** 對外品牌。匯款信件與既有交易仍用 name（寬數週練）。 */
+  offering: "寬數週練＋週課",
 };
 
 /** 公開導流：IG／臉書粉專私訊關鍵字。 */
@@ -173,6 +175,44 @@ export const YEARLY_MONTHS = 10;
 export function yearlyFromMonthly(monthly: number) {
   return monthly * YEARLY_MONTHS;
 }
+
+/** 週練＋週課合購（國一～國三）。年繳＝月費×10，省 2 個月。 */
+export const COMBO = {
+  name: "週練＋週課合購",
+  gradesLabel: "國一～國三",
+  monthly: 1399,
+} as const;
+
+/** 單堂週課。不是訂閱；合購與單訂週練見 COMBO、TIER_PRICES。 */
+export const LESSON_PRICE = {
+  single: 299,
+  chapter: 899,
+  chapterLabel: "國一第三章整章（含總複習）",
+} as const;
+
+export const OPEN_LESSONS = [
+  { grade: "國一", title: "第三章：3-1、3-2、3-3、總複習" },
+  { grade: "國二", title: "4-1 因式分解法解一元二次方程式" },
+  { grade: "國二", title: "4-2 配方法與公式解" },
+  { grade: "國三", title: "3-1 推理證明" },
+  { grade: "國三", title: "3-2 外心與內心" },
+] as const;
+
+export const CHECKOUT_PLANS = ["monthly", "yearly", "combo_monthly", "combo_yearly"] as const;
+export type CheckoutPlan = (typeof CHECKOUT_PLANS)[number];
+
+export function parseCheckoutPlan(raw: string): CheckoutPlan {
+  return (CHECKOUT_PLANS as readonly string[]).includes(raw) ? (raw as CheckoutPlan) : "monthly";
+}
+export function isComboPlan(plan: string) {
+  return plan === "combo_monthly" || plan === "combo_yearly";
+}
+export function isYearlyPlan(plan: string) {
+  return plan === "yearly" || plan === "combo_yearly";
+}
+export function isJuniorGrade(grade: string) {
+  return grade === "國一" || grade === "國二" || grade === "國三";
+}
 /**
  * 訂閱開放設定（2026-10-24）：只要改這裡就能切換某一級開不開放。
  * 2026-10-24 使用者決定：全部年級開放訂閱；小學、高中、SAT 依家長填的需求由老師製作客製題本。
@@ -210,6 +250,22 @@ export function yearlyPriceFor(grade: string): number | null {
   const m = monthlyPriceFor(grade);
   return m == null ? null : yearlyFromMonthly(m);
 }
+export const COMBO_GRADE_MSG = "週練＋週課合購只適用國一、國二、國三。其他年級請單訂週練。";
+/** 結帳金額。合購只接受國一～國三；單訂週練沿用各級月費。 */
+export function checkoutAmount(grade: string, plan: CheckoutPlan): number | null {
+  if (isComboPlan(plan)) {
+    if (!isJuniorGrade(grade)) return null;
+    return plan === "combo_yearly" ? yearlyFromMonthly(COMBO.monthly) : COMBO.monthly;
+  }
+  if (plan === "yearly") return yearlyAllowed(grade) ? yearlyPriceFor(grade) : null;
+  return monthlyPriceFor(grade);
+}
+export function checkoutPlanLabel(plan: string) {
+  if (plan === "combo_yearly") return "週練＋週課合購・年繳";
+  if (plan === "combo_monthly") return "週練＋週課合購・月繳";
+  if (plan === "yearly") return "單訂週練・年繳";
+  return "單訂週練・月繳";
+}
 export function isSubscribeOpen(grade: string) {
   const t = priceTier(grade);
   return t !== null && SUBSCRIBE_OPEN[t];
@@ -226,8 +282,10 @@ export const CLOSED_TIERS_LABEL = CLOSED_TIERS.map((k) => TIER_PRICES[k].label).
 export const UNKNOWN_GRADE_MSG = "請從選單選擇孩子的年級。";
 const yearlySaveFor = (monthly: number) => monthly * 12 - yearlyFromMonthly(monthly);
 /** 下拉選單用：只列開放的年級。 */
-export const PLAN_MONTHLY_LABEL = `月繳 ${OPEN_TIERS.map((k) => `${TIER_PRICES[k].label} ${money(TIER_PRICES[k].monthly)}`).join("／")} /月`;
-export const PLAN_YEARLY_LABEL = `年繳 ${OPEN_TIERS.map((k) => `${TIER_PRICES[k].label} ${money(yearlyFromMonthly(TIER_PRICES[k].monthly))}`).join("／")} /年（＝月費×10）`;
+export const PLAN_MONTHLY_LABEL = `單訂週練・月繳 ${OPEN_TIERS.map((k) => `${TIER_PRICES[k].label} ${money(TIER_PRICES[k].monthly)}`).join("／")} /月`;
+export const PLAN_YEARLY_LABEL = `單訂週練・年繳 ${OPEN_TIERS.map((k) => `${TIER_PRICES[k].label} ${money(yearlyFromMonthly(TIER_PRICES[k].monthly))}`).join("／")} /年（＝月費×10）`;
+export const PLAN_COMBO_MONTHLY_LABEL = `週練＋週課合購 ${money(COMBO.monthly)} /月（${COMBO.gradesLabel}）`;
+export const PLAN_COMBO_YEARLY_LABEL = `週練＋週課合購 ${money(yearlyFromMonthly(COMBO.monthly))} /年（${COMBO.gradesLabel}，＝月費×10）`;
 /** 起算日說明（頁面、FAQ、匯款頁共用） */
 const p = (k: PriceTier) => money(TIER_PRICES[k].monthly);
 const py = (k: PriceTier) => money(yearlyFromMonthly(TIER_PRICES[k].monthly));

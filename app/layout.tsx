@@ -13,9 +13,9 @@ const GA_MEASUREMENT_ID = "G-7NQ3TSFYX8";
 // 字型拆三份：內文 400（public/fonts，全站用字，唯一 preload）、粗體 500–700（只含粗體出現過的字）、標題襯線（只含標題用字）。後兩份由 LateFonts 在 load 之後才載。
 // 內文兩份的 @font-face 在 globals.css；子集外的字會逐字落到後面的系統字型。
 
-const title = "寬數週練｜國中數學・高中數學每週練習題本｜吳寬老師";
+const title = "寬數週練＋週課｜國中數學每週練習與單元週課｜吳寬老師";
 const description =
-  "吳寬老師的國中、高中數學每週練習：跟著學校進度、每週練必錯題、畫圖把觀念講懂。每週一份學生題本＋一份家長解答，留信箱即可免費下載題本試閱。";
+  "吳寬老師的週練＋週課。週練每週依學校進度給學生題本與家長解答；週課把單元拆成 4 段影片。國一到國三可合購，也可以只訂週練。";
 
 export const metadata: Metadata = {
   title,
@@ -33,16 +33,18 @@ export const metadata: Metadata = {
     "家長解答",
     "吳寬老師",
     "寬數週練",
+    "寬數週課",
+    "數學週課",
   ],
   metadataBase: new URL("https://kuan-weekly.vercel.app"),
   alternates: { canonical: "/" },
-  applicationName: "寬數週練",
+  applicationName: SITE.offering,
   authors: [{ name: "吳寬老師" }],
   openGraph: {
-    title: "寬數週練｜國中・高中數學每週題本（吳寬老師）",
-    description: "跟著學校進度、每週練必錯題、畫圖把觀念講懂。學生題本＋家長解答，免費看題本試閱。",
+    title: "寬數週練＋週課｜國中數學每週練習與單元週課（吳寬老師）",
+    description: "週練每週給學生題本與家長解答；週課把單元拆成 4 段影片。國一到國三可合購，也可以只訂週練。",
     url: "https://kuan-weekly.vercel.app",
-    siteName: "寬數週練",
+    siteName: SITE.offering,
     locale: "zh_TW",
     type: "website",
     images: [
@@ -56,8 +58,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "寬數週練｜國中・高中數學每週題本",
-    description: "跟著學校進度、每週練必錯題、畫圖把觀念講懂。免費看題本試閱。",
+    title: "寬數週練＋週課｜國中數學每週練習與單元週課",
+    description: "週練每週給題本與家長解答；週課一堂四段影片。可合購，也可以只訂週練。",
     images: ["/og.png"],
   },
 };
@@ -65,7 +67,7 @@ export const metadata: Metadata = {
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "EducationalOrganization",
-  name: SITE.name,
+  name: SITE.offering,
   url: SITE.url,
   description,
   image: `${SITE.url}/og.png`,

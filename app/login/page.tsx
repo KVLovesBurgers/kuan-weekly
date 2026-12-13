@@ -22,7 +22,7 @@ export default async function LoginPage({
     redirect(next);
   }
 
-  const isSubscribe = next === "/subscribe";
+  const isSubscribe = next === "/subscribe" || next.startsWith("/subscribe?");
 
   return (
     <>
@@ -39,7 +39,7 @@ export default async function LoginPage({
               <li>
                 <strong>用信箱登入</strong>（這一步）
               </li>
-              <li>填孩子年級、校內進度、弱點單元，選月繳或年繳</li>
+              <li>填孩子年級、校內進度、弱點單元，選單訂週練，或國一～國三合購週練＋週課</li>
               <li>看到匯款帳號，轉帳後寄證明，約 1 個工作天開通</li>
             </ol>
           ) : null}

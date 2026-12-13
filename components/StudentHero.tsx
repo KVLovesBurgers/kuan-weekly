@@ -35,7 +35,9 @@ export function StudentHero() {
           <Link href={`/units?${q}`} className="btn btn-steel btn-lg">先拿免費練習題</Link>
           <Link href={`/sample?${q}`} className="btn btn-ghost btn-lg">領一週試閱</Link>
         </div>
-        <p className="muted student-hero-note">下面是給爸媽看的介紹。</p>
+        <p className="muted student-hero-note">
+          想先看老師怎麼講：<Link href={`/preview?${q}`} className="u">週課第一段</Link>。下面是給爸媽看的介紹。
+        </p>
       </div>
     </section>
   );

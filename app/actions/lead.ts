@@ -10,7 +10,7 @@ import { cleanSrc, cleanUtm, CUSTOM_WEEK_EDITIONS, LEAD_COOKIE, LEAD_GRADES, LEA
 import { seatsRemaining } from "@/lib/db";
 import { buildScopeDelivery, buildTrialDelivery, isTestAddress, TRIAL_APPLY_KIND } from "@/lib/followup";
 import { isTrialLead, SCOPE_GRADES, SCOPE_OPTIONS, scopeKind, scopeMailAllowed, TRIAL_D0_KIND } from "@/lib/trial";
-import { GRADE_OPTIONS, SITE, monthlyPriceFor, yearlyPriceFor, yearlyAllowed, NO_YEARLY_MSG, needsRequired, NEEDS_MAX, NEEDS_REQUIRED_MSG } from "@/lib/config";
+import { GRADE_OPTIONS, SITE, yearlyAllowed, NO_YEARLY_MSG, needsRequired, NEEDS_MAX, NEEDS_REQUIRED_MSG, parseCheckoutPlan, isComboPlan, checkoutAmount, COMBO_GRADE_MSG } from "@/lib/config";
 import { sendCheckoutAlert } from "@/lib/mail";
 import { FT_KEY } from "@/lib/first-touch";
 
@@ -132,7 +132,7 @@ export async function startSampleCheckout(formData: FormData) {
   const display_name = String(formData.get("display_name") ?? "").trim().slice(0, 40);
   const gradeRaw = String(formData.get("grade") ?? "");
   const grade = (GRADE_OPTIONS as readonly string[]).includes(gradeRaw) ? gradeRaw : "";
-  const plan = String(formData.get("plan") ?? "monthly") === "yearly" ? "yearly" : "monthly";
+  const plan = parseCheckoutPlan(String(formData.get("plan") ?? "monthly"));
   const exam_target = String(formData.get("exam_target") ?? "").trim().slice(0, 200);
   const needs = String(formData.get("needs") ?? "").trim().slice(0, NEEDS_MAX);
   if (!display_name || !grade) {
@@ -144,6 +144,11 @@ export async function startSampleCheckout(formData: FormData) {
   if (plan === "yearly" && !yearlyAllowed(grade)) {
     redirect("/sample?error=" + encodeURIComponent("孩子的年級：" + NO_YEARLY_MSG) + "#subscribe");
   }
+  const quoted = checkoutAmount(grade, plan);
+  if (quoted == null) {
+    redirect("/sample?error=" + encodeURIComponent(isComboPlan(plan) ? COMBO_GRADE_MSG : "這個方案目前無法計價，請改選單訂週練。") + "#subscribe");
+  }
+  const amount = quoted as number;
   if ((await seatsRemaining(db)) <= 0) redirect("/waitlist");
 
   const now = new Date().toISOString();
@@ -159,7 +164,6 @@ export async function startSampleCheckout(formData: FormData) {
     `INSERT INTO children (id, parent_id, display_name, grade, school_progress, exam_target, weak_topics, needs, is_demo, subscription_status, plan, created_at)
      VALUES (?, ?, ?, ?, '', ?, '', ?, 0, 'pending', ?, ?)`,
   ).run(childId, parent.id, display_name, grade, exam_target, needs, plan, now);
-  const amount = plan === "yearly" ? yearlyPriceFor(grade)! : monthlyPriceFor(grade)!;
   await db.prepare(
     `INSERT INTO checkout_attempts (id, parent_id, child_id, plan, amount, status, created_at)
      VALUES (?, ?, ?, ?, ?, 'pending', ?)`,

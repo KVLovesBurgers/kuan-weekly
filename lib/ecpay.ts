@@ -1,5 +1,5 @@
 import { createHash, randomBytes, timingSafeEqual } from "node:crypto";
-import { appUrl, SITE } from "./config";
+import { appUrl, SITE, checkoutPlanLabel, type CheckoutPlan } from "./config";
 
 export function ecpayConfig() {
   const merchantId = (process.env.ECPAY_MERCHANT_ID || "3002607").trim();
@@ -70,12 +70,12 @@ function taipeiTradeDate() {
 export function checkoutFields(opts: {
   tradeNo: string;
   amount: number;
-  plan: "monthly" | "yearly";
+  plan: CheckoutPlan;
   childId: string;
 }) {
   const { merchantId } = ecpayConfig();
   const base = appUrl();
-  const item = opts.plan === "yearly" ? `${SITE.name} 年繳` : `${SITE.name} 月繳`;
+  const item = `${SITE.offering} ${checkoutPlanLabel(opts.plan)}`;
   const params: Record<string, string> = {
     MerchantID: merchantId,
     MerchantTradeNo: opts.tradeNo,

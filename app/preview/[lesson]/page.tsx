@@ -21,14 +21,14 @@ export async function generateMetadata({ params }: { params: Promise<{ lesson: s
   const item = lessonBySlug((await params).lesson);
   if (!item) return {};
   return {
-    title: `${item.title}｜週課試看第一段｜寬數週練`,
+    title: `${item.title}｜週課試看第一段｜寬數週練＋週課`,
     description: `留下電子信箱，看吳寬老師「${item.title}」的第一段。整堂是 4 段影片，加上學生題本和家長詳解。`,
     alternates: { canonical: `/preview/${item.slug}` },
     openGraph: {
       title: `${item.title}｜週課試看第一段`,
       description: "留下電子信箱，先看第一段。",
       url: `/preview/${item.slug}`,
-      siteName: "寬數週練",
+      siteName: "寬數週練＋週課",
       locale: "zh_TW",
       type: "website",
       images: [{ url: item.poster, width: 1280, height: 720, alt: item.title }],
