@@ -4,7 +4,7 @@ import { getParent } from "@/lib/auth";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { getDb } from "@/lib/db";
-import { BANK_TRANSFER, SITE, PAY_NOTE, PRICE_RULE, money } from "@/lib/config";
+import { BANK_TRANSFER, SITE, PAY_NOTE, PRICE_RULE, money, checkoutPlanLabel, isComboPlan, COMBO, yearlyFromMonthly } from "@/lib/config";
 
 export const dynamic = "force-dynamic";
 
@@ -29,10 +29,11 @@ export default async function PayPage({
   const child = (await db.prepare("SELECT display_name, grade FROM children WHERE id = ?").get(row.child_id)) as
     | { display_name: string; grade: string }
     | undefined;
-  const planLabel = row.plan === "yearly" ? "年繳" : "月繳";
+  const planLabel = checkoutPlanLabel(row.plan);
+  const combo = isComboPlan(row.plan);
   const amount = Number(row.amount);
   const mailto = `mailto:${BANK_TRANSFER.proofEmail}?subject=${encodeURIComponent(
-    `寬數週練匯款證明｜${child?.display_name ?? ""}｜${row.id}`,
+    `寬數週練匯款證明｜${planLabel}｜${child?.display_name ?? ""}｜${row.id}`,
   )}&body=${encodeURIComponent(
     `老師您好，\n\n已匯款 ${SITE.currency}${money(amount)}（${planLabel}）。\n訂單編號：${row.id}\n孩子：${child?.display_name ?? ""}\n家長信箱：${parent.email}\n\n（請附上轉帳證明截圖）\n`,
   )}`;
@@ -50,8 +51,16 @@ export default async function PayPage({
 
         <div className="card" style={{ marginTop: 20 }}>
           <p className="kicker">應付金額</p>
-          <p style={{ margin: "8px 0 0", fontWeight: 600 }}>{PAY_NOTE}</p>
-          <p className="muted" style={{ margin: "6px 0 0", fontSize: 14 }}>{PRICE_RULE}。</p>
+          {combo ? (
+            <p style={{ margin: "8px 0 0", fontWeight: 600 }}>
+              週練＋週課合購（{COMBO.gradesLabel}）。月費 {SITE.currency}{money(COMBO.monthly)}，年繳 {SITE.currency}{money(yearlyFromMonthly(COMBO.monthly))}（＝月費×10，省 2 個月）。
+            </p>
+          ) : (
+            <>
+              <p style={{ margin: "8px 0 0", fontWeight: 600 }}>{PAY_NOTE}</p>
+              <p className="muted" style={{ margin: "6px 0 0", fontSize: 14 }}>{PRICE_RULE}。</p>
+            </>
+          )}
           <p className="price" style={{ margin: "8px 0 0" }}>
             {SITE.currency}
             {money(amount)}

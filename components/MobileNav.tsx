@@ -30,6 +30,12 @@ export function MobileNav({ parentEmail }: { parentEmail?: string | null }) {
           <Link href="/#exam-pack" onClick={close}>
             段考加強卷
           </Link>
+          <Link href="/preview" onClick={close}>
+            週課試看
+          </Link>
+          <Link href="/#pricing" onClick={close}>
+            合購與單訂週練
+          </Link>
           <Link href="/units" onClick={close}>
             免費練習題（依單元）
           </Link>
@@ -44,9 +50,6 @@ export function MobileNav({ parentEmail }: { parentEmail?: string | null }) {
           </Link>
           <Link href="/#how" onClick={close}>
             怎麼進行
-          </Link>
-          <Link href="/#pricing" onClick={close}>
-            方案
           </Link>
           <Link href="/#faq" onClick={close}>
             常見問題

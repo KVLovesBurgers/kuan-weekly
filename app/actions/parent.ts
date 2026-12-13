@@ -8,7 +8,7 @@ import { DEMO_PARENT_EMAIL } from "@/lib/config";
 
 const DEMO_READONLY = "/dashboard?error=" + encodeURIComponent("示範帳號為唯讀，無法新增或修改資料。");
 import { uid } from "@/lib/ids";
-import { SITE, monthlyPriceFor, yearlyPriceFor, yearlyAllowed, NO_YEARLY_MSG, priceTier, UNKNOWN_GRADE_MSG, needsRequired, NEEDS_MAX, NEEDS_REQUIRED_MSG } from "@/lib/config";
+import { SITE, yearlyAllowed, NO_YEARLY_MSG, priceTier, UNKNOWN_GRADE_MSG, needsRequired, NEEDS_MAX, NEEDS_REQUIRED_MSG, parseCheckoutPlan, isComboPlan, checkoutAmount, COMBO_GRADE_MSG } from "@/lib/config";
 import { mailConfigured, sendCheckoutAlert } from "@/lib/mail";
 import { after } from "next/server";
 import { safeNextPath } from "@/lib/safe-next";
@@ -101,20 +101,30 @@ export async function saveFeedback(formData: FormData) {
 }
 
 export async function startCheckout(formData: FormData) {
+  const plan = parseCheckoutPlan(String(formData.get("plan") ?? "monthly"));
   const parent = await getParent();
-  if (!parent) redirect("/login?next=/subscribe");
+  if (!parent) {
+    const next = isComboPlan(plan) ? "/subscribe?offer=combo" : "/subscribe";
+    redirect("/login?next=" + encodeURIComponent(next));
+  }
   if (parent.email === DEMO_PARENT_EMAIL) redirect(DEMO_READONLY);
-  const plan = String(formData.get("plan") ?? "monthly") === "yearly" ? "yearly" : "monthly";
   const display_name = String(formData.get("display_name") ?? "").trim();
   const grade = String(formData.get("grade") ?? "");
   const school_progress = String(formData.get("school_progress") ?? "");
   const exam_target = String(formData.get("exam_target") ?? "");
   const weak_topics = String(formData.get("weak_topics") ?? "");
   const needs = String(formData.get("needs") ?? "").trim().slice(0, NEEDS_MAX);
-  if (!display_name) redirect("/subscribe?error=" + encodeURIComponent("請填孩子稱呼。"));
-  if (!priceTier(grade)) redirect("/subscribe?error=" + encodeURIComponent(UNKNOWN_GRADE_MSG));
-  if (needsRequired(grade) && !needs) redirect("/subscribe?error=" + encodeURIComponent(NEEDS_REQUIRED_MSG));
-  if (plan === "yearly" && !yearlyAllowed(grade)) redirect("/subscribe?error=" + encodeURIComponent(NO_YEARLY_MSG));
+  const back = (message: string): never => {
+    const offer = isComboPlan(plan) ? "&offer=combo" : "";
+    redirect("/subscribe?error=" + encodeURIComponent(message) + offer);
+  };
+  if (!display_name) back("請填孩子稱呼。");
+  if (!priceTier(grade)) back(UNKNOWN_GRADE_MSG);
+  if (needsRequired(grade) && !needs) back(NEEDS_REQUIRED_MSG);
+  if (plan === "yearly" && !yearlyAllowed(grade)) back(NO_YEARLY_MSG);
+  const quoted = checkoutAmount(grade, plan);
+  if (quoted == null) back(isComboPlan(plan) ? COMBO_GRADE_MSG : "這個方案目前無法計價，請改選單訂週練。");
+  const amount = quoted as number;
 
   const db = await getDb();
   if ((await seatsRemaining(db)) <= 0) redirect("/waitlist");
@@ -128,7 +138,6 @@ export async function startCheckout(formData: FormData) {
      VALUES (?, ?, ?, ?, ?, ?, ?, ?, 0, 'pending', ?, ?)`,
   ).run(childId, parent.id, display_name, grade, school_progress, exam_target, weak_topics, needs, plan, now);
 
-  const amount = plan === "yearly" ? yearlyPriceFor(grade)! : monthlyPriceFor(grade)!;
   await db.prepare(
     `INSERT INTO checkout_attempts (id, parent_id, child_id, plan, amount, status, created_at)
      VALUES (?, ?, ?, ?, ?, 'pending', ?)`,

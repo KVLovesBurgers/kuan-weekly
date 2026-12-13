@@ -1,4 +1,4 @@
-import { appUrl, SITE } from "./config";
+import { appUrl, SITE, checkoutPlanLabel } from "./config";
 
 export function mailConfigured() {
   return Boolean(process.env.RESEND_API_KEY || process.env.SMTP_HOST);
@@ -122,7 +122,7 @@ export async function sendCheckoutAlert(o: {
     ["家長信箱", o.email],
     ["孩子", o.displayName],
     ["年級", o.grade],
-    ["方案", o.plan === "yearly" ? "年繳" : "月繳"],
+    ["方案", checkoutPlanLabel(o.plan)],
     ["金額", `${SITE.currency}${o.amount}`],
     ["訂單", o.tradeNo],
     ["來源 src", o.source || "direct"],

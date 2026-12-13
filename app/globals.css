@@ -58,7 +58,10 @@ button, input, select, textarea { font-family: inherit; }
   height: 64px; gap: 12px;
 }
 .brand { display: flex; align-items: center; gap: 8px; color: var(--paper); }
-.brand span { font-family: var(--display); font-size: 18px; }
+.brand span { font-family: var(--display); font-size: 16px; letter-spacing: -0.03em; }
+@media (max-width: 420px) {
+  .brand span { font-size: 14px; }
+}
 .nav { display: flex; gap: 4px; align-items: center; }
 .nav a, .nav .ghost {
   color: color-mix(in srgb, var(--paper) 72%, transparent);
@@ -683,6 +686,19 @@ picture { display: contents; }
 .tier-list--compact .tier-amount strong { font-size: 20px; }
 .tier-list li.tier-featured { background: color-mix(in srgb, var(--steel, #4a5d73) 10%, transparent); margin: 4px -8px; padding: 10px 8px; border: 1px solid var(--line); border-radius: 8px; }
 .tier-list .tier-flag { display: inline-block; margin-left: 8px; font-size: 12px; letter-spacing: 0.04em; color: var(--ink, #0f1419); }
+
+.lesson-open { list-style: none; margin: 8px 0 0; padding: 0; }
+.lesson-open li { display: flex; gap: 12px; align-items: baseline; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.lesson-open li:last-child { border-bottom: 0; }
+.lesson-grade { flex: 0 0 auto; font-weight: 600; min-width: 2.5em; }
+.lesson-shop { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 12px 0 0; }
+.lesson-shop strong { font-family: var(--display); font-size: 22px; }
+.offer-grid .card { display: flex; flex-direction: column; }
+.offer-grid .cta-row { margin-top: auto; padding-top: 8px; }
+.offer-card--combo { box-shadow: 0 0 0 2px var(--ink); }
+.offer-includes { margin: 8px 0 0; padding-left: 1.15em; }
+.offer-includes li { margin: 4px 0; }
+.ink-panel .sub a.u { color: color-mix(in srgb, var(--paper) 88%, transparent); }
 #custom-week { scroll-margin-top: 80px; }
 
 

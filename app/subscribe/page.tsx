@@ -8,7 +8,7 @@ import { seatsRemaining } from "@/lib/db";
 import { startCheckout } from "@/app/actions/parent";
 import { SubscribeGradeOptions } from "@/components/GradeOptions";
 import { NeedsField } from "@/components/NeedsField";
-import { BANK_TRANSFER, NEEDS_LABEL, NEEDS_HINT, NEEDS_MAX, SITE, PRICE_RULE, PLAN_MONTHLY_LABEL, PLAN_YEARLY_LABEL, YEARLY_NOTE } from "@/lib/config";
+import { BANK_TRANSFER, NEEDS_LABEL, NEEDS_HINT, NEEDS_MAX, SITE, PRICE_RULE, PLAN_MONTHLY_LABEL, PLAN_YEARLY_LABEL, PLAN_COMBO_MONTHLY_LABEL, PLAN_COMBO_YEARLY_LABEL, YEARLY_NOTE, COMBO, money, yearlyFromMonthly } from "@/lib/config";
 
 export const dynamic = "force-dynamic";
 
@@ -22,6 +22,7 @@ export default async function SubscribePage({
   const remaining = await seatsRemaining();
   if (remaining <= 0) redirect("/waitlist");
   const sp = await searchParams;
+  const combo = sp.offer === "combo";
 
   return (
     <>
@@ -29,12 +30,15 @@ export default async function SubscribePage({
       <main id="main" className="section">
         <div className="wrap" style={{ maxWidth: 640 }}>
           <p className="kicker">訂閱 · 第 2 步／共 3 步</p>
-          <h1 className="display">為一名孩子登記週練</h1>
+          <h1 className="display">{combo ? "登記週練＋週課合購" : "為一名孩子登記週練"}</h1>
           <p className="muted">
             送出後會看到匯款帳號；轉帳完成請把證明寄到老師信箱，確認後開通。
           </p>
           <p className="muted" style={{ marginTop: 4 }}>
-            {PRICE_RULE}
+            國一～國三可合購週練＋週課：月費 {SITE.currency}{money(COMBO.monthly)}，年繳 {SITE.currency}{money(yearlyFromMonthly(COMBO.monthly))}（＝月費×10，省 2 個月）。其他年級請單訂週練。
+          </p>
+          <p className="muted" style={{ marginTop: 4 }}>
+            單訂週練：{PRICE_RULE}
           </p>
 
           <div className="banner" style={{ marginTop: 16 }}>
@@ -68,13 +72,15 @@ export default async function SubscribePage({
             <label htmlFor="weak_topics">弱點單元</label>
             <textarea id="weak_topics" name="weak_topics" placeholder="例如：應用題列式、分數四則" />
             <label htmlFor="plan">方案*</label>
-            <select id="plan" name="plan" required defaultValue="monthly">
+            <select id="plan" name="plan" required defaultValue={combo ? "combo_monthly" : "monthly"}>
+              <option value="combo_monthly">{PLAN_COMBO_MONTHLY_LABEL}</option>
+              <option value="combo_yearly">{PLAN_COMBO_YEARLY_LABEL}</option>
               <option value="monthly">{PLAN_MONTHLY_LABEL}</option>
               <option value="yearly">{PLAN_YEARLY_LABEL}</option>
             </select>
 <YearlyGuard gradeId="grade" planId="plan" />
             <p className="muted" style={{ fontSize: 13, margin: 0 }}>
-              月費依孩子年級計算，送出後的匯款頁會顯示確切金額。{YEARLY_NOTE}。
+              單訂週練的月費依孩子年級計算。合購固定為國一～國三的價格。送出後的匯款頁會顯示確切金額。{YEARLY_NOTE}。
             </p>
             <p className="muted" style={{ fontSize: 13, margin: 0 }}>
               送出即表示已閱讀{" "}

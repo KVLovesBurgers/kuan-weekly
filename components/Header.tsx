@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { SITE } from "@/lib/config";
 import { Logo } from "./Logo";
 import { MobileNav } from "./MobileNav";
 
@@ -15,13 +16,16 @@ export function Header({
         跳到主要內容
       </a>
       <div className="wrap bar">
-        <Link href="/" className="brand" aria-label="寬數週練首頁">
+        <Link href="/" className="brand" aria-label={`${SITE.offering}首頁`}>
           <Logo />
-          <span>寬數週練</span>
+          <span>{SITE.offering}</span>
         </Link>
         <nav className="nav nav-desktop" aria-label="主要">
           <Link href="/#exam-pack" className="hide-sm">
             段考加強卷
+          </Link>
+          <Link href="/preview" className="hide-sm">
+            週課
           </Link>
           <Link href="/units" className="hide-sm">
             練習題
