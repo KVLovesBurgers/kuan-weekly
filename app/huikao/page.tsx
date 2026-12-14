@@ -132,7 +132,7 @@ export default function HuikaoWaitlistPage() {
                 <h3 className="display">看完就寫</h3>
                 <p className="muted">8 頁。圖跟題在同一頁，必做從保 B、衝 A 到 A++。</p>
                 <div className={styles.sheets}>
-                  <E01Sheet stem="e01-student-p1-v2" alt="E01 學生題本第 1 頁，本課怎麼用與保 B 例題" caption="第 1 頁・這一集怎麼用，保 B 從條件表開始" />
+                  <E01Sheet stem="e01-student-p1-v2" alt="E01 學生題本第 1 頁，學習目標與保 B、衝 A 例題" caption="第 1 頁・學習目標＋保 B、衝 A 例題" />
                   <E01Sheet stem="e01-student-p2-v2" alt="E01 學生題本第 2 頁，幾何題與圖" caption="第 2 頁・A++ 幾何題，圖跟選項在同一頁" />
                 </div>
                 <div className={styles.bookActions}>
