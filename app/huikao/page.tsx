@@ -10,10 +10,10 @@ export const dynamic = "force-static";
 
 const IG = "https://ig.me/m/saber_math?text=" + encodeURIComponent("會考課");
 const SUMMARY = "已上線 E01～E11、Q1、Q2、模考①②。E12～E20、Q3、Q4、模考③於 1/18 前補齊。";
-const E01_VIDEO = "/huikao-media/e01-v7-ba84ddd6.mp4";
-const E01_POSTER = "/huikao-media/e01-poster.webp";
-const E01_STUDENT_PDF = "/huikao-media/e01-student-workbook-v2.pdf";
-const E01_PARENT_PDF = "/huikao-media/e01-parent-answers-v2.pdf";
+const E01_VIDEO = "/huikao-media/e01-8977ea9a.mp4";
+const E01_POSTER = "/huikao-media/e01-poster-4af37129.webp";
+const E01_STUDENT_PDF = "/huikao-media/e01-student-workbook-7c10ab0c.pdf";
+const E01_PARENT_PDF = "/huikao-media/e01-parent-answers-b373fd29.pdf";
 
 export const metadata: Metadata = {
   title: "國三會考數學系列課｜早鳥開放中｜寬數",
@@ -33,7 +33,7 @@ const GROUPS: { part: string; unit: string; note?: string; items: { code: string
     unit: "數與代數基礎",
     note: "全部已上線",
     items: [
-      { code: "E01", title: "會考地圖：題在考什麼、圖怎麼畫", live: true },
+      { code: "E01", title: "會考地圖與數感策略", live: true },
       { code: "E02", title: "代數式化簡與因式分解常錯", live: true },
       { code: "E03", title: "一元一次方程式與應用題畫線段", live: true },
       { code: "E04", title: "二元一次聯立：代入／消去＋應用", live: true },
@@ -115,25 +115,25 @@ export default function HuikaoWaitlistPage() {
         <section id="e01" className={`section ${styles.preview}`}>
           <div className="wrap">
             <p className="kicker">E01 試看</p>
-            <h2 className="display">會考地圖：題在考什麼、圖怎麼畫</h2>
+            <h2 className="display">會考地圖與數感策略</h2>
             <p className={styles.previewLead}>正片、學生題本、三欄家長詳解都在這頁。不必等雲端權限，直接看教學怎麼寫。</p>
             <figure className={styles.stage}>
-              <E01Player src={E01_VIDEO} poster={E01_POSTER} label="E01 會考地圖：題在考什麼、圖怎麼畫" />
+              <E01Player src={E01_VIDEO} poster={E01_POSTER} label="E01 會考地圖與數感策略" />
               <noscript>
                 <video className={styles.player} controls playsInline preload="metadata" poster={E01_POSTER} width={1920} height={1080}>
                   <source src={E01_VIDEO} type="video/mp4" />
                 </video>
               </noscript>
-              <figcaption>正片約 8 分鐘。按播放即可看，手機直接在頁面上播放。</figcaption>
+              <figcaption>正片約 7 分鐘。按播放即可看，手機直接在頁面上播放。</figcaption>
             </figure>
             <div className={styles.books}>
               <article className={styles.book}>
                 <p className="kicker">學生題本</p>
                 <h3 className="display">看完就寫</h3>
-                <p className="muted">8 頁。圖跟題在同一頁，必做從保 B、衝 A 到 A++。</p>
+                <p className="muted">7 頁。課堂例題 3 題＋練習 12 題，從保 B、衝 A、A++ 到超越 A++ 分層練習。</p>
                 <div className={styles.sheets}>
-                  <E01Sheet stem="e01-student-p1-v2" alt="E01 學生題本第 1 頁，學習目標與保 B、衝 A 例題" caption="第 1 頁・學習目標＋保 B、衝 A 例題" />
-                  <E01Sheet stem="e01-student-p2-v2" alt="E01 學生題本第 2 頁，幾何題與圖" caption="第 2 頁・A++ 幾何題，圖跟選項在同一頁" />
+                  <E01Sheet stem="e01-student-p1-5f9fd5" alt="E01 學生題本第 1 頁，111–115 會考命題雷達與課堂例題 1、2" caption="第 1 頁・111–115 會考命題雷達＋課堂例題" />
+                  <E01Sheet stem="e01-student-p2-73fd77" alt="E01 學生題本第 2 頁，例題 3 數線動點距離分類討論與非選擇題作答區" caption="第 2 頁・A++ 數線非選例題，附完整作答區" />
                 </div>
                 <div className={styles.bookActions}>
                   <a className="btn btn-ink" href={E01_STUDENT_PDF} target="_blank" rel="noopener noreferrer">
@@ -147,16 +147,16 @@ export default function HuikaoWaitlistPage() {
               <article className={styles.book}>
                 <p className="kicker">家長詳解</p>
                 <h3 className="display">三欄寫清楚</h3>
-                <p className="muted">10 頁。每一題分成破題直覺、完整推導、常見陷阱。A++ 附完整思路，並對回影片時間。</p>
+                <p className="muted">7 頁。每一題分成破題直覺、完整推導、常見陷阱，另附會考定位與錯選分析。</p>
                 <div className={styles.sheets}>
-                  <E01Sheet stem="e01-parent-p8-v2" alt="E01 家長詳解第 8 頁，破題直覺、完整推導、常見陷阱" caption="第 8 頁・破題直覺、完整推導、常見陷阱" />
-                  <E01Sheet stem="e01-parent-p1-v2" alt="E01 家長詳解第 1 頁，影片章節時間對照" caption="第 1 頁・影片章節時間，對回每一題" />
+                  <E01Sheet stem="e01-parent-p3-799d83" alt="E01 家長詳解第 3 頁，第 3～5 題詳解，每題分成破題直覺、完整推導、常見陷阱" caption="第 3 頁・每題分成破題直覺、完整推導、常見陷阱" />
+                  <E01Sheet stem="e01-parent-p1-ac207a" alt="E01 家長詳解第 1 頁，課堂例題 1～3 詳解，含破題直覺、完整推導與常見陷阱" caption="第 1 頁・課堂例題詳解，破題直覺、完整推導、常見陷阱" />
                 </div>
                 <div className={styles.bookActions}>
                   <a className="btn btn-ink" href={E01_PARENT_PDF} target="_blank" rel="noopener noreferrer">
                     打開家長詳解
                   </a>
-                  <a className="btn btn-paper" href={E01_PARENT_PDF} download="E01-三欄家長詳解.pdf">
+                  <a className="btn btn-paper" href={E01_PARENT_PDF} download="E01-家長詳解.pdf">
                     下載家長詳解
                   </a>
                 </div>
