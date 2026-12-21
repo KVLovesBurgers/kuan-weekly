@@ -30,8 +30,8 @@ const jsonLd = {
   offers: [
     { "@type": "Offer", name: "單級（國一至高二）", price: "99", priceCurrency: "TWD", availability: "https://schema.org/InStock", url: `${SITE.url}/exam-pack#buy` },
     { "@type": "Offer", name: "全套（國一至高二 5 級）", price: "399", priceCurrency: "TWD", availability: "https://schema.org/InStock", url: `${SITE.url}/exam-pack#buy` },
-    { "@type": "Offer", name: "學測考前猜題卷單科", price: "399", priceCurrency: "TWD", availability: "https://schema.org/InStock", url: `${SITE.url}/exam-pack?grade=h3#preview-tabs` },
-    { "@type": "Offer", name: "學測考前猜題卷數A加數B", price: "699", priceCurrency: "TWD", availability: "https://schema.org/InStock", url: `${SITE.url}/exam-pack?grade=h3#preview-tabs` },
+    { "@type": "Offer", name: "學測考前猜題卷單科", price: "599", priceCurrency: "TWD", availability: "https://schema.org/InStock", url: `${SITE.url}/exam-pack?grade=h3#preview-tabs` },
+    { "@type": "Offer", name: "學測考前猜題卷數A加數B", price: "1099", priceCurrency: "TWD", availability: "https://schema.org/InStock", url: `${SITE.url}/exam-pack?grade=h3#preview-tabs` },
   ],
 };
 
@@ -163,7 +163,7 @@ export default function ExamPackPage() {
               <p className={styles.kicker}>高三</p>
               <h3 className="display">學測考前猜題卷（數A／數B 各三回）</h3>
               <p>
-                高三不是這份段考加強卷。數A、數B 各三回，附完整詳解與重點分析。單科 NT$399，數A＋數B 合購 NT$699。私訊 IG 或 FB，回覆「匯款」購買電子檔；或至蝦皮賣場購買紙本。下單前請先聊聊確認年級與版本。
+                高三不是這份段考加強卷。數A、數B 各三回，附完整詳解與重點分析。單科 NT$599，數A＋數B 合購 NT$1,099。私訊 IG 或 FB，回覆「匯款」購買電子檔；或至蝦皮賣場購買紙本。下單前請先聊聊確認年級與版本。
               </p>
               <div className={styles.payActions}>
                 <a className="btn btn-steel" href={IG_PAY} target="_blank" rel="noopener noreferrer">

@@ -250,8 +250,8 @@ export function GradePreview({ initialGrade, initialSrc }: { initialGrade: Grade
                   高三沒有第三次段考加強卷。高三對應的是學測考前猜題卷：數A、數B 各三回，依近年學測命題分布原創，附完整詳解與重點分析。
                 </p>
                 <p className={styles.seniorPrice}>
-                  <strong>單科 NT$399</strong>
-                  <span>數A＋數B 合購 NT$699</span>
+                  <strong>單科 NT$599</strong>
+                  <span>數A＋數B 合購 NT$1,099</span>
                 </p>
                 <p className={styles.seniorNote}>
                   私訊 IG（{IG_HANDLE}）或 FB（{FB_NAME}），回覆「匯款」購買電子檔。紙本請至蝦皮賣場購買，下單前請先聊聊確認年級與版本。
