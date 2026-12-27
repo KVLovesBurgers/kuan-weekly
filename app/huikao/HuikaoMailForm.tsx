@@ -10,7 +10,7 @@ export function HuikaoMailForm() {
   const error = sp.get("error") ?? "";
   return (
     <>
-      {ok ? <p className="banner ok">已留下信箱。有更新會通知你。</p> : null}
+      {ok ? <p className="banner ok">已留下信箱。老師會用這個信箱聯絡你。</p> : null}
       {error ? <p className="banner warn">{error.slice(0, 80)}</p> : null}
       <form action={joinHuikaoWaitlist} className="form card" style={{ maxWidth: 520, marginTop: 8 }}>
         <input type="hidden" name="src" value={src} />
