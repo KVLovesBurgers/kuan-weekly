@@ -20,14 +20,12 @@ import { previewHref } from "@/lib/lesson-preview";
 // 行銷首頁改 ISR：邊緣快取、每 5 分鐘背景重算一次；後台開席時 revalidatePath("/") 會立即更新。
 export const revalidate = 300;
 
-/** 會考數學總複習課。早鳥至 12/25，12/26 起為定價。 */
-const HUIKAO_EARLY = 2490;
-const HUIKAO_REGULAR = 2690;
+/** 會考數學總複習課。全套 20 集已全數完成，付款後一次交付。 */
 const COMBO_HREF = "/login?next=" + encodeURIComponent("/subscribe?offer=combo");
 
-const homeTitle = "會考數學總複習課｜早鳥 NT$2,490｜寬數";
+const homeTitle = "會考數學總複習課｜全套 20 集已全數完成｜寬數";
 const homeDescription =
-  "吳寬老師的會考數學總複習課：20 集主課＋4 次階段小測＋3 次模考，涵蓋國一～國三 1～6 冊。已完成 E01～E11／Q1／Q2／模考①②，付款後馬上給，其餘 1/18 前補齊。早鳥 NT$2,490（12/25 前付款），12/26 起 NT$2,690。另有週練＋週課與第三次段考加強卷。";
+  "吳寬老師的會考數學總複習課：全套 20 集（含題本、家長詳解、4 次小測、3 回模考）已全數完成，付款後一次交付。涵蓋國一～國三 1～6 冊。另有週練＋週課與第三次段考加強卷。";
 
 export const metadata: Metadata = {
   title: homeTitle,
@@ -51,11 +49,8 @@ const offersLd = {
   makesOffer: [
     {
       "@type": "Offer",
-      name: "會考數學總複習課｜早鳥",
-      price: HUIKAO_EARLY,
-      priceCurrency: "TWD",
+      name: "會考數學總複習課",
       url: `${SITE.url}/huikao`,
-      priceValidUntil: "2026-12-25",
     },
     {
       "@type": "Offer",
@@ -129,14 +124,11 @@ export default async function HomePage() {
                 <strong>成效一例：學測數學 11 級到分科 58 級。重考生躍升 6 級分。</strong>
               </p>
               <p className="hero-facts-copy">
-                涵蓋國一～國三 1～6 冊會考全範圍。共 20 集主課＋4 次階段小測＋3 次模考。每集 8～12 分鐘主影片＋學生題本＋三欄家長詳解。已完成 E01～E11／Q1／Q2／模考①②，付款後馬上給；其餘 1/18 前補齊。
+                涵蓋國一～國三 1～6 冊會考全範圍。每集 8～12 分鐘主影片＋學生題本＋三欄家長詳解。全套 20 集（含題本、家長詳解、4 次小測、3 回模考）已全數完成，付款後一次交付。
               </p>
               <p className="hero-price">
-                <strong>
-                  早鳥 {SITE.currency}
-                  {money(HUIKAO_EARLY)}
-                </strong>
-                <span className="hero-price-tiers">12/25 前付款。12/26 起 {SITE.currency}{money(HUIKAO_REGULAR)}。</span>
+                <strong>全套 20 集已全數完成</strong>
+                <span className="hero-price-tiers">付款後一次交付。</span>
               </p>
               <div className="cta-row">
                 <Link href="/huikao" className="btn btn-steel btn-lg">
@@ -144,23 +136,20 @@ export default async function HomePage() {
                 </Link>
               </div>
             </div>
-            <aside className="hero-panel" aria-label="會考課早鳥與交付">
-              <p className="kicker">早鳥價</p>
-              <p className="hero-panel-price">
-                {SITE.currency}
-                {money(HUIKAO_EARLY)}
-              </p>
-              <p className="hero-panel-note">12/25 前付款。12/26 起 {SITE.currency}{money(HUIKAO_REGULAR)}。</p>
+            <aside className="hero-panel" aria-label="會考課交付">
+              <p className="kicker">已全數完成</p>
+              <p className="hero-panel-price">全套 20 集</p>
+              <p className="hero-panel-note">含題本、家長詳解、4 次小測、3 回模考。付款後一次交付。</p>
               <ul className="hero-deliver">
                 <li>
-                  <strong>已完成，付款後馬上給</strong>
+                  <strong>已全數完成</strong>
                   <br />
-                  E01～E11／Q1／Q2／模考①②
+                  全套 20 集（含題本、家長詳解、4 次小測、3 回模考）
                 </li>
                 <li>
-                  <strong>其餘 1/18 前補齊</strong>
+                  <strong>付款後一次交付</strong>
                   <br />
-                  共 20 集主課＋4 次階段小測＋3 次模考
+                  全套內容一次給齊
                 </li>
                 <li>
                   <strong>每一集都有</strong>
@@ -679,7 +668,7 @@ export default async function HomePage() {
                 先看會考課，或先看一週怎麼教
               </h2>
               <p className="muted" style={{ margin: "6px 0 0" }}>
-                會考總複習已完成的集數，付款後馬上給。週課第一段現在就能看；週練試閱留個信箱就能下載。
+                會考總複習全套 20 集已全數完成，付款後一次交付。週課第一段現在就能看；週練試閱留個信箱就能下載。
               </p>
             </div>
             <div className="cta-row" style={{ marginTop: 0 }}>
