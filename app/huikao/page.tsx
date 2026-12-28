@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { OG_IMAGE } from "@/lib/config";
 import { Suspense } from "react";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
@@ -23,6 +24,13 @@ export const metadata: Metadata = {
     title: "國三會考數學系列課｜全套 20 集已全數完成｜寬數",
     description: "全套 20 集（含題本、家長詳解、4 次小測、3 回模考）已全數完成，付款後一次交付。私訊「會考課」。",
     url: "/huikao",
+    images: [OG_IMAGE],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "國三會考數學系列課｜全套 20 集已全數完成｜寬數",
+    description: "全套 20 集（含題本、家長詳解、4 次小測、3 回模考）已全數完成，付款後一次交付。私訊「會考課」。",
+    images: [OG_IMAGE.url],
   },
 };
 

@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   title: TITLE,
   description: DESC,
   alternates: { canonical: "/diag" },
-  openGraph: { title: TITLE, description: DESC, url: "https://kuan-weekly.vercel.app/diag", type: "website", images: [{ url: "/og.png", width: 1280, height: 720, alt: "寬數週練｜段考弱點檢測" }] },
+  openGraph: { title: TITLE, description: DESC, url: "/diag", type: "website", images: [{ url: "/og.png", width: 1280, height: 720, alt: "寬數週練｜段考弱點檢測" }] },
   twitter: { card: "summary_large_image", title: TITLE, description: DESC, images: ["/og.png"] },
 };
 

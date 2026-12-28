@@ -10,6 +10,7 @@ import { VideoPracticeList } from "@/components/VideoPracticeList";
 import { liveUnitPacks } from "@/lib/unit-packs";
 import { KIND_ORDER, videoRows, GRADE_ORDER } from "@/lib/video-practice";
 import { previewHref } from "@/lib/lesson-preview";
+import { SITE } from "@/lib/config";
 
 export const metadata: Metadata = {
   title: "影片練習題：用影片編號找題目，每份附解答｜Saber數學",
@@ -43,7 +44,7 @@ export default function VideosPracticePage() {
     .map((u) => ({ key: u.slug, n: rows.filter((r) => r.unit === u.slug).length, title: u.title }))
     .filter((u) => u.n > 0)
     .map((u) => ({ key: u.key, label: `${u.title}（${u.n}）` }));
-  const site = "https://kuan-weekly.vercel.app";
+  const site = SITE.url;
   const ld = [
     {
       "@context": "https://schema.org",

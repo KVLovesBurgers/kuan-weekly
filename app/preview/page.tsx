@@ -7,7 +7,7 @@ import { PreviewCover } from "@/components/PreviewCover";
 import { TrackView } from "@/components/Tracking";
 import { LESSON_PREVIEWS } from "@/lib/lesson-preview";
 import { OpenLessons } from "@/components/OpenLessons";
-import { COMBO, LESSON_PRICE, SITE, money, yearlyFromMonthly } from "@/lib/config";
+import { COMBO, LESSON_PRICE, OG_IMAGE, SITE, money, yearlyFromMonthly } from "@/lib/config";
 import styles from "./preview.module.css";
 
 export const metadata: Metadata = {
@@ -21,6 +21,13 @@ export const metadata: Metadata = {
     siteName: SITE.offering,
     locale: "zh_TW",
     type: "website",
+    images: [OG_IMAGE],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "週課試看第一段｜寬數週練＋週課",
+    description: "留下電子信箱，先看吳寬老師週課的第一段。",
+    images: [OG_IMAGE.url],
   },
 };
 

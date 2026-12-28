@@ -14,6 +14,7 @@ import { UnitLesson, plain } from "@/components/UnitLesson";
 import { UNIT_LESSONS } from "@/lib/unit-lessons";
 import { LEARN_PAGES } from "@/lib/learn-pages";
 import { previewHref, previewLinkLabel } from "@/lib/lesson-preview";
+import { SITE } from "@/lib/config";
 
 const UNIT_LEARN: Record<string, string> = { prob: "conditional-probability", vector: "vector-dot-product", "jh-circle": "similar-triangles" };
 import "katex/dist/katex.min.css";
@@ -69,7 +70,7 @@ export default async function UnitPage({ params }: { params: Promise<{ slug: str
           learningResourceType: "練習題與詳解",
           teaches: u.topic,
           isAccessibleForFree: true,
-          url: `https://kuan-weekly.vercel.app/units/${u.slug}`,
+          url: `${SITE.url}/units/${u.slug}`,
           provider: { "@type": "Person", name: "吳寬" },
         },
         {

@@ -11,10 +11,18 @@ export const SITE = {
   currency: "NT$",
   oneOnOneUrl: "https://kuanmath.vercel.app",
   contactEmail: "jjredick365@gmail.com",
-  url: "https://kuan-weekly.vercel.app",
+  url: "https://math.wukuanlearn.com",
   /** 對外品牌。匯款信件與既有交易仍用 name（寬數週練）。 */
   offering: "寬數週練＋週課",
 };
+
+/** 預設分享圖：public/og.png（1280×720 黑板風格）。頁面若覆寫 openGraph／twitter，必須一併帶上這張圖。 */
+export const OG_IMAGE = {
+  url: "/og.png",
+  width: 1280,
+  height: 720,
+  alt: "週練＋週課｜觀念拆細，路才走得穩",
+} as const;
 
 /** 公開導流：IG／臉書粉專私訊關鍵字。 */
 export const SOCIAL = {

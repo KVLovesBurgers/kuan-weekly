@@ -6,9 +6,10 @@ import { Footer } from "@/components/Footer";
 import { tex } from "@/components/UnitLesson";
 import { DiagCta } from "@/components/DiagCta";
 import { LEARN_PAGES, findLearnPage } from "@/lib/learn-pages";
+import { SITE } from "@/lib/config";
 import "katex/dist/katex.min.css";
 
-const base = "https://kuan-weekly.vercel.app";
+const base = SITE.url;
 export const dynamicParams = false;
 export function generateStaticParams() {
   return LEARN_PAGES.map((p) => ({ slug: p.slug }));

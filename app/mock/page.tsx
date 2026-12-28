@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   title: TITLE,
   description: DESC,
   alternates: { canonical: "/mock" },
-  openGraph: { title: TITLE, description: DESC, url: "https://kuan-weekly.vercel.app/mock", type: "website", images: [{ url: "/og.png", width: 1280, height: 720, alt: "寬數週練｜學測數學模擬考" }] },
+  openGraph: { title: TITLE, description: DESC, url: "/mock", type: "website", images: [{ url: "/og.png", width: 1280, height: 720, alt: "寬數週練｜學測數學模擬考" }] },
   twitter: { card: "summary_large_image", title: TITLE, description: DESC, images: ["/og.png"] },
   robots: { index: false, follow: false },
 };

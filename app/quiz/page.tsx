@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "免費學測數學線上小卷｜數A・數B 各 10 題｜寬數週練",
     description: "吳寬老師出題，交卷後看分數、弱點單元和每題詳解。",
-    url: "https://kuan-weekly.vercel.app/quiz",
+    url: "/quiz",
     type: "website",
     images: [{ url: "/og.png", width: 1280, height: 720, alt: "寬數週練｜學測數學線上小卷" }],
   },
