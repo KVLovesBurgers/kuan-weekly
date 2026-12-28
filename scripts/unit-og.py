@@ -48,7 +48,7 @@ def draw(slug, level, title, sub, out):
     d.text((80, 160), title, font=F(size), fill=(240, 240, 236))
     d.text((80, 300), "依單元整理，每份附逐步詳解", font=F(40), fill=(240, 240, 236))
     d.text((80, 390), sub, font=F(30), fill=(200, 204, 210))
-    d.text((80, 525), "kuan-weekly.vercel.app/units", font=F(30), fill=blue)
+    d.text((80, 525), "math.wukuanlearn.com/units", font=F(30), fill=blue)
     im.save(out, optimize=True)
 
 force = "--force" in sys.argv

@@ -13,7 +13,7 @@ import { Motion } from "@/components/Motion";
 import { cachedSeatsRemaining } from "@/lib/seats";
 import { TierPrices } from "@/components/TierPrices";
 import { OpenLessons } from "@/components/OpenLessons";
-import { OPEN_TIERS, MIN_MONTHLY, CAP_DATE, GSAT_DATE, capCountdownNote, capDaysLeft, gsatDaysLeft, PRICE_RULE, TIER_PRICES, SAMPLE, SAT_BOOK, SHORTS, SITE, SOCIAL, money, TIERED_YEARLY_TEXT, yearlyFromMonthly, COMBO, LESSON_PRICE } from "@/lib/config";
+import { OPEN_TIERS, MIN_MONTHLY, CAP_DATE, GSAT_DATE, capCountdownNote, capDaysLeft, gsatDaysLeft, PRICE_RULE, TIER_PRICES, SAMPLE, SAT_BOOK, SHORTS, SITE, SOCIAL, money, TIERED_YEARLY_TEXT, yearlyFromMonthly, COMBO, LESSON_PRICE, OG_IMAGE } from "@/lib/config";
 import { EXAM_CAMPAIGN, packMailtoHref } from "@/lib/exam-campaign";
 import { previewHref } from "@/lib/lesson-preview";
 
@@ -34,10 +34,13 @@ export const metadata: Metadata = {
     title: homeTitle,
     description: homeDescription,
     url: SITE.url,
+    images: [OG_IMAGE],
   },
   twitter: {
+    card: "summary_large_image",
     title: homeTitle,
     description: homeDescription,
+    images: [OG_IMAGE.url],
   },
 };
 

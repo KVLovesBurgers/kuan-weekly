@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { track } from "@/lib/track-client";
 
-const SITE_URL = "https://kuan-weekly.vercel.app";
+const SITE_URL = "https://math.wukuanlearn.com";
 
 /**
  * 學生轉給家長：手機先用系統分享（Web Share API），不支援就開 LINE 分享，並可複製訊息。

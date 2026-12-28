@@ -2,8 +2,9 @@ import type { MetadataRoute } from "next";
 import { liveUnitPacks } from "@/lib/unit-packs";
 import { LEARN_PAGES } from "@/lib/learn-pages";
 import { LESSON_PREVIEWS } from "@/lib/lesson-preview";
+import { SITE } from "@/lib/config";
 
-const base = "https://kuan-weekly.vercel.app";
+const base = SITE.url;
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();

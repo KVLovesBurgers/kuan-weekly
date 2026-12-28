@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import type { Metadata } from "next";
-import { SITE } from "@/lib/config";
+import { OG_IMAGE, SITE } from "@/lib/config";
 
 const TITLE = "第三次段考加強卷免費試閱｜吳寬數學";
 const DESCRIPTION =
@@ -17,13 +17,13 @@ export const metadata: Metadata = {
     siteName: SITE.offering,
     locale: "zh_TW",
     type: "website",
-    images: [{ url: "/og.png", width: 1280, height: 720, alt: TITLE }],
+    images: [{ ...OG_IMAGE, alt: TITLE }],
   },
   twitter: {
     card: "summary_large_image",
     title: TITLE,
     description: DESCRIPTION,
-    images: ["/og.png"],
+    images: [OG_IMAGE.url],
   },
 };
 

@@ -10,6 +10,7 @@ import { TrackView } from "@/components/Tracking";
 import { PackCard, SheetCard } from "@/components/UnitSheets";
 import { hasLesson, hasLivePack, liveUnitPacks, unitSheets } from "@/lib/unit-packs";
 import { previewHref } from "@/lib/lesson-preview";
+import { SITE } from "@/lib/config";
 
 export const metadata: Metadata = {
   title: "免費練習題與單元包：依單元找題目，每份附解答｜Saber數學",
@@ -36,7 +37,7 @@ export default function UnitsPage() {
   const now = new Date();
   const units = liveUnitPacks(now).map((u) => ({ u, sheets: unitSheets(u.slug, now), pack: hasLivePack(u, now) }));
   const total = units.reduce((n, x) => n + x.sheets.length + (x.pack ? 1 : 0), 0);
-  const site = "https://kuan-weekly.vercel.app";
+  const site = SITE.url;
   const ld = [
     {
       "@context": "https://schema.org",

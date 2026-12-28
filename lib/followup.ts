@@ -24,17 +24,17 @@ export const FOLLOWUP_TEXT = `您好，我是吳寬老師。
 回信跟我說要不要續就好。
 
 登記訂閱：
-https://kuan-weekly.vercel.app/#pricing
+https://math.wukuanlearn.com/#pricing
 
 吳寬老師
 寬數週練
-https://kuan-weekly.vercel.app
+https://math.wukuanlearn.com
 
 （不想再收到這類信，回信告訴我即可）
 `;
 
 export const STUDENT_SUBJECT = "試閱寫完了嗎？這封可以轉給家長看";
-const SITE_BASE = "https://kuan-weekly.vercel.app";
+const SITE_BASE = "https://math.wukuanlearn.com";
 
 /** 國小、高中、SAT、AMC 只寫單訂週練，不寫合購。年級空著視為國中主推。 */
 export function weeklyOnlyAudience(grade: string) {

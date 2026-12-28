@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
-import { SITE, SOCIAL } from "@/lib/config";
+import { OG_IMAGE, SITE, SOCIAL } from "@/lib/config";
 import { Analytics } from "@vercel/analytics/next";
 import { AnalyticsEvents } from "@/components/AnalyticsEvents";
 import { ZhValidation } from "@/components/ZhValidation";
@@ -36,31 +36,24 @@ export const metadata: Metadata = {
     "寬數週課",
     "數學週課",
   ],
-  metadataBase: new URL("https://kuan-weekly.vercel.app"),
+  metadataBase: new URL(SITE.url),
   alternates: { canonical: "/" },
   applicationName: SITE.offering,
   authors: [{ name: "吳寬老師" }],
   openGraph: {
     title: "寬數週練＋週課｜國中數學每週練習與單元週課（吳寬老師）",
     description: "週練每週給學生題本與家長解答；週課把單元拆成 4 段影片。國一到國三可合購，也可以只訂週練。",
-    url: "https://kuan-weekly.vercel.app",
+    url: SITE.url,
     siteName: SITE.offering,
     locale: "zh_TW",
     type: "website",
-    images: [
-      {
-        url: "/og.png",
-        width: 1280,
-        height: 720,
-        alt: "寬數週練｜觀念拆細，路才走得穩",
-      },
-    ],
+    images: [OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
     title: "寬數週練＋週課｜國中數學每週練習與單元週課",
     description: "週練每週給題本與家長解答；週課一堂四段影片。可合購，也可以只訂週練。",
-    images: ["/og.png"],
+    images: [OG_IMAGE.url],
   },
 };
 
